@@ -1,0 +1,32 @@
+{
+  "rounds": 6480,
+  "all_common_recorded_fields_match": true,
+  "checked_keys": [
+    "arm",
+    "article_engine",
+    "chosen_probability",
+    "cost_scope",
+    "effective_gateway_prices",
+    "effective_mirror_price",
+    "feasible_arms",
+    "forced_diagnostic",
+    "gateway_prices_after",
+    "gateway_prices_before",
+    "gateway_spent",
+    "mirror_spent",
+    "observed_path_labels",
+    "path_mean_prediction",
+    "path_pooled_prediction",
+    "penalized_scores",
+    "pending_labels",
+    "predictions",
+    "price_after",
+    "price_before",
+    "roster",
+    "step",
+    "window_class"
+  ],
+  "recorded_keys_missing_in_reconstruction": [],
+  "atol": 1e-09,
+  "rtol": 1e-09
+}

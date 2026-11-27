@@ -53,6 +53,12 @@ def policies(calibration):
     # Separate feedback correction; never attribute its effect to forgetting.
     for name in ("joint", "joint_discounted", "joint_window", "matched_recent"):
         result[name + "_eligible"] = replace(result[name], feedback_rule="eligible")
+    # Explicit opt-in research names; the standard programme/default is unchanged.
+    for name in ("action_ensemble_dp", "action_ensemble_pd", "action_ensemble_lp"):
+        result[name] = replace(base, mode=name, alpha=.02, ridge=4.,
+                               window=32, lp_window=32, feedback_rule="eligible")
+    result["action_oful"] = replace(base, mode="action_oful", alpha=0.,
+                                    feedback_rule="eligible")
     return {name: settings.__dict__ for name, settings in result.items()}
 
 

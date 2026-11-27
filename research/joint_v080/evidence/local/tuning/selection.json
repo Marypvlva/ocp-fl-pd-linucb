@@ -1,0 +1,192 @@
+{
+  "manifest_sha256": "0f9e51746e43607204aab398639c4c275a27eaa9fc12f0df28fb505929d21f69",
+  "chosen": {
+    "joint": {
+      "index": 0,
+      "settings": {
+        "mode": "joint",
+        "alpha": 0.05,
+        "eta": 0.2,
+        "initial_price": 0.25,
+        "ridge": 1.0,
+        "delay": 2,
+        "epsilon": 0.05,
+        "use_current_roster": true,
+        "price_rule": "local",
+        "allowed_arms": null,
+        "lp_window": 96,
+        "memory": "none",
+        "discount": 0.95,
+        "window": 32,
+        "memory_bonus": "weighted",
+        "feedback_rule": "legacy"
+      },
+      "tuning_mean": 0.4213107638888889,
+      "tuning_mirror": 30.0
+    },
+    "matched_recent": {
+      "index": 0,
+      "settings": {
+        "mode": "recent",
+        "alpha": 0.15,
+        "eta": 0.05,
+        "initial_price": 0.25,
+        "ridge": 1.0,
+        "delay": 2,
+        "epsilon": 0.05,
+        "use_current_roster": true,
+        "price_rule": "local",
+        "allowed_arms": null,
+        "lp_window": 96,
+        "memory": "none",
+        "discount": 0.95,
+        "window": 32,
+        "memory_bonus": "weighted",
+        "feedback_rule": "legacy"
+      },
+      "tuning_mean": 0.40594618055555554,
+      "tuning_mirror": 29.770833333333332
+    },
+    "article_pd": {
+      "index": 0,
+      "settings": {
+        "mode": "article_pd",
+        "alpha": 0.5,
+        "eta": 0.05,
+        "initial_price": 0.0,
+        "ridge": 1.0,
+        "delay": 2,
+        "epsilon": 0.05,
+        "use_current_roster": true,
+        "price_rule": "local",
+        "allowed_arms": null,
+        "lp_window": 96,
+        "memory": "none",
+        "discount": 0.95,
+        "window": 32,
+        "memory_bonus": "weighted",
+        "feedback_rule": "legacy"
+      },
+      "tuning_mean": 0.40203993055555554,
+      "tuning_mirror": 29.875
+    },
+    "legacy_lp_mean": {
+      "index": 1,
+      "settings": {
+        "mode": "lp_mean",
+        "alpha": 0.15,
+        "eta": 0.2,
+        "initial_price": 0.25,
+        "ridge": 1.0,
+        "delay": 2,
+        "epsilon": 0.05,
+        "use_current_roster": true,
+        "price_rule": "local",
+        "allowed_arms": null,
+        "lp_window": 48,
+        "memory": "none",
+        "discount": 0.95,
+        "window": 32,
+        "memory_bonus": "weighted",
+        "feedback_rule": "legacy"
+      },
+      "tuning_mean": 0.4214554398148148,
+      "tuning_mirror": 29.125
+    },
+    "action_oful": {
+      "index": 0,
+      "settings": {
+        "mode": "action_oful",
+        "alpha": 0.0,
+        "eta": 0.2,
+        "initial_price": 0.25,
+        "ridge": 0.25,
+        "delay": 2,
+        "epsilon": 0.05,
+        "use_current_roster": true,
+        "price_rule": "local",
+        "allowed_arms": null,
+        "lp_window": 96,
+        "memory": "none",
+        "discount": 0.95,
+        "window": 32,
+        "memory_bonus": "weighted",
+        "feedback_rule": "legacy"
+      },
+      "tuning_mean": 0.3693576388888889,
+      "tuning_mirror": 30.0
+    },
+    "action_ensemble_dp": {
+      "index": 2,
+      "settings": {
+        "mode": "action_ensemble_dp",
+        "alpha": 0.02,
+        "eta": 0.2,
+        "initial_price": 0.25,
+        "ridge": 4.0,
+        "delay": 2,
+        "epsilon": 0.05,
+        "use_current_roster": true,
+        "price_rule": "local",
+        "allowed_arms": null,
+        "lp_window": 32,
+        "memory": "none",
+        "discount": 0.95,
+        "window": 64,
+        "memory_bonus": "weighted",
+        "feedback_rule": "eligible"
+      },
+      "tuning_mean": 0.38125,
+      "tuning_mirror": 30.0
+    },
+    "action_ensemble_pd": {
+      "index": 2,
+      "settings": {
+        "mode": "action_ensemble_pd",
+        "alpha": 0.02,
+        "eta": 0.2,
+        "initial_price": 0.25,
+        "ridge": 4.0,
+        "delay": 2,
+        "epsilon": 0.05,
+        "use_current_roster": true,
+        "price_rule": "local",
+        "allowed_arms": null,
+        "lp_window": 32,
+        "memory": "none",
+        "discount": 0.95,
+        "window": 64,
+        "memory_bonus": "weighted",
+        "feedback_rule": "eligible"
+      },
+      "tuning_mean": 0.3794704861111111,
+      "tuning_mirror": 29.88888888888889
+    },
+    "action_ensemble_lp": {
+      "index": 2,
+      "settings": {
+        "mode": "action_ensemble_lp",
+        "alpha": 0.02,
+        "eta": 0.2,
+        "initial_price": 0.25,
+        "ridge": 4.0,
+        "delay": 2,
+        "epsilon": 0.05,
+        "use_current_roster": true,
+        "price_rule": "local",
+        "allowed_arms": null,
+        "lp_window": 32,
+        "memory": "none",
+        "discount": 0.95,
+        "window": 64,
+        "memory_bonus": "weighted",
+        "feedback_rule": "eligible"
+      },
+      "tuning_mean": 0.38321759259259264,
+      "tuning_mirror": 30.0
+    }
+  },
+  "baseline": "legacy_lp_mean",
+  "primary_candidate": "action_ensemble_dp",
+  "locked_before_validation": true
+}

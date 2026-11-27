@@ -1,0 +1,19 @@
+test_caller_buffer_is_not_deferred_context (test_action_policy.ActionTests.test_caller_buffer_is_not_deferred_context) ... ok
+test_censoring_does_not_create_long_window_or_partial_bin_trials (test_action_policy.ActionTests.test_censoring_does_not_create_long_window_or_partial_bin_trials) ... ok
+test_completed_oful_matches_explicit_ridge (test_action_policy.ActionTests.test_completed_oful_matches_explicit_ridge) ... ok
+test_dp_matches_independent_bellman_enumeration (test_action_policy.ActionTests.test_dp_matches_independent_bellman_enumeration) ... ok
+test_end_to_end_caps_and_dual_recurrence (test_action_policy.ActionTests.test_end_to_end_caps_and_dual_recurrence) ... ok
+test_expired_labels_never_enter_short_history_or_refund_resources (test_action_policy.ActionTests.test_expired_labels_never_enter_short_history_or_refund_resources) ... ok
+test_future_feedback_does_not_change_decisions_or_radii (test_action_policy.ActionTests.test_future_feedback_does_not_change_decisions_or_radii) ... ok
+test_invalid_dimensions_feedback_and_duplicate_observe (test_action_policy.ActionTests.test_invalid_dimensions_feedback_and_duplicate_observe) ... ok
+test_live_loopback_and_replay_preserve_all_action_predictions (test_action_policy.ActionTests.test_live_loopback_and_replay_preserve_all_action_predictions) ... ok
+test_live_numpy_window_index_is_accepted (test_action_policy.ActionTests.test_live_numpy_window_index_is_accepted) ... ok
+test_no_subset_or_unchosen_action_labels (test_action_policy.ActionTests.test_no_subset_or_unchosen_action_labels) ... ok
+test_propensities_positive_only_on_feasible_actions (test_action_policy.ActionTests.test_propensities_positive_only_on_feasible_actions) ... ok
+test_survival_cdf_is_monotone_without_spatial_independence (test_action_policy.ActionTests.test_survival_cdf_is_monotone_without_spatial_independence) ... ok
+test_unexecuted_is_missing_survival_but_observed_zero_full_reward (test_action_policy.ActionTests.test_unexecuted_is_missing_survival_but_observed_zero_full_reward) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 19.393s
+
+OK

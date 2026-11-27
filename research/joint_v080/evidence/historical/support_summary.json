@@ -1,0 +1,7 @@
+{
+  "pair_rounds": 4199,
+  "pair_strata": 3303,
+  "pair_strata_lt5": 3294,
+  "v070_E5_pair_rounds": 139,
+  "caution": "Adaptive action selection and pooling over latent load prevent causal correlation estimates from raw pooled covariance. No latent mixture parameters are fitted."
+}

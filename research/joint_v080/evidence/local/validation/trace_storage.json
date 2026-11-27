@@ -1,0 +1,10 @@
+{
+  "uncompressed_name": "episodes.jsonl",
+  "uncompressed_bytes": 138349353,
+  "uncompressed_sha256": "0809b2381283d3370fa53a5f76d0610e0af6946de150a480a8647e995585d4f4",
+  "compressed_name": "episodes.jsonl.gz",
+  "compressed_bytes": 43176338,
+  "compressed_sha256": "d975d4db5481b352ab82d2ebe5199fa9507a3605ac3dc3ee76ffe28aa7fe93cf",
+  "recovery_valid_case": "abrupt",
+  "recovery_other_cases": "Unused auxiliary evaluation positions; not environmental changes. Only abrupt is used in scientific recovery analysis."
+}

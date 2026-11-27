@@ -1,0 +1,56 @@
+{
+  "primary_mean_pp": -2.221860532407407,
+  "primary_ci95_pp": [
+    -3.0311994144403434,
+    -1.4125216503744706
+  ],
+  "practical_margin_pp": 3.0,
+  "candidate": "action_ensemble_dp",
+  "baseline": "legacy_lp_mean",
+  "passes_practical_gate": false,
+  "no_resource_violation": true,
+  "full_method_better_than_ablations": [
+    {
+      "control": "no_exploration",
+      "full_minus_control_pp": -0.8311631944444432,
+      "ci95_low_pp": -1.3286161390293474,
+      "ci95_high_pp": -0.3337102498595391,
+      "holm_p": 0.012539874601253987
+    },
+    {
+      "control": "no_survival",
+      "full_minus_control_pp": 0.37941261574074064,
+      "ci95_low_pp": -0.1414884303297405,
+      "ci95_high_pp": 0.9003136618112217,
+      "holm_p": 0.3394766052339476
+    },
+    {
+      "control": "long_only",
+      "full_minus_control_pp": 0.41377314814814903,
+      "ci95_low_pp": -0.10454349508189031,
+      "ci95_high_pp": 0.9320897913781884,
+      "holm_p": 0.3394766052339476
+    },
+    {
+      "control": "no_dual",
+      "full_minus_control_pp": -0.0632957175925923,
+      "ci95_low_pp": -0.4753183724869615,
+      "ci95_high_pp": 0.34872693730177695,
+      "holm_p": 0.7535024649753502
+    },
+    {
+      "control": "no_roster",
+      "full_minus_control_pp": 0.6948061342592601,
+      "ci95_low_pp": 0.2966620387820352,
+      "ci95_high_pp": 1.092950229736485,
+      "holm_p": 0.012539874601253987
+    },
+    {
+      "control": "matched_pd",
+      "full_minus_control_pp": 0.49298321759259517,
+      "ci95_low_pp": -0.034860961420931924,
+      "ci95_high_pp": 1.0208273966061223,
+      "holm_p": 0.26479735202647975
+    }
+  ]
+}

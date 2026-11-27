@@ -1,0 +1,146 @@
+{
+  "no_exploration": {
+    "blocks": 24,
+    "mean": -0.8311631944444432,
+    "positive": 5,
+    "negative": 19,
+    "ties": 0,
+    "sd": 1.178064343892248,
+    "ci_t": [
+      -1.3286161390293474,
+      -0.3337102498595391
+    ],
+    "ci_bootstrap": [
+      -1.2984664351851845,
+      -0.37578667534722116
+    ],
+    "ci_familywise_t": [
+      -1.5252270213863786,
+      -0.13709936750250784
+    ],
+    "p_exchangeable": 0.0023499765002349977,
+    "degenerate": false,
+    "assumption": "Independent seed/time blocks; t intervals assume approximately normal block means; sign flips require exchangeability/symmetry under the null. Intervals conditional on these VMs.",
+    "warning": null
+  },
+  "no_survival": {
+    "blocks": 24,
+    "mean": 0.37941261574074064,
+    "positive": 17,
+    "negative": 7,
+    "ties": 0,
+    "sd": 1.2335939625080858,
+    "ci_t": [
+      -0.1414884303297405,
+      0.9003136618112217
+    ],
+    "ci_bootstrap": [
+      -0.11863425925925793,
+      0.8459924768518494
+    ],
+    "ci_familywise_t": [
+      -0.3473668262734558,
+      1.1061920577549371
+    ],
+    "p_exchangeable": 0.14633853661463386,
+    "degenerate": false,
+    "assumption": "Independent seed/time blocks; t intervals assume approximately normal block means; sign flips require exchangeability/symmetry under the null. Intervals conditional on these VMs.",
+    "warning": null
+  },
+  "long_only": {
+    "blocks": 24,
+    "mean": 0.41377314814814903,
+    "positive": 17,
+    "negative": 7,
+    "ties": 0,
+    "sd": 1.2274735990250254,
+    "ci_t": [
+      -0.10454349508189031,
+      0.9320897913781884
+    ],
+    "ci_bootstrap": [
+      -0.0755931712962965,
+      0.8763744212962963
+    ],
+    "ci_familywise_t": [
+      -0.3094004442167033,
+      1.1369467405130014
+    ],
+    "p_exchangeable": 0.11315886841131588,
+    "degenerate": false,
+    "assumption": "Independent seed/time blocks; t intervals assume approximately normal block means; sign flips require exchangeability/symmetry under the null. Intervals conditional on these VMs.",
+    "warning": null
+  },
+  "no_dual": {
+    "blocks": 24,
+    "mean": -0.0632957175925923,
+    "positive": 13,
+    "negative": 11,
+    "ties": 0,
+    "sd": 0.9757489706125001,
+    "ci_t": [
+      -0.4753183724869615,
+      0.34872693730177695
+    ],
+    "ci_bootstrap": [
+      -0.45139793113425947,
+      0.3128616898148142
+    ],
+    "ci_familywise_t": [
+      -0.6381642026538031,
+      0.5115727674686185
+    ],
+    "p_exchangeable": 0.7535024649753502,
+    "degenerate": false,
+    "assumption": "Independent seed/time blocks; t intervals assume approximately normal block means; sign flips require exchangeability/symmetry under the null. Intervals conditional on these VMs.",
+    "warning": null
+  },
+  "no_roster": {
+    "blocks": 24,
+    "mean": 0.6948061342592601,
+    "positive": 20,
+    "negative": 4,
+    "ties": 0,
+    "sd": 0.9428818699713114,
+    "ci_t": [
+      0.2966620387820352,
+      1.092950229736485
+    ],
+    "ci_bootstrap": [
+      0.294044777199074,
+      1.0301016348379615
+    ],
+    "ci_familywise_t": [
+      0.13930150293810917,
+      1.2503107655804109
+    ],
+    "p_exchangeable": 0.002089979100208998,
+    "degenerate": false,
+    "assumption": "Independent seed/time blocks; t intervals assume approximately normal block means; sign flips require exchangeability/symmetry under the null. Intervals conditional on these VMs.",
+    "warning": null
+  },
+  "matched_pd": {
+    "blocks": 24,
+    "mean": 0.49298321759259517,
+    "positive": 15,
+    "negative": 9,
+    "ties": 0,
+    "sd": 1.2500366380297503,
+    "ci_t": [
+      -0.034860961420931924,
+      1.0208273966061223
+    ],
+    "ci_bootstrap": [
+      -0.0007233796296265587,
+      0.9856137876157445
+    ],
+    "ci_familywise_t": [
+      -0.2434835274597575,
+      1.2294499626449478
+    ],
+    "p_exchangeable": 0.06619933800661994,
+    "degenerate": false,
+    "assumption": "Independent seed/time blocks; t intervals assume approximately normal block means; sign flips require exchangeability/symmetry under the null. Intervals conditional on these VMs.",
+    "warning": null
+  }
+}

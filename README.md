@@ -1,5 +1,10 @@
 # OCP-FL + PD-LinUCB
 
+This research branch includes an [action-level model study in Russian](docs/joint_action/README.md):
+audited historical data, completed-label OFUL, reward/survival ensembles and
+inventory planning. The new candidates failed the held-out improvement gate;
+the original Joint remains the default and no v0.8.0-rc.1 is released.
+
 Resource-constrained scheduling of verifiable federated-learning rounds on edge nodes.
 
 OCP-FL fixes a publicly verifiable random client roster. The collector experiment then selects one or two gateways for that roster, charges every attempted route, and learns from individually verified replies under delayed feedback and per-gateway quotas. A model update is applied after every selected client's reply passes the existing signature and projection checks.

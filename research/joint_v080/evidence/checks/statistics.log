@@ -1,0 +1,31 @@
+{
+  "baseline": "legacy_lp_mean",
+  "primary": {
+    "blocks": 24,
+    "mean": -2.221860532407407,
+    "positive": 2,
+    "negative": 22,
+    "ties": 0,
+    "sd": 1.9166702889742042,
+    "ci_t": [
+      -3.0311994144403434,
+      -1.4125216503744706
+    ],
+    "ci_bootstrap": [
+      -2.988642939814813,
+      -1.4829282407407434
+    ],
+    "ci_familywise_t": [
+      -3.4914746479577787,
+      -0.9522464168570353
+    ],
+    "p_exchangeable": 1.999980000199998e-05,
+    "degenerate": false,
+    "assumption": "Independent synthetic seed blocks; t approximately normal block means; sign-flip symmetry is additional. Not inference about real VMs.",
+    "warning": null,
+    "ci95_primary": [
+      -3.0311994144403434,
+      -1.4125216503744706
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "plans": [
+    {
+      "version": "v061",
+      "series": "controlled-v061",
+      "plan_sha256": "417199ad8bacb38e56165e07654d20359dfbcdb1e32e373cc34ac53cab361a9c",
+      "rounds": 6720,
+      "episodes": 56,
+      "independent_seed_blocks": 8,
+      "signed_receipts_and_ledger": true,
+      "exact_causal_actions": true
+    },
+    {
+      "version": "v061",
+      "series": "natural-v061",
+      "plan_sha256": "3d03615d109fa9a90a479f161737944e3bf594725338c3ad644cdcb63ba7fb24",
+      "rounds": 6720,
+      "episodes": 56,
+      "independent_seed_blocks": 8,
+      "signed_receipts_and_ledger": true,
+      "exact_causal_actions": true
+    },
+    {
+      "version": "v070",
+      "series": "B15000000",
+      "plan_sha256": "9148fbf6f4cbed779f70d594e1c93e1520045c3e9d6002d58a9f2c6820836159",
+      "rounds": 720,
+      "episodes": 6,
+      "independent_seed_blocks": 2,
+      "signed_receipts_and_ledger": true,
+      "exact_causal_actions": true
+    },
+    {
+      "version": "v070",
+      "series": "B18000000",
+      "plan_sha256": "481b92af89262d7dc6669bf6b68c98e4d53c1497b0e229ffb5c13b783bb13f53",
+      "rounds": 720,
+      "episodes": 6,
+      "independent_seed_blocks": 2,
+      "signed_receipts_and_ledger": true,
+      "exact_causal_actions": true
+    },
+    {
+      "version": "v070",
+      "series": "B21000000",
+      "plan_sha256": "dc2ebb8115fb0f89f07b8e405708ff119f45c5bcc051e1463a6885d5bcd595ba",
+      "rounds": 720,
+      "episodes": 6,
+      "independent_seed_blocks": 2,
+      "signed_receipts_and_ledger": true,
+      "exact_causal_actions": true
+    },
+    {
+      "version": "v070",
+      "series": "B24000000",
+      "plan_sha256": "d4e1f8a369d236be391664f154ada12f6715cdb184a87774c28d02c18565fe48",
+      "rounds": 720,
+      "episodes": 6,
+      "independent_seed_blocks": 2,
+      "signed_receipts_and_ledger": true,
+      "exact_causal_actions": true
+    },
+    {
+      "version": "v070",
+      "series": "B27000000",
+      "plan_sha256": "9dc2f85c951b35dfef635bc244b14a5390db55e7275ff6c555a0db47222e647c",
+      "rounds": 720,
+      "episodes": 6,
+      "independent_seed_blocks": 2,
+      "signed_receipts_and_ledger": true,
+      "exact_causal_actions": true
+    },
+    {
+      "version": "v070",
+      "series": "B30000000",
+      "plan_sha256": "ad2d77e3d0ae97f94bebd44378be71c48a18ce6cff6385b1e5b9cc55c5812e1b",
+      "rounds": 720,
+      "episodes": 6,
+      "independent_seed_blocks": 2,
+      "signed_receipts_and_ledger": true,
+      "exact_causal_actions": true
+    },
+    {
+      "version": "v070",
+      "series": "proof_switch",
+      "plan_sha256": "2685f4ba5e5119fa2cd87fcd10bdf74f51dd932635158210b3cef5ba94cff753",
+      "rounds": 720,
+      "episodes": 6,
+      "independent_seed_blocks": 2,
+      "signed_receipts_and_ledger": true,
+      "exact_causal_actions": true
+    },
+    {
+      "version": "v070",
+      "series": "booking_windows_cpu",
+      "plan_sha256": "2ca2e1b2070967d9bd00f57c4dffbf50a0c7990268688041670400892b404940",
+      "rounds": 1440,
+      "episodes": 12,
+      "independent_seed_blocks": 2,
+      "signed_receipts_and_ledger": true,
+      "exact_causal_actions": true
+    }
+  ],
+  "rounds": 19920,
+  "versions_not_pooled": true,
+  "scope": "Observed chosen actions only; no counterfactual values; seed/time blocks are sampling units. Raw operational logs are not exported."
+}

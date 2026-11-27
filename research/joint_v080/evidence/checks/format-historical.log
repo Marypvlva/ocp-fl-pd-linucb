@@ -1,0 +1,1553 @@
+unformatted: File would be reformatted
+   --> adaptive_planning/collector_routes.py:2:1
+    |
+1   | """Deliver one coordinator-issued challenge through one or two authorized collectors."""
+2   +
+3   | from concurrent.futures import ThreadPoolExecutor, as_completed
+--------------------------------------------------------------------------------
+17  | def token(key, session, round_id, worker, gateway, command):
+    -     body = json.dumps([session,round_id,worker,gateway,command],sort_keys=True,separators=(',',':')).encode()
+    -     return hmac.new(key,b'OCP/proof-relay/1\x00'+body,sha256).hexdigest()
+18  +     body = json.dumps(
+19  +         [session, round_id, worker, gateway, command], sort_keys=True, separators=(",", ":")
+20  +     ).encode()
+21  +     return hmac.new(key, b"OCP/proof-relay/1\x00" + body, sha256).hexdigest()
+22  |
+23  |
+24  | def forward(edge, header, payload, server):
+    -     body=header['body']
+    -     require(header['sender']=='coordinator' and not payload,'Relay needs coordinator authorization')
+    -     exact_fields(body,{'worker','command','token','emulated_ms'} |
+    -                  ({'workload'} if 'workload' in body else set()))
+    -     i=integer(body['worker'],0,len(edge.workers)-1)
+    -     delay=body['emulated_ms']
+    -     require(type(delay) in (int,float) and math.isfinite(delay) and -2<=delay<=60000,'Invalid link delay')
+    -     deadline=header['deadline_ns']/1e9
+    -     work=body.get('workload',dict(cpu_iterations=0, service_ms=0.))
+    -     exact_fields(work,{'cpu_iterations','service_ms'} |
+    -                  ({'unavailable'} if 'unavailable' in work else set()))
+    -     require(type(work.get('unavailable',False)) is bool,'Invalid collector availability control')
+    -     require(not work.get('unavailable',False),'Controlled proof service unavailable')
+    -     iterations=integer(work['cpu_iterations'],0,100000)
+    -     service=work['service_ms']
+    -     require(type(service) in (int,float) and math.isfinite(service) and 0<=service<=60000,
+    -             'Invalid controlled service delay')
+    -     start,cpu=perf_counter(),thread_time()
+25  +     body = header["body"]
+26  +     require(
+27  +         header["sender"] == "coordinator" and not payload, "Relay needs coordinator authorization"
+28  +     )
+29  +     exact_fields(
+30  +         body,
+31  +         {"worker", "command", "token", "emulated_ms"}
+32  +         | ({"workload"} if "workload" in body else set()),
+33  +     )
+34  +     i = integer(body["worker"], 0, len(edge.workers) - 1)
+35  +     delay = body["emulated_ms"]
+36  +     require(
+37  +         type(delay) in (int, float) and math.isfinite(delay) and -2 <= delay <= 60000,
+38  +         "Invalid link delay",
+39  +     )
+40  +     deadline = header["deadline_ns"] / 1e9
+41  +     work = body.get("workload", dict(cpu_iterations=0, service_ms=0.0))
+42  +     exact_fields(
+43  +         work,
+44  +         {"cpu_iterations", "service_ms"} | ({"unavailable"} if "unavailable" in work else set()),
+45  +     )
+46  +     require(type(work.get("unavailable", False)) is bool, "Invalid collector availability control")
+47  +     require(not work.get("unavailable", False), "Controlled proof service unavailable")
+48  +     iterations = integer(work["cpu_iterations"], 0, 100000)
+49  +     service = work["service_ms"]
+50  +     require(
+51  +         type(service) in (int, float) and math.isfinite(service) and 0 <= service <= 60000,
+52  +         "Invalid controlled service delay",
+53  +     )
+54  +     start, cpu = perf_counter(), thread_time()
+55  |     if service:
+    -         sleep(min(remaining(deadline),service/1000))
+    -     block=bytes(65536) if iterations else b''
+56  +         sleep(min(remaining(deadline), service / 1000))
+57  +     block = bytes(65536) if iterations else b""
+58  |     for step in range(iterations):
+    -         if step%16==0:remaining(deadline)
+59  +         if step % 16 == 0:
+60  +             remaining(deadline)
+61  |         sha256(block).digest()
+    -     work_wall,work_cpu=perf_counter()-start,thread_time()-cpu
+    -     if delay<0:
+62  +     work_wall, work_cpu = perf_counter() - start, thread_time() - cpu
+63  +     if delay < 0:
+64  |         sleep(remaining(deadline))
+    -         raise TimeoutError('No measured response')
+65  +         raise TimeoutError("No measured response")
+66  |     if delay:
+    -         sleep(min(remaining(deadline),delay/1000))
+67  +         sleep(min(remaining(deadline), delay / 1000))
+68  |     remaining(deadline)
+    -     reply,data=rpc(edge.workers[i],server.identity,server.keys,server.session,header['round'],
+    -                'relayed_projection',{'command':body['command'],'token':body['token']},
+    -                b'',deadline,server.meter,shaper=server.shaper)
+    -     if 'workload' in body:
+    -         reply=dict(reply, controlled_work=dict(cpu_iterations=iterations,service_ms=service,
+    -                    wall_s=work_wall,cpu_s=work_cpu))
+    -     return reply,data
+69  +     reply, data = rpc(
+70  +         edge.workers[i],
+71  +         server.identity,
+72  +         server.keys,
+73  +         server.session,
+74  +         header["round"],
+75  +         "relayed_projection",
+76  +         {"command": body["command"], "token": body["token"]},
+77  +         b"",
+78  +         deadline,
+79  +         server.meter,
+80  +         shaper=server.shaper,
+81  +     )
+82  +     if "workload" in body:
+83  +         reply = dict(
+84  +             reply,
+85  +             controlled_work=dict(
+86  +                 cpu_iterations=iterations, service_ms=service, wall_s=work_wall, cpu_s=work_cpu
+87  +             ),
+88  +         )
+89  +     return reply, data
+90  +
+91  |
+92  + def collect(
+93  +     cluster,
+94  +     roster,
+95  +     gateways,
+96  +     command,
+97  +     challenge,
+98  +     phase_end,
+99  +     emulated_ms,
+100 +     metrics,
+101 +     *,
+102 +     cpu_iterations=(0, 0, 0, 0),
+103 +     service_ms=(0.0, 0.0, 0.0, 0.0),
+104 +     unavailable=(),
+105 +     phase_started=None,
+106 +     observation_horizon_ms=None,
+107 + ):
+108 +     require(len(cpu_iterations) == len(service_ms) == 4, "Four collector workloads required")
+109 +     calls = [(g, i) for g in gateways for i in roster]
+110 +     started = now() if phase_started is None else phase_started
+111 +     metrics["collector_phase_budget_ms"] = (
+112 +         max(0.0, 1000 * (phase_end - started))
+113 +         if observation_horizon_ms is None
+114 +         else observation_horizon_ms
+115 +     )
+116 +     metrics["collector_attempts"] = [list(pair) for pair in calls]
+117 +     metrics["collector_workload_observed"] = []
+118 |
+    - def collect(cluster, roster, gateways, command, challenge, phase_end, emulated_ms, metrics,
+    -             *,cpu_iterations=(0,0,0,0),service_ms=(0.,0.,0.,0.),unavailable=(),
+    -             phase_started=None, observation_horizon_ms=None):
+    -     require(len(cpu_iterations)==len(service_ms)==4,'Four collector workloads required')
+    -     calls=[(g,i) for g in gateways for i in roster]
+    -     started=now() if phase_started is None else phase_started
+    -     metrics['collector_phase_budget_ms']=(max(0.,1000*(phase_end-started))
+    -         if observation_horizon_ms is None else observation_horizon_ms)
+    -     metrics['collector_attempts']=[list(pair) for pair in calls]
+    -     metrics['collector_workload_observed']=[]
+    -     def one(g,i):
+    -         auth=token(cluster.keys['coordinator'][f'w{i}'],cluster.session,cluster.round_id,i,g,command)
+    -         msg={'worker':i,'command':command,'token':auth,
+    -              'emulated_ms':0. if emulated_ms is None else min(60000.,float(emulated_ms[i,g]))}
+119 +     def one(g, i):
+120 +         auth = token(
+121 +             cluster.keys["coordinator"][f"w{i}"], cluster.session, cluster.round_id, i, g, command
+122 +         )
+123 +         msg = {
+124 +             "worker": i,
+125 +             "command": command,
+126 +             "token": auth,
+127 +             "emulated_ms": 0.0 if emulated_ms is None else min(60000.0, float(emulated_ms[i, g])),
+128 +         }
+129 |         if cpu_iterations[g] or service_ms[g] or g in unavailable:
+    -             msg['workload']=dict(cpu_iterations=cpu_iterations[g],service_ms=service_ms[g],
+    -                                  unavailable=g in unavailable)
+    -         reply=cluster.call(f'e{g}',cluster.round_id,'relay_projection',msg,deadline=phase_end)
+    -         return reply,now()
+    -     replies={}
+    -     receipts=[]
+    -     errors=[]
+    -     timing={str(g):{} for g in gateways}
+130 +             msg["workload"] = dict(
+131 +                 cpu_iterations=cpu_iterations[g],
+132 +                 service_ms=service_ms[g],
+133 +                 unavailable=g in unavailable,
+134 +             )
+135 +         reply = cluster.call(f"e{g}", cluster.round_id, "relay_projection", msg, deadline=phase_end)
+136 +         return reply, now()
+137 +
+138 +     replies = {}
+139 +     receipts = []
+140 +     errors = []
+141 +     timing = {str(g): {} for g in gateways}
+142 |     with ThreadPoolExecutor(max_workers=len(calls)) as pool:
+    -         futures={pool.submit(one,g,i):(g,i) for g,i in calls}
+143 +         futures = {pool.submit(one, g, i): (g, i) for g, i in calls}
+144 |         for future in as_completed(futures):
+    -             g,i=futures[future]
+145 +             g, i = futures[future]
+146 |             try:
+    -                 (body,raw),arrived=future.result()
+    -                 if 'controlled_work' in body:
+    -                     metrics['collector_workload_observed'].append(dict(gateway=g,worker=i,
+    -                         **body['controlled_work']))
+    -                     body={key:value for key,value in body.items() if key!='controlled_work'}
+    -                 require(arrived<=phase_end,'Reply after proof cut-off')
+    -                 exact_fields(body,{'tags','prepare_s','prepare_cpu_s'})
+    -                 encoded=proof.encoded_message(challenge,i,body['tags'])
+    -                 cluster.public_keys[i].verify(raw,encoded)
+    -             except (OSError,ValueError,InvalidSignature) as e:
+    -                 errors.append(f'e{g}/w{i}: {type(e).__name__}')
+147 +                 (body, raw), arrived = future.result()
+148 +                 if "controlled_work" in body:
+149 +                     metrics["collector_workload_observed"].append(
+150 +                         dict(gateway=g, worker=i, **body["controlled_work"])
+151 +                     )
+152 +                     body = {key: value for key, value in body.items() if key != "controlled_work"}
+153 +                 require(arrived <= phase_end, "Reply after proof cut-off")
+154 +                 exact_fields(body, {"tags", "prepare_s", "prepare_cpu_s"})
+155 +                 encoded = proof.encoded_message(challenge, i, body["tags"])
+156 +                 cluster.public_keys[i].verify(raw, encoded)
+157 +             except (OSError, ValueError, InvalidSignature) as e:
+158 +                 errors.append(f"e{g}/w{i}: {type(e).__name__}")
+159 |                 continue
+    -             elapsed=arrived-started
+    -             receipts.append(dict(worker=i,gateway=g,tags=body['tags'],signature=raw.hex(),
+    -                 session=challenge.session.hex(),epoch=challenge.epoch,round=challenge.round_id,
+    -                 candidate_hash=challenge.candidate_hash.hex(),seeds=[s.hex() for s in challenge.seeds],
+    -                 dimension=challenge.dimension,arrived_at=arrived,elapsed_ms=1000*elapsed))
+    -             name=f'w{i}'
+160 +             elapsed = arrived - started
+161 +             receipts.append(
+162 +                 dict(
+163 +                     worker=i,
+164 +                     gateway=g,
+165 +                     tags=body["tags"],
+166 +                     signature=raw.hex(),
+167 +                     session=challenge.session.hex(),
+168 +                     epoch=challenge.epoch,
+169 +                     round=challenge.round_id,
+170 +                     candidate_hash=challenge.candidate_hash.hex(),
+171 +                     seeds=[s.hex() for s in challenge.seeds],
+172 +                     dimension=challenge.dimension,
+173 +                     arrived_at=arrived,
+174 +                     elapsed_ms=1000 * elapsed,
+175 +                 )
+176 +             )
+177 +             name = f"w{i}"
+178 |             if name in replies:
+    -                 old,_=replies[name]
+    -                 require(old[1]==raw and old[0]['tags']==body['tags'],'Conflicting signed response')
+    -             replies[name]=((body,raw),elapsed)
+    -             timing[str(g)][str(i)]=1000*elapsed
+    -     metrics['collector_ms']=timing
+    -     metrics['collector_receipts']=receipts
+    -     return replies,errors
+179 +                 old, _ = replies[name]
+180 +                 require(
+181 +                     old[1] == raw and old[0]["tags"] == body["tags"], "Conflicting signed response"
+182 +                 )
+183 +             replies[name] = ((body, raw), elapsed)
+184 +             timing[str(g)][str(i)] = 1000 * elapsed
+185 +     metrics["collector_ms"] = timing
+186 +     metrics["collector_receipts"] = receipts
+187 +     return replies, errors
+    |
+
+unformatted: File would be reformatted
+  --> adaptive_planning/crypto_baseline.py:55:27
+   |
+54 |
+   -     return digest_message(packet.worker_id, packet.session_id, packet.epoch, packet.round_id,
+   -                           packet.vector_size, hashlib.sha256(packet.payload).digest())
+55 +     return digest_message(
+56 +         packet.worker_id,
+57 +         packet.session_id,
+58 +         packet.epoch,
+59 +         packet.round_id,
+60 +         packet.vector_size,
+61 +         hashlib.sha256(packet.payload).digest(),
+62 +     )
+63 |
+   |
+
+unformatted: File would be reformatted
+   --> adaptive_planning/distributed.py:95:20
+    |
+94  |         done = threading.Event()
+    -         threads = [threading.Thread(target=self._pipe, args=(a, b, done), daemon=True)
+    -                    for a, b in ((client, upstream), (upstream, client))]
+95  +         threads = [
+96  +             threading.Thread(target=self._pipe, args=(a, b, done), daemon=True)
+97  +             for a, b in ((client, upstream), (upstream, client))
+98  +         ]
+99  |         for t in threads:
+--------------------------------------------------------------------------------
+124 |
+    -     def __init__(self, groups, *, placement, ssh_user=None, ssh_options=(),
+    -                  remote_dir="~/adaptive_planning", remote_python=".venv/bin/python",
+    -                  bind_host="0.0.0.0", proxies=None, physical_faults=True,
+    -                  edge_outage="refuse", control_timeout=10.0, control=None, lease_pin=None, chain_rpc=None, source_hashes=None, **kwargs):
+125 +     def __init__(
+126 +         self,
+127 +         groups,
+128 +         *,
+129 +         placement,
+130 +         ssh_user=None,
+131 +         ssh_options=(),
+132 +         remote_dir="~/adaptive_planning",
+133 +         remote_python=".venv/bin/python",
+134 +         bind_host="0.0.0.0",
+135 +         proxies=None,
+136 +         physical_faults=True,
+137 +         edge_outage="refuse",
+138 +         control_timeout=10.0,
+139 +         control=None,
+140 +         lease_pin=None,
+141 +         chain_rpc=None,
+142 +         source_hashes=None,
+143 +         **kwargs,
+144 +     ):
+145 |         require(clock.MODE == "wall", "Distributed runs require ADAPTIVE_CLOCK=wall")
+146 |         require(kwargs.get("app_byte_budget") is None, "Hard byte budgets need one host")
+    -         require(kwargs.get("network") in (None, PROFILES["unlimited"]),
+    -                 "Use the real network or NetemProxy instead of shared-memory pacing")
+147 +         require(
+148 +             kwargs.get("network") in (None, PROFILES["unlimited"]),
+149 +             "Use the real network or NetemProxy instead of shared-memory pacing",
+150 +         )
+151 |         require(edge_outage in ("refuse", "silent"), "Unknown outage mode")
+--------------------------------------------------------------------------------
+166 |         self.control, self.lease_pin, self.chain_rpc = control, lease_pin, chain_rpc
+    -         self.source_hashes=source_hashes or {}
+    -         self.role_environment={}
+167 +         self.source_hashes = source_hashes or {}
+168 +         self.role_environment = {}
+169 |
+170 |     def _command(self, host):
+171 |         if host == "local":
+172 |             return [sys.executable, "-m", "adaptive_planning.node"], dict(
+    -                 os.environ, ADAPTIVE_CLOCK="wall", PYTHONUNBUFFERED="1")
+173 +                 os.environ, ADAPTIVE_CLOCK="wall", PYTHONUNBUFFERED="1"
+174 +             )
+175 |         target = f"{self.ssh_user}@{host}" if self.ssh_user else host
+    -         script = (f"cd {self.remote_dir} && ADAPTIVE_CLOCK=wall PYTHONUNBUFFERED=1 "
+    -                   f"{self.remote_python} -m adaptive_planning.node")
+176 +         script = (
+177 +             f"cd {self.remote_dir} && ADAPTIVE_CLOCK=wall PYTHONUNBUFFERED=1 "
+178 +             f"{self.remote_python} -m adaptive_planning.node"
+179 +         )
+180 |         return ["ssh", *self.ssh_options, target, "bash -lc " + shlex.quote(script)], None
+181 |
+182 |     def _spec(self, name, args):
+183 |         host = self.placement[name]
+    -         spec = dict(identity=name, session=self.session, rpc_timeout=self.rpc_timeout,
+    -                     keys={peer: key.hex() for peer, key in self.keys[name].items()},
+    -                     bind_host="127.0.0.1" if host == "local" else self.bind_host,
+    -                     advertise_host="127.0.0.1" if host == "local" else host,
+    -                     port=23000+(int(name[1:]) if name.startswith("w") else 16+int(name[1:])) if self.control else 0)
+184 +         spec = dict(
+185 +             identity=name,
+186 +             session=self.session,
+187 +             rpc_timeout=self.rpc_timeout,
+188 +             keys={peer: key.hex() for peer, key in self.keys[name].items()},
+189 +             bind_host="127.0.0.1" if host == "local" else self.bind_host,
+190 +             advertise_host="127.0.0.1" if host == "local" else host,
+191 +             port=23000 + (int(name[1:]) if name.startswith("w") else 16 + int(name[1:]))
+192 +             if self.control
+193 +             else 0,
+194 +         )
+195 |         if self.control:
+    -             spec.update(control=dict(self.control[name]), lease_pin=self.lease_pin, chain_rpc=self.chain_rpc,source_hashes=self.source_hashes,require_chrony=host!='local')
+196 +             spec.update(
+197 +                 control=dict(self.control[name]),
+198 +                 lease_pin=self.lease_pin,
+199 +                 chain_rpc=self.chain_rpc,
+200 +                 source_hashes=self.source_hashes,
+201 +                 require_chrony=host != "local",
+202 +             )
+203 |         if name.startswith("w"):
+204 |             (X, y), total, hidden = args
+    -             spec.update(role="worker", worker=dict(X=X.tolist(), y=[int(v) for v in y],
+    -                                                    total_examples=int(total), hidden=int(hidden)))
+205 +             spec.update(
+206 +                 role="worker",
+207 +                 worker=dict(
+208 +                     X=X.tolist(),
+209 +                     y=[int(v) for v in y],
+210 +                     total_examples=int(total),
+211 +                     hidden=int(hidden),
+212 +                 ),
+213 +             )
+214 |         else:
+215 |             workers, dimension = args
+    -             spec.update(role="edge", edge=dict(
+    -                 workers=[[p.name, p.host, p.port] for p in workers], dimension=int(dimension)))
+216 +             spec.update(
+217 +                 role="edge",
+218 +                 edge=dict(
+219 +                     workers=[[p.name, p.host, p.port] for p in workers], dimension=int(dimension)
+220 +                 ),
+221 +             )
+222 |         return spec
+--------------------------------------------------------------------------------
+235 |             command, env = self._command(self.placement[name])
+    -             process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+    -                                        stderr=subprocess.DEVNULL, env=env, text=True, bufsize=1)
+236 +             process = subprocess.Popen(
+237 +                 command,
+238 +                 stdin=subprocess.PIPE,
+239 +                 stdout=subprocess.PIPE,
+240 +                 stderr=subprocess.DEVNULL,
+241 +                 env=env,
+242 +                 text=True,
+243 +                 bufsize=1,
+244 +             )
+245 |             process.stdin.write(json.dumps(self._spec(name, args)) + "\n")
+--------------------------------------------------------------------------------
+257 |             require(info is not None and "port" in info, f"Role {name} failed to start")
+    -             self.role_environment[name]={k:v for k,v in info.items() if k!="key"}
+258 +             self.role_environment[name] = {k: v for k, v in info.items() if k != "key"}
+259 |             host, port = info["host"], int(info["port"])
+--------------------------------------------------------------------------------
+267 |                 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+268 +
+269 |                 self.public_keys[int(name[1:])] = Ed25519PublicKey.from_public_bytes(
+    -                     bytes.fromhex(info["key"]))
+270 +                     bytes.fromhex(info["key"])
+271 +                 )
+272 |
+--------------------------------------------------------------------------------
+283 |         for name, seq in pending.items():
+    -             ack = self.replies[name].get(timeout=max(.01, deadline-time.monotonic()))
+    -             require(ack is not None and ack.get('seq') == seq and 'error' not in ack,
+    -                     f'Grant validation failed at {name}: {ack}')
+    -             require(ack['grant']['digest'] == request['digest'], 'Grant acknowledgement mismatch')
+    -             answers[name] = ack['grant']
+284 +             ack = self.replies[name].get(timeout=max(0.01, deadline - time.monotonic()))
+285 +             require(
+286 +                 ack is not None and ack.get("seq") == seq and "error" not in ack,
+287 +                 f"Grant validation failed at {name}: {ack}",
+288 +             )
+289 +             require(ack["grant"]["digest"] == request["digest"], "Grant acknowledgement mismatch")
+290 +             answers[name] = ack["grant"]
+291 |         return answers
+--------------------------------------------------------------------------------
+320 |             result = super().run_round(
+    -                 model, action, fault=replace(fault, failed_edges=(), stalled_edges=()), **kwargs)
+321 +                 model, action, fault=replace(fault, failed_edges=(), stalled_edges=()), **kwargs
+322 +             )
+323 |             result.metrics["physical_outages"] = sorted(modes)
+--------------------------------------------------------------------------------
+336 |         from pathlib import Path
+    -         destination=Path(destination)
+    -         destination.mkdir(parents=True,exist_ok=True)
+    -         errors=[]
+    -         for name,options in (self.control or {}).items():
+    -             if name=='coordinator' or not options.get('log_path'):continue
+    -             target=destination/f'{name}.jsonl'
+    -             host=self.placement[name]
+337 +
+338 +         destination = Path(destination)
+339 +         destination.mkdir(parents=True, exist_ok=True)
+340 +         errors = []
+341 +         for name, options in (self.control or {}).items():
+342 +             if name == "coordinator" or not options.get("log_path"):
+343 +                 continue
+344 +             target = destination / f"{name}.jsonl"
+345 +             host = self.placement[name]
+346 |             try:
+    -                 if host=='local':
+    -                     shutil.copyfile(options['log_path'],target)
+347 +                 if host == "local":
+348 +                     shutil.copyfile(options["log_path"], target)
+349 |                 else:
+    -                     with target.open('wb') as stream:
+    -                         subprocess.run(['ssh',*self.ssh_options,
+    -                             f'{self.ssh_user}@{host}' if self.ssh_user else host,
+    -                             'cat -- '+shlex.quote(options['log_path'])],stdout=stream,stderr=subprocess.PIPE,
+    -                             check=True,timeout=self.control_timeout)
+    -             except (OSError,subprocess.SubprocessError) as exc:
+    -                 errors.append(dict(role=name,error_type=type(exc).__name__))
+350 +                     with target.open("wb") as stream:
+351 +                         subprocess.run(
+352 +                             [
+353 +                                 "ssh",
+354 +                                 *self.ssh_options,
+355 +                                 f"{self.ssh_user}@{host}" if self.ssh_user else host,
+356 +                                 "cat -- " + shlex.quote(options["log_path"]),
+357 +                             ],
+358 +                             stdout=stream,
+359 +                             stderr=subprocess.PIPE,
+360 +                             check=True,
+361 +                             timeout=self.control_timeout,
+362 +                         )
+363 +             except (OSError, subprocess.SubprocessError) as exc:
+364 +                 errors.append(dict(role=name, error_type=type(exc).__name__))
+365 |         return errors
+--------------------------------------------------------------------------------
+394 |     if path_or_dict == "local":
+    -         return {**{f"w{i}": "local" for i in range(workers)}, **{f"e{i}": "local" for i in range(4)}}
+395 +         return {
+396 +             **{f"w{i}": "local" for i in range(workers)},
+397 +             **{f"e{i}": "local" for i in range(4)},
+398 +         }
+399 |     data = path_or_dict
+--------------------------------------------------------------------------------
+407 |     require(len(edges) == 4 and hosts, "Placement needs worker hosts and four edge hosts")
+    -     return {**{f"w{i}": hosts[i % len(hosts)] for i in range(workers)},
+    -             **{f"e{i}": edges[i] for i in range(4)}}
+408 +     return {
+409 +         **{f"w{i}": hosts[i % len(hosts)] for i in range(workers)},
+410 +         **{f"e{i}": edges[i] for i in range(4)},
+411 +     }
+    |
+
+unformatted: File would be reformatted
+   --> adaptive_planning/node.py:31:9
+    |
+30  | def build(spec):
+    -     root=Path(__file__).resolve().parents[1]
+    -     for rel,digest in spec.get('source_hashes',{}).items():
+    -         path=(root/rel).resolve()
+    -         if not path.is_relative_to(root) or sha256(path.read_bytes()).hexdigest()!=digest:
+    -             raise ValueError('Remote source manifest differs from coordinator')
+31  +     root = Path(__file__).resolve().parents[1]
+32  +     for rel, digest in spec.get("source_hashes", {}).items():
+33  +         path = (root / rel).resolve()
+34  +         if not path.is_relative_to(root) or sha256(path.read_bytes()).hexdigest() != digest:
+35  +             raise ValueError("Remote source manifest differs from coordinator")
+36  |     keys = {name: bytes.fromhex(value) for name, value in spec["keys"].items()}
+--------------------------------------------------------------------------------
+50  |     shaper = None
+    -     if 'control' in spec:
+51  +     if "control" in spec:
+52  |         from .distributed_control import ControlClient, RemoteBudget
+53  |         from .lease_guard import LeaseGuard, DistributedShaper, read_evidence
+    -         client = ControlClient(**spec['control'])
+    -         pin = spec['lease_pin']
+    -         if spec.get('chain_rpc'):
+54  +
+55  +         client = ControlClient(**spec["control"])
+56  +         pin = spec["lease_pin"]
+57  +         if spec.get("chain_rpc"):
+58  |             from web3 import Web3
+    -             w3 = Web3(Web3.HTTPProvider(spec['chain_rpc'], request_kwargs={'timeout': 5}))
+59  +
+60  +             w3 = Web3(Web3.HTTPProvider(spec["chain_rpc"], request_kwargs={"timeout": 5}))
+61  |             from web3.middleware import ExtraDataToPOAMiddleware
+    -             w3.middleware_onion.inject(ExtraDataToPOAMiddleware,layer=0)
+62  +
+63  +             w3.middleware_onion.inject(ExtraDataToPOAMiddleware, layer=0)
+64  |             reader = lambda request: read_evidence(w3, pin, request)
+65  |         else:
+    -             reader = lambda request: client.call('evidence', request)
+66  +             reader = lambda request: client.call("evidence", request)
+67  |         shaper = DistributedShaper(RemoteBudget(client), LeaseGuard(identity, pin, reader))
+--------------------------------------------------------------------------------
+142 |
+    -     emit(dict(port=gate.port, key=key, pid=os.getpid(), host=spec.get("advertise_host", "127.0.0.1"),platform=platform.platform(),python=platform.python_version()))
+143 +     emit(
+144 +         dict(
+145 +             port=gate.port,
+146 +             key=key,
+147 +             pid=os.getpid(),
+148 +             host=spec.get("advertise_host", "127.0.0.1"),
+149 +             platform=platform.platform(),
+150 +             python=platform.python_version(),
+151 +         )
+152 +     )
+153 |
+--------------------------------------------------------------------------------
+158 |                 command = json.loads(line)
+    -                 if 'grant' in command:
+159 +                 if "grant" in command:
+160 |                     try:
+    -                         clock_info=None
+    -                         if spec.get('require_chrony'):
+    -                             tracking=subprocess.check_output(['chronyc','tracking'],text=True,timeout=5)
+    -                             offset=re.search(r'System time\s*:\s*([0-9.]+)',tracking)
+    -                             if not offset or float(offset.group(1))>.005 or not re.search(r'Leap status\s*:\s*Normal',tracking):
+    -                                 raise ValueError('Clock not synchronized within 5ms')
+    -                             clock_info=tracking
+    -                         ack = server.shaper.guard.install(command['grant'])
+    -                         ack['chrony']=clock_info
+    -                         emit(dict(seq=command['seq'], grant=ack))
+161 +                         clock_info = None
+162 +                         if spec.get("require_chrony"):
+163 +                             tracking = subprocess.check_output(
+164 +                                 ["chronyc", "tracking"], text=True, timeout=5
+165 +                             )
+166 +                             offset = re.search(r"System time\s*:\s*([0-9.]+)", tracking)
+167 +                             if (
+168 +                                 not offset
+169 +                                 or float(offset.group(1)) > 0.005
+170 +                                 or not re.search(r"Leap status\s*:\s*Normal", tracking)
+171 +                             ):
+172 +                                 raise ValueError("Clock not synchronized within 5ms")
+173 +                             clock_info = tracking
+174 +                         ack = server.shaper.guard.install(command["grant"])
+175 +                         ack["chrony"] = clock_info
+176 +                         emit(dict(seq=command["seq"], grant=ack))
+177 |                     except Exception as exc:
+    -                         emit(dict(seq=command['seq'], error=repr(exc)))
+178 +                         emit(dict(seq=command["seq"], error=repr(exc)))
+179 |                 else:
+--------------------------------------------------------------------------------
+197 |         gate.close()
+    -         client=getattr(getattr(server.shaper,'byte_budget',None),'client',None)
+    -         if client and hasattr(client,'close'):client.close()
+198 +         client = getattr(getattr(server.shaper, "byte_budget", None), "client", None)
+199 +         if client and hasattr(client, "close"):
+200 +             client.close()
+201 |
+    |
+
+unformatted: File would be reformatted
+   --> adaptive_planning/randomized_check.py:297:34
+    |
+296 |         for worker_id, (digest, signature) in self.receipts.items():
+    -             msg = digest_message(worker_id, self.session, self.epoch, self.round_id, dimension, digest)
+297 +             msg = digest_message(
+298 +                 worker_id, self.session, self.epoch, self.round_id, dimension, digest
+299 +             )
+300 |             try:
+    |
+
+unformatted: File would be reformatted
+   --> adaptive_planning/stand_check.py:30:11
+    |
+29  |
+    - def check(placement="local", workers=4, latency_ms=0.0, outage="refuse", rpc_timeout=1.0,
+    -           repeats=5, ssh=None):
+30  + def check(
+31  +     placement="local",
+32  +     workers=4,
+33  +     latency_ms=0.0,
+34  +     outage="refuse",
+35  +     rpc_timeout=1.0,
+36  +     repeats=5,
+37  +     ssh=None,
+38  + ):
+39  |     groups, _, _ = make_workers(workers)
+40  |     roles = load_placement(placement, len(groups))
+    -     proxies = ({n: dict(latency_ms=latency_ms, jitter_ms=latency_ms / 4) for n in roles}
+    -                if latency_ms else None)
+41  +     proxies = (
+42  +         {n: dict(latency_ms=latency_ms, jitter_ms=latency_ms / 4) for n in roles}
+43  +         if latency_ms
+44  +         else None
+45  +     )
+46  |     out = dict(placement=roles, outage=outage, clock=clock.MODE)
+    -     with RemoteCluster(groups, placement=roles, hidden=8, rpc_timeout=rpc_timeout, proxies=proxies,
+    -                        edge_outage=outage, **(ssh or {})) as cluster:
+47  +     with RemoteCluster(
+48  +         groups,
+49  +         placement=roles,
+50  +         hidden=8,
+51  +         rpc_timeout=rpc_timeout,
+52  +         proxies=proxies,
+53  +         edge_outage=outage,
+54  +         **(ssh or {}),
+55  +     ) as cluster:
+56  |         out["role_processes"] = len(cluster.remote)
+57  |         model = make_model(hidden=8)
+58  |         healthy = [timed(cluster, model, a) for a in ("F+P", "F+B", "R+P", "R+B") * repeats]
+    -         out["healthy"] = dict(accepted=sum(r.accepted for r, _ in healthy), of=len(healthy),
+    -                               median_wall_s=statistics.median(w for _, w in healthy))
+59  +         out["healthy"] = dict(
+60  +             accepted=sum(r.accepted for r, _ in healthy),
+61  +             of=len(healthy),
+62  +             median_wall_s=statistics.median(w for _, w in healthy),
+63  +         )
+64  |         before = flatten_model(model)
+65  |         down_f, wall_f = timed(cluster, model, "F+P", Fault(failed_edges=(0,)))
+    -         out["primary_down_F"] = dict(accepted=down_f.accepted, wall_s=wall_f,
+    -                                      outages=down_f.metrics.get("physical_outages"),
+    -                                      model_unchanged=flatten_model(model) == before,
+    -                                      errors=[e[:80] for e in down_f.errors][:3])
+66  +         out["primary_down_F"] = dict(
+67  +             accepted=down_f.accepted,
+68  +             wall_s=wall_f,
+69  +             outages=down_f.metrics.get("physical_outages"),
+70  +             model_unchanged=flatten_model(model) == before,
+71  +             errors=[e[:80] for e in down_f.errors][:3],
+72  +         )
+73  |         down_r, wall_r = timed(cluster, model, "R+P", Fault(failed_edges=(0,)))
+    -         out["primary_down_R"] = dict(accepted=down_r.accepted, wall_s=wall_r,
+    -                                      outages=down_r.metrics.get("physical_outages"))
+74  +         out["primary_down_R"] = dict(
+75  +             accepted=down_r.accepted, wall_s=wall_r, outages=down_r.metrics.get("physical_outages")
+76  +         )
+77  |         both, wall_b = timed(cluster, model, "R+B", Fault(failed_edges=(0, 2)))
+--------------------------------------------------------------------------------
+96  |     out["alive_after_close"] = sum(p.poll() is None for p in cluster.remote.values())
+    -     ok = (out["healthy"]["accepted"] == out["healthy"]["of"]
+    -           and not out["primary_down_F"]["accepted"] and out["primary_down_F"]["model_unchanged"]
+    -           and out["primary_down_R"]["accepted"] and not out["both_down_R"]["accepted"]
+    -           and not out["missing_projection_F+P"]["accepted"]
+    -           and out["missing_projection_F+B"]["accepted"] and out["recovered"]["accepted"])
+97  +     ok = (
+98  +         out["healthy"]["accepted"] == out["healthy"]["of"]
+99  +         and not out["primary_down_F"]["accepted"]
+100 +         and out["primary_down_F"]["model_unchanged"]
+101 +         and out["primary_down_R"]["accepted"]
+102 +         and not out["both_down_R"]["accepted"]
+103 +         and not out["missing_projection_F+P"]["accepted"]
+104 +         and out["missing_projection_F+B"]["accepted"]
+105 +         and out["recovered"]["accepted"]
+106 +     )
+107 |     out["passed"] = bool(ok)
+--------------------------------------------------------------------------------
+124 |         placement, ssh = {"roles": data["roles"]}, data.get("ssh")
+    -     out = check(placement, args.workers, args.latency_ms, args.outage, args.rpc_timeout,
+    -                 args.repeats, ssh)
+125 +     out = check(
+126 +         placement, args.workers, args.latency_ms, args.outage, args.rpc_timeout, args.repeats, ssh
+127 +     )
+128 |     text = json.dumps(out, indent=1, default=str)
+    |
+
+unformatted: File would be reformatted
+   --> adaptive_planning/tcp_network.py:167:54
+    |
+166 |             return "edge"
+    -         if header["response"] and header["kind"] in ("compute", "aggregate", "projection", "signed_recovery", "open_committed"):
+167 +         if header["response"] and header["kind"] in (
+168 +             "compute",
+169 +             "aggregate",
+170 +             "projection",
+171 +             "signed_recovery",
+172 +             "open_committed",
+173 +         ):
+174 |             return "verifier"
+    |
+
+unformatted: File would be reformatted
+    --> adaptive_planning/tcp_runtime.py:229:55
+     |
+228  |                     digest = baseline.hashlib.sha256(raw).digest()
+     -                     message = baseline.digest_message(self.worker_id, bytes.fromhex(server.session),
+     -                                                       1, self.round_id, update.size, digest)
+229  +                     message = baseline.digest_message(
+230  +                         self.worker_id,
+231  +                         bytes.fromhex(server.session),
+232  +                         1,
+233  +                         self.round_id,
+234  +                         update.size,
+235  +                         digest,
+236  +                     )
+237  |                     data = digest + self.worker.private_key.sign(message)
+--------------------------------------------------------------------------------
+253  |             if kind == "grant_spares":
+     -                 require(header["sender"] == "coordinator" and self.late_map,
+     -                         "The coordinator must authorize a late placement")
+254  +                 require(
+255  +                     header["sender"] == "coordinator" and self.late_map,
+256  +                     "The coordinator must authorize a late placement",
+257  +                 )
+258  |                 exact_fields(body, {"cross"})
+259  |                 require(type(body["cross"]) is bool, "Invalid spare map")
+     -                 require(not self.map_granted or self.cross_spares == body["cross"],
+     -                         "A conflicting spare map was already granted")
+260  +                 require(
+261  +                     not self.map_granted or self.cross_spares == body["cross"],
+262  +                     "A conflicting spare map was already granted",
+263  +                 )
+264  |                 self.cross_spares = body["cross"]
+--------------------------------------------------------------------------------
+268  |                 exact_fields(body, set())
+     -                 require(header["sender"] == "coordinator" and self.allow_signed_recovery and
+     -                         self.commit_updates, "Opening not authorized for this round")
+269  +                 require(
+270  +                     header["sender"] == "coordinator"
+271  +                     and self.allow_signed_recovery
+272  +                     and self.commit_updates,
+273  +                     "Opening not authorized for this round",
+274  +                 )
+275  |                 require(not self.missing_full_update, "Signed update unavailable")
+276  |                 return {}, self.worker.update.astype("<i8", copy=False).tobytes()
+277  |             if kind == "signed_recovery":
+278  |                 exact_fields(body, set())
+     -                 require(header["sender"] == "coordinator" and self.allow_signed_recovery,
+     -                         "This round does not authorize signed full recovery")
+279  +                 require(
+280  +                     header["sender"] == "coordinator" and self.allow_signed_recovery,
+281  +                     "This round does not authorize signed full recovery",
+282  +                 )
+283  |                 require(not self.missing_full_update, "Signed update unavailable")
+     -                 packet = baseline.make_packet(self.worker.private_key, self.worker_id,
+     -                                               self.worker.update, bytes.fromhex(server.session),
+     -                                               1, self.round_id)
+284  +                 packet = baseline.make_packet(
+285  +                     self.worker.private_key,
+286  +                     self.worker_id,
+287  +                     self.worker.update,
+288  +                     bytes.fromhex(server.session),
+289  +                     1,
+290  +                     self.round_id,
+291  +                 )
+292  |                 return {}, packet.payload + packet.signature
+--------------------------------------------------------------------------------
+296  |                 spare = 2 + (1 - lane if self.cross_spares else lane)
+     -                 require(header["sender"] == f"e{lane}" or
+     -                         (self.map_granted and header["sender"] == f"e{spare}"), "Wrong edge lane")
+297  +                 require(
+298  +                     header["sender"] == f"e{lane}"
+299  +                     or (self.map_granted and header["sender"] == f"e{spare}"),
+300  +                     "Wrong edge lane",
+301  +                 )
+302  |                 indices = lane_indices(self.model.nparam, lane)
+303  |                 return {"size": len(indices)}, self.worker.update[indices].astype("<i8").tobytes()
+     -             if kind in ("projection","relayed_projection"):
+     -                 relay = kind=="relayed_projection"
+304  +             if kind in ("projection", "relayed_projection"):
+305  +                 relay = kind == "relayed_projection"
+306  |                 if relay:
+     -                     exact_fields(body, {"command","token"})
+     -                     sender=header["sender"]
+     -                     require(sender in ("e0","e1","e2","e3"), "Unregistered proof collector")
+     -                     expected=collector_routes.token(server.keys["coordinator"],server.session,round_id,
+     -                                                     self.worker_id,int(sender[1:]),body["command"])
+     -                     require(type(body["token"]) is str and secrets.compare_digest(body["token"],expected),
+     -                             "Invalid collector grant")
+     -                     body=body["command"]
+307  +                     exact_fields(body, {"command", "token"})
+308  +                     sender = header["sender"]
+309  +                     require(sender in ("e0", "e1", "e2", "e3"), "Unregistered proof collector")
+310  +                     expected = collector_routes.token(
+311  +                         server.keys["coordinator"],
+312  +                         server.session,
+313  +                         round_id,
+314  +                         self.worker_id,
+315  +                         int(sender[1:]),
+316  +                         body["command"],
+317  +                     )
+318  +                     require(
+319  +                         type(body["token"]) is str
+320  +                         and secrets.compare_digest(body["token"], expected),
+321  +                         "Invalid collector grant",
+322  +                     )
+323  +                     body = body["command"]
+324  |                 else:
+--------------------------------------------------------------------------------
+341  |                 if relay and self.relay_reply is not None:
+     -                     require(self.relay_reply[0]==identity,"Conflicting relayed challenge")
+342  +                     require(self.relay_reply[0] == identity, "Conflicting relayed challenge")
+343  |                     return self.relay_reply[1]
+--------------------------------------------------------------------------------
+352  |                 reply = self.worker.reply(challenge)
+     -                 response = dict(
+     -                     tags=list(reply.tags),
+     -                     prepare_s=perf_counter() - start,
+     -                     prepare_cpu_s=thread_time() - cpu,
+     -                 ), reply.signature
+353  +                 response = (
+354  +                     dict(
+355  +                         tags=list(reply.tags),
+356  +                         prepare_s=perf_counter() - start,
+357  +                         prepare_cpu_s=thread_time() - cpu,
+358  +                     ),
+359  +                     reply.signature,
+360  +                 )
+361  |                 if relay:
+     -                     self.relay_reply=(identity,response)
+362  +                     self.relay_reply = (identity, response)
+363  |                 return response
+--------------------------------------------------------------------------------
+374  |     def handle(self, header, payload, server):
+     -         if header["kind"]=="relay_projection":
+     -             return collector_routes.forward(self,header,payload,server)
+375  +         if header["kind"] == "relay_projection":
+376  +             return collector_routes.forward(self, header, payload, server)
+377  |         if header["kind"] == "ready_spare":
+     -             require(header["sender"] == "coordinator" and self.node in (2,3) and not payload,
+     -                     "A readiness request requires an authorized spare")
+378  +             require(
+379  +                 header["sender"] == "coordinator" and self.node in (2, 3) and not payload,
+380  +                 "A readiness request requires an authorized spare",
+381  +             )
+382  |             exact_fields(header["body"], {"unavailable"})
+--------------------------------------------------------------------------------
+481  |     def connection(self, sock, queued_at=None):
+     -         queue_s = max(0.,perf_counter()-queued_at) if queued_at is not None else 0.
+482  +         queue_s = max(0.0, perf_counter() - queued_at) if queued_at is not None else 0.0
+483  |         header = None
+--------------------------------------------------------------------------------
+738  |         if proof_collectors is not None:
+     -             require(action.endswith("+P") and self.selection_authority is not None,"Collector needs certified P")
+     -             require(isinstance(proof_collectors,(list,tuple)) and 1<=len(proof_collectors)<=2 and
+     -                     all(type(g) is int and 0<=g<4 for g in proof_collectors) and
+     -                     len(set(proof_collectors))==len(proof_collectors),"Invalid collector grant")
+     -             require(type(proof_budget_ms) in (float,int) and 0<proof_budget_ms<=60000,"Invalid proof window")
+739  +             require(
+740  +                 action.endswith("+P") and self.selection_authority is not None,
+741  +                 "Collector needs certified P",
+742  +             )
+743  +             require(
+744  +                 isinstance(proof_collectors, (list, tuple))
+745  +                 and 1 <= len(proof_collectors) <= 2
+746  +                 and all(type(g) is int and 0 <= g < 4 for g in proof_collectors)
+747  +                 and len(set(proof_collectors)) == len(proof_collectors),
+748  +                 "Invalid collector grant",
+749  +             )
+750  +             require(
+751  +                 type(proof_budget_ms) in (float, int) and 0 < proof_budget_ms <= 60000,
+752  +                 "Invalid proof window",
+753  +             )
+754  |         require(type(cross_spares) is bool and type(commit_updates) is bool, "Invalid round mode")
+755  |         require(not commit_updates or recovery_gate is not None, "Selective repair requires a gate")
+     -         require(type(probe_spares) is bool and (not probe_spares or recovery_gate is not None),
+     -                 "Late placement requires an enabled gate")
+756  +         require(
+757  +             type(probe_spares) is bool and (not probe_spares or recovery_gate is not None),
+758  +             "Late placement requires an enabled gate",
+759  +         )
+760  |         require(recovery_gate is None or action == "F+P", "Deferred recovery starts at F+P")
+--------------------------------------------------------------------------------
+892  |                     digest, signature = data[:32], data[32:]
+     -                     msg = baseline.digest_message(worker_id, bytes.fromhex(self.session), 1,
+     -                                                   self.round_id, self.dimension, digest)
+893  +                     msg = baseline.digest_message(
+894  +                         worker_id,
+895  +                         bytes.fromhex(self.session),
+896  +                         1,
+897  +                         self.round_id,
+898  +                         self.dimension,
+899  +                         digest,
+900  +                     )
+901  |                     try:
+--------------------------------------------------------------------------------
+911  |             lanes = {0: [], 1: []}
+912  +
+913  |             def assigned_lane(node):
+     -                 return (1-node%2) if cross_spares and node >= 2 else node%2
+914  +                 return (1 - node % 2) if cross_spares and node >= 2 else node % 2
+915  |
+--------------------------------------------------------------------------------
+923  |                                 "fail": i in fault.failed_edges,
+     -                                 **({"assigned_lane": assigned_lane(i)} if cross_spares and i >= 2 else {}),
+924  +                                 **(
+925  +                                     {"assigned_lane": assigned_lane(i)}
+926  +                                     if cross_spares and i >= 2
+927  +                                     else {}
+928  +                                 ),
+929  |                                 "corrupt": i in fault.corrupt_edges,
+--------------------------------------------------------------------------------
+966  |                         result.errors.append(f"{name}: malformed replica: {exc}")
+967  +
+968  |             t = perf_counter()
+--------------------------------------------------------------------------------
+974  |                     if probe_spares:
+     -                         unavailable = (fault.failed_edges if fault.unavailable_at_probe is None
+     -                                        else fault.unavailable_at_probe)
+975  +                         unavailable = (
+976  +                             fault.failed_edges
+977  +                             if fault.unavailable_at_probe is None
+978  +                             else fault.unavailable_at_probe
+979  +                         )
+980  |                         # Fault flags go only to the isolated service. The scheduling decision
+981  |                         # below consumes the actual authenticated replies, never those flags.
+982  |                         offers, offer_errors = self.parallel(
+     -                             [(f"e{j}", "ready_spare", {"unavailable": j in unavailable}, b"")
+     -                              for j in (2, 3)], min(deadline, monotonic() + .06))
+983  +                             [
+984  +                                 (f"e{j}", "ready_spare", {"unavailable": j in unavailable}, b"")
+985  +                                 for j in (2, 3)
+986  +                             ],
+987  +                             min(deadline, monotonic() + 0.06),
+988  +                         )
+989  |                         result.errors.extend(offer_errors)
+     -                         ready = {int(name[1:]) for name, ((body, data), _) in offers.items()
+     -                                  if body == {"ready": True} and not data}
+990  +                         ready = {
+991  +                             int(name[1:])
+992  +                             for name, ((body, data), _) in offers.items()
+993  +                             if body == {"ready": True} and not data
+994  +                         }
+995  |                         metrics["ready_spares"] = sorted(ready)
+     -                         eligible = [m for m in (cross_spares, not cross_spares)
+     -                                     if all(2+(1-i if m else i) in ready for i in missing)]
+996  +                         eligible = [
+997  +                             m
+998  +                             for m in (cross_spares, not cross_spares)
+999  +                             if all(2 + (1 - i if m else i) in ready for i in missing)
+1000 +                         ]
+1001 |                         require(bool(eligible), "No responding spare for this fragment set")
+1002 |                         cross_spares = eligible[0]
+1003 |                         grants, grant_errors = self.parallel(
+     -                             [(f"w{i}", "grant_spares", {"cross": cross_spares}, b"")
+     -                              for i in selected], deadline)
+1004 +                             [
+1005 +                                 (f"w{i}", "grant_spares", {"cross": cross_spares}, b"")
+1006 +                                 for i in selected
+1007 +                             ],
+1008 +                             deadline,
+1009 +                         )
+1010 |                         result.errors.extend(grant_errors)
+     -                         metrics["grant_complete"] = (
+     -                             set(grants) == {f"w{i}" for i in selected}
+     -                             and all(body == {} and not data for (body, data), _ in grants.values()))
+1011 +                         metrics["grant_complete"] = set(grants) == {
+1012 +                             f"w{i}" for i in selected
+1013 +                         } and all(body == {} and not data for (body, data), _ in grants.values())
+1014 |                         require(metrics["grant_complete"], "Incomplete spare authorization")
+--------------------------------------------------------------------------------
+1073 |                             replies, errors = self.parallel(
+     -                                 [(f"w{i}", "projection", command, b"") for i in selected], deadline)
+1074 +                                 [(f"w{i}", "projection", command, b"") for i in selected], deadline
+1075 +                             )
+1076 |                         else:
+     -                             phase_started=monotonic()
+     -                             phase_end=min(deadline,phase_started+proof_budget_ms/1000)
+     -                             replies,errors=collector_routes.collect(self,selected,proof_collectors,command,
+     -                                 challenge,phase_end,emulated_link_ms,metrics,
+1077 +                             phase_started = monotonic()
+1078 +                             phase_end = min(deadline, phase_started + proof_budget_ms / 1000)
+1079 +                             replies, errors = collector_routes.collect(
+1080 +                                 self,
+1081 +                                 selected,
+1082 +                                 proof_collectors,
+1083 +                                 command,
+1084 +                                 challenge,
+1085 +                                 phase_end,
+1086 +                                 emulated_link_ms,
+1087 +                                 metrics,
+1088 |                                 cpu_iterations=fault.collector_cpu_iterations,
+1089 |                                 service_ms=fault.collector_service_ms,
+1090 |                                 unavailable=fault.unavailable_collectors,
+1091 |                                 phase_started=phase_started,
+     -                                 observation_horizon_ms=min(proof_budget_ms,
+     -                                     max(0.,1000*(deadline-phase_started))))
+1092 +                                 observation_horizon_ms=min(
+1093 +                                     proof_budget_ms, max(0.0, 1000 * (deadline - phase_started))
+1094 +                                 ),
+1095 +                             )
+1096 |                         metrics["projection_rpc_wall_s"] += perf_counter() - t
+--------------------------------------------------------------------------------
+1119 |                                 full, errors = self.parallel(
+     -                                     [(f"w{i}", rpc_name, {}, b"") for i in recover_ids], deadline)
+1120 +                                     [(f"w{i}", rpc_name, {}, b"") for i in recover_ids], deadline
+1121 +                                 )
+1122 |                                 metrics["opened_workers"] = sorted(int(n[1:]) for n in full)
+--------------------------------------------------------------------------------
+1132 |                                         continue
+     -                                     require(len(data) == self.dimension * 8 + 64,
+     -                                             "Wrong signed recovery length")
+     -                                     packets.append(baseline.SignedUpdate(
+     -                                         int(name[1:]), bytes.fromhex(self.session), 1, self.round_id,
+     -                                         self.dimension, data[:-64], data[-64:]))
+1133 +                                     require(
+1134 +                                         len(data) == self.dimension * 8 + 64,
+1135 +                                         "Wrong signed recovery length",
+1136 +                                     )
+1137 +                                     packets.append(
+1138 +                                         baseline.SignedUpdate(
+1139 +                                             int(name[1:]),
+1140 +                                             bytes.fromhex(self.session),
+1141 +                                             1,
+1142 +                                             self.round_id,
+1143 +                                             self.dimension,
+1144 +                                             data[:-64],
+1145 +                                             data[-64:],
+1146 +                                         )
+1147 +                                     )
+1148 |                                 t, cpu = perf_counter(), thread_time()
+1149 |                                 try:
+1150 |                                     if commit_updates:
+     -                                         require(set(openings) == set(missing), "Incomplete opening set")
+1151 +                                         require(
+1152 +                                             set(openings) == set(missing), "Incomplete opening set"
+1153 +                                         )
+1154 |                                         verified = verifier.finish(signed, openings=openings)
+1155 |                                         metrics["accepted_check"] = "mixed_projection"
+1156 |                                     else:
+1157 |                                         verified = baseline.verify_and_reconstruct(
+     -                                             packets, selected_keys, bytes.fromhex(self.session), 1,
+     -                                             self.round_id, np.array_split(candidate, min(BLOCKS, self.dimension)),
+     -                                             vector_size=self.dimension, blocks=min(BLOCKS, self.dimension),
+     -                                             max_abs_update=MAX_UPDATE)
+1158 +                                             packets,
+1159 +                                             selected_keys,
+1160 +                                             bytes.fromhex(self.session),
+1161 +                                             1,
+1162 +                                             self.round_id,
+1163 +                                             np.array_split(candidate, min(BLOCKS, self.dimension)),
+1164 +                                             vector_size=self.dimension,
+1165 +                                             blocks=min(BLOCKS, self.dimension),
+1166 +                                             max_abs_update=MAX_UPDATE,
+1167 +                                         )
+1168 |                                         metrics["accepted_check"] = "exact_full"
+--------------------------------------------------------------------------------
+1232 |                     errors.append(str(exc))
+     -         client=getattr(self.application_budget,'client',None)
+     -         if client and hasattr(client,'telemetry'):
+     -             snapshots['coordinator']['control_client']=client.telemetry.snapshot()
+1233 +         client = getattr(self.application_budget, "client", None)
+1234 +         if client and hasattr(client, "telemetry"):
+1235 +             snapshots["coordinator"]["control_client"] = client.telemetry.snapshot()
+1236 |         metrics = {
+     -             "control_clients": {name: values['control_client'] for name,values in snapshots.items() if 'control_client' in values},
+1237 +             "control_clients": {
+1238 +                 name: values["control_client"]
+1239 +                 for name, values in snapshots.items()
+1240 +                 if "control_client" in values
+1241 +             },
+1242 |             "app_tx_bytes": int(sum(s.get("tx_bytes", 0) for s in snapshots.values())),
+--------------------------------------------------------------------------------
+1251 |             ),
+     -             "server_queue_wait_sum_s": sum(s.get("server_queue_wait_s",0) for s in snapshots.values()),
+1252 +             "server_queue_wait_sum_s": sum(
+1253 +                 s.get("server_queue_wait_s", 0) for s in snapshots.values()
+1254 +             ),
+1255 |             "server_protocol_errors": sum(s.get("protocol_errors", 0) for s in snapshots.values()),
+     |
+
+unformatted: File would be reformatted
+   --> tests/test_attributed_pd.py:277:33
+    |
+276 |         planner = AttributedPDLinUCBPlanner(
+    -             budget=world.budget, horizon=150, population=6, actions=ALL, alpha=0.05,
+    -             ridge=10.0, feedback_delay=2, reward_model="factored", base_context=False,
+    -             attribution="latent", dual="resolve", secondary_costs=ACTION_TRAFFIC,
+277 +             budget=world.budget,
+278 +             horizon=150,
+279 +             population=6,
+280 +             actions=ALL,
+281 +             alpha=0.05,
+282 +             ridge=10.0,
+283 +             feedback_delay=2,
+284 +             reward_model="factored",
+285 +             base_context=False,
+286 +             attribution="latent",
+287 +             dual="resolve",
+288 +             secondary_costs=ACTION_TRAFFIC,
+289 |             secondary_budget=world.traffic_budget,
+--------------------------------------------------------------------------------
+302 |             planner = AttributedPDLinUCBPlanner(
+    -                 budget=world.budget, horizon=120, population=6, actions=ALL, alpha=0.3,
+    -                 feedback_delay=2, reward_model="factored", base_context=False, forget=forget,
+303 +                 budget=world.budget,
+304 +                 horizon=120,
+305 +                 population=6,
+306 +                 actions=ALL,
+307 +                 alpha=0.3,
+308 +                 feedback_delay=2,
+309 +                 reward_model="factored",
+310 +                 base_context=False,
+311 +                 forget=forget,
+312 |             )
+    |
+
+unformatted: File would be reformatted
+   --> tests/test_distributed.py:13:27
+    |
+12  |     env = dict(os.environ, ADAPTIVE_CLOCK="wall")
+    -     done = subprocess.run([sys.executable, "-m", "adaptive_planning.stand_check", "--latency-ms",
+    -                            str(latency), "--outage", outage, "--repeats", "2"],
+    -                           cwd=ROOT, env=env, capture_output=True, text=True, timeout=180)
+13  +     done = subprocess.run(
+14  +         [
+15  +             sys.executable,
+16  +             "-m",
+17  +             "adaptive_planning.stand_check",
+18  +             "--latency-ms",
+19  +             str(latency),
+20  +             "--outage",
+21  +             outage,
+22  +             "--repeats",
+23  +             "2",
+24  +         ],
+25  +         cwd=ROOT,
+26  +         env=env,
+27  +         capture_output=True,
+28  +         text=True,
+29  +         timeout=180,
+30  +     )
+31  |     if done.returncode:
+--------------------------------------------------------------------------------
+63  |             placement = Path(tmp) / "placement.json"
+    -             placement.write_text(json.dumps(dict(roles=hosts, ssh=dict(
+    -                 ssh_user="ubuntu", ssh_options=["-i", "~/.ssh/stand", "-o", "BatchMode=yes"],
+    -                 remote_dir=str(ROOT), remote_python=sys.executable))))
+64  +             placement.write_text(
+65  +                 json.dumps(
+66  +                     dict(
+67  +                         roles=hosts,
+68  +                         ssh=dict(
+69  +                             ssh_user="ubuntu",
+70  +                             ssh_options=["-i", "~/.ssh/stand", "-o", "BatchMode=yes"],
+71  +                             remote_dir=str(ROOT),
+72  +                             remote_python=sys.executable,
+73  +                         ),
+74  +                     )
+75  +                 )
+76  +             )
+77  |             log = Path(tmp) / "targets.log"
+    -             env = dict(os.environ, ADAPTIVE_CLOCK="wall", FAKE_SSH_LOG=str(log),
+    -                        PATH=str(ROOT / "tests/fixtures/fake_ssh") + os.pathsep + os.environ["PATH"])
+    -             done = subprocess.run([sys.executable, "-m", "adaptive_planning.stand_check", "--placement",
+    -                                    str(placement), "--repeats", "1"], cwd=ROOT, env=env,
+    -                                   capture_output=True, text=True, timeout=180)
+78  +             env = dict(
+79  +                 os.environ,
+80  +                 ADAPTIVE_CLOCK="wall",
+81  +                 FAKE_SSH_LOG=str(log),
+82  +                 PATH=str(ROOT / "tests/fixtures/fake_ssh") + os.pathsep + os.environ["PATH"],
+83  +             )
+84  +             done = subprocess.run(
+85  +                 [
+86  +                     sys.executable,
+87  +                     "-m",
+88  +                     "adaptive_planning.stand_check",
+89  +                     "--placement",
+90  +                     str(placement),
+91  +                     "--repeats",
+92  +                     "1",
+93  +                 ],
+94  +                 cwd=ROOT,
+95  +                 env=env,
+96  +                 capture_output=True,
+97  +                 text=True,
+98  +                 timeout=180,
+99  +             )
+100 |             self.assertEqual(done.returncode, 0, done.stderr[-2000:])
+--------------------------------------------------------------------------------
+106 |         code = "from adaptive_planning.distributed import RemoteCluster; RemoteCluster([], placement={})"
+    -         done = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env=env,
+    -                               capture_output=True, text=True, timeout=60)
+107 +         done = subprocess.run(
+108 +             [sys.executable, "-c", code],
+109 +             cwd=ROOT,
+110 +             env=env,
+111 +             capture_output=True,
+112 +             text=True,
+113 +             timeout=60,
+114 +         )
+115 |         self.assertNotEqual(done.returncode, 0)
+    |
+
+unformatted: File would be reformatted
+   --> tests/test_joint_memory.py:2:1
+    |
+1   | """Timestamp, censoring, geometry and immutable-resource regression checks."""
+2   +
+3   | from dataclasses import replace
+--------------------------------------------------------------------------------
+11  |
+    - ROOT=Path(__file__).resolve().parents[1]
+    - sys.path.insert(0,str(ROOT/'experiments/collector_v3/kit'))
+12  + ROOT = Path(__file__).resolve().parents[1]
+13  + sys.path.insert(0, str(ROOT / "experiments/collector_v3/kit"))
+14  | from model import Policy, Settings
+--------------------------------------------------------------------------------
+20  |     def make(self, **settings):
+    -         return MemoryPolicy(Settings(**dict(dict(delay=2, memory='discount'),**settings)),
+    -                             1,4,2,12,6,53,np.full((1,4),12))
+21  +         return MemoryPolicy(
+22  +             Settings(**dict(dict(delay=2, memory="discount"), **settings)),
+23  +             1,
+24  +             4,
+25  +             2,
+26  +             12,
+27  +             6,
+28  +             53,
+29  +             np.full((1, 4), 12),
+30  +         )
+31  |
+    -     def send(self,p,c=0,arm=0,success=True,mask=True,horizon=None):
+    -         p.decide(c,np.array([[0,1]]),forced_arm=arm)
+    -         p.observe(np.full((1,2,2),50. if success else -1.),np.array([success]),
+    -                   np.full((1,2,2),mask),observation_horizon_ms=horizon)
+32  +     def send(self, p, c=0, arm=0, success=True, mask=True, horizon=None):
+33  +         p.decide(c, np.array([[0, 1]]), forced_arm=arm)
+34  +         p.observe(
+35  +             np.full((1, 2, 2), 50.0 if success else -1.0),
+36  +             np.array([success]),
+37  +             np.full((1, 2, 2), mask),
+38  +             observation_horizon_ms=horizon,
+39  +         )
+40  |
+41  |     def test_generation_age_not_arrival_age_and_squared_moments(self):
+    -         p=self.make(discount=.5)
+42  +         p = self.make(discount=0.5)
+43  |         self.send(p)
+    -         self.assertEqual(p.done.sum(),0)
+44  +         self.assertEqual(p.done.sum(), 0)
+45  |         self.send(p)
+    -         self.assertEqual(p.done.sum(),0)
+    -         p.decide(0,np.array([[0,1]]),forced_arm=0)
+    -         self.assertEqual(p.done[0,0,0,0],.25)
+    -         self.assertEqual(p.done2[0,0,0,0],.0625)
+    -         self.assertEqual(p.age_mass[0,0,0,0],.5)
+    -         self.assertEqual(p.design[0,0,0,0],1.75)
+    -         d=p.last_decision['memory']
+    -         self.assertAlmostEqual(d['path_bonus'][0][0][0],p.s.alpha*np.sqrt(1+.3125)/1.75)
+46  +         self.assertEqual(p.done.sum(), 0)
+47  +         p.decide(0, np.array([[0, 1]]), forced_arm=0)
+48  +         self.assertEqual(p.done[0, 0, 0, 0], 0.25)
+49  +         self.assertEqual(p.done2[0, 0, 0, 0], 0.0625)
+50  +         self.assertEqual(p.age_mass[0, 0, 0, 0], 0.5)
+51  +         self.assertEqual(p.design[0, 0, 0, 0], 1.75)
+52  +         d = p.last_decision["memory"]
+53  +         self.assertAlmostEqual(d["path_bonus"][0][0][0], p.s.alpha * np.sqrt(1 + 0.3125) / 1.75)
+54  |
+55  |     def test_gamma_one_and_long_window_reproduce_legacy_exactly(self):
+    -         for memory in ('discount','window'):
+    -             s=Settings(alpha=.15,eta=.2,delay=2)
+    -             old=Policy(s,1,4,2,12,3,53,np.array([[12,12,4,4]]))
+    -             new=MemoryPolicy(replace(s,memory=memory,discount=1.,window=100),
+    -                               1,4,2,12,3,53,np.array([[12,12,4,4]]))
+    -             rng=np.random.default_rng(513)
+56  +         for memory in ("discount", "window"):
+57  +             s = Settings(alpha=0.15, eta=0.2, delay=2)
+58  +             old = Policy(s, 1, 4, 2, 12, 3, 53, np.array([[12, 12, 4, 4]]))
+59  +             new = MemoryPolicy(
+60  +                 replace(s, memory=memory, discount=1.0, window=100),
+61  +                 1,
+62  +                 4,
+63  +                 2,
+64  +                 12,
+65  +                 3,
+66  +                 53,
+67  +                 np.array([[12, 12, 4, 4]]),
+68  +             )
+69  +             rng = np.random.default_rng(513)
+70  |             for t in range(12):
+    -                 roster=np.array([rng.choice(4,2,replace=False)])
+    -                 c=t%3
+    -                 a,b=old.decide(c,roster),new.decide(c,roster)
+    -                 np.testing.assert_array_equal(a,b)
+    -                 for attr in ('done','design','wins','price','gprice','spent','gateway_spent'):
+    -                     np.testing.assert_allclose(getattr(old,attr),getattr(new,attr),atol=1e-12)
+    -                 obs=np.where(rng.random((1,2,2))<.5,50.,-1.)
+    -                 mask=rng.random((1,2,2))<.8
+    -                 old.observe(obs,np.array([False]),mask)
+    -                 new.observe(obs,np.array([False]),mask)
+71  +                 roster = np.array([rng.choice(4, 2, replace=False)])
+72  +                 c = t % 3
+73  +                 a, b = old.decide(c, roster), new.decide(c, roster)
+74  +                 np.testing.assert_array_equal(a, b)
+75  +                 for attr in ("done", "design", "wins", "price", "gprice", "spent", "gateway_spent"):
+76  +                     np.testing.assert_allclose(getattr(old, attr), getattr(new, attr), atol=1e-12)
+77  +                 obs = np.where(rng.random((1, 2, 2)) < 0.5, 50.0, -1.0)
+78  +                 mask = rng.random((1, 2, 2)) < 0.8
+79  +                 old.observe(obs, np.array([False]), mask)
+80  +                 new.observe(obs, np.array([False]), mask)
+81  |
+82  |     def test_expired_late_feedback_never_resurrects_window(self):
+    -         p=self.make(memory='window',window=1,delay=3)
+    -         for _ in range(4):self.send(p)
+    -         self.assertEqual(p.done.sum(),0)
+    -         self.assertEqual(p.expired_feedback,1)
+    -         self.assertEqual(len(p.events),2)  # previous slot plus current booked action
+    -         self.assertEqual(p.gateway_spent[0,0],4)
+83  +         p = self.make(memory="window", window=1, delay=3)
+84  +         for _ in range(4):
+85  +             self.send(p)
+86  +         self.assertEqual(p.done.sum(), 0)
+87  +         self.assertEqual(p.expired_feedback, 1)
+88  +         self.assertEqual(len(p.events), 2)  # previous slot plus current booked action
+89  +         self.assertEqual(p.gateway_spent[0, 0], 4)
+90  |
+91  |     def test_eligibility_does_not_pool_positive_only_longer_horizons(self):
+    -         p=self.make(memory='none',feedback_rule='eligible',delay=0)
+    -         self.send(p,c=0)
+    -         p.decide(1,np.array([[0,1]]),forced_arm=0)
+    -         self.assertEqual(p.done[0,0,0].tolist(),[1,0,0])
+    -         self.assertEqual(p.wins[0,0,0].tolist(),[1,0,0])
+92  +         p = self.make(memory="none", feedback_rule="eligible", delay=0)
+93  +         self.send(p, c=0)
+94  +         p.decide(1, np.array([[0, 1]]), forced_arm=0)
+95  +         self.assertEqual(p.done[0, 0, 0].tolist(), [1, 0, 0])
+96  +         self.assertEqual(p.wins[0, 0, 0].tolist(), [1, 0, 0])
+97  |
+98  |     def test_truncated_horizon_and_unexecuted_paths_are_unknown(self):
+    -         for mask,cutoff in ((False,None),(True,70.)):
+    -             p=self.make(feedback_rule='eligible',delay=0)
+    -             self.send(p,mask=mask,horizon=cutoff)
+    -             p.decide(0,np.array([[0,1]]),forced_arm=0)
+    -             self.assertEqual(p.done.sum(),0)
+    -             self.assertEqual(p.design.sum(),2)  # only new pending design
+    -             self.assertEqual(p.gateway_spent[0,0],2)
+99  +         for mask, cutoff in ((False, None), (True, 70.0)):
+100 +             p = self.make(feedback_rule="eligible", delay=0)
+101 +             self.send(p, mask=mask, horizon=cutoff)
+102 +             p.decide(0, np.array([[0, 1]]), forced_arm=0)
+103 +             self.assertEqual(p.done.sum(), 0)
+104 +             self.assertEqual(p.design.sum(), 2)  # only new pending design
+105 +             self.assertEqual(p.gateway_spent[0, 0], 2)
+106 |
+107 |     def test_forgetting_never_refunds_mirror_or_site_quotas(self):
+    -         p=self.make(memory='window',window=1,delay=0)
+    -         for _ in range(6):self.send(p,arm=4)
+    -         self.assertEqual(p.spent[0],6)
+    -         with self.assertRaises(ValueError):p.decide(0,np.array([[0,1]]),forced_arm=4)
+    -         self.assertEqual(p.spent[0],6)
+108 +         p = self.make(memory="window", window=1, delay=0)
+109 +         for _ in range(6):
+110 +             self.send(p, arm=4)
+111 +         self.assertEqual(p.spent[0], 6)
+112 +         with self.assertRaises(ValueError):
+113 +             p.decide(0, np.array([[0, 1]]), forced_arm=4)
+114 +         self.assertEqual(p.spent[0], 6)
+115 |
+116 |     def test_no_future_label_leak(self):
+    -         p,q=self.make(),self.make()
+117 +         p, q = self.make(), self.make()
+118 |         for i in range(2):
+    -             a=p.decide(0,np.array([[0,1]]));b=q.decide(0,np.array([[0,1]]))
+    -             np.testing.assert_array_equal(a,b)
+    -             self.assertEqual(p.last_decision,q.last_decision)
+    -             p.observe(np.full((1,2,2),50.),np.array([True]))
+    -             q.observe(np.full((1,2,2),-1.),np.array([False]))
+119 +             a = p.decide(0, np.array([[0, 1]]))
+120 +             b = q.decide(0, np.array([[0, 1]]))
+121 +             np.testing.assert_array_equal(a, b)
+122 +             self.assertEqual(p.last_decision, q.last_decision)
+123 +             p.observe(np.full((1, 2, 2), 50.0), np.array([True]))
+124 +             q.observe(np.full((1, 2, 2), -1.0), np.array([False]))
+125 |
+126 |     def test_window_statistics_equal_explicit_timestamp_sums(self):
+    -         for memory in ('window','discount'):
+    -             p=self.make(memory=memory,window=3,discount=.8,delay=2)
+    -             labels=[]
+127 +         for memory in ("window", "discount"):
+128 +             p = self.make(memory=memory, window=3, discount=0.8, delay=2)
+129 +             labels = []
+130 |             for t in range(10):
+    -                 p.decide(0,np.array([[0,1]]),forced_arm=0)
+    -                 eligible=[s for s in labels if s+2<=t and (memory!='window' or s>=t-3)]
+    -                 ws=[.8**(t-s) if memory=='discount' else 1 for s in eligible]
+    -                 self.assertAlmostEqual(p.done[0,0,0,0],sum(ws))
+    -                 self.assertAlmostEqual(p.done2[0,0,0,0],sum(w*w for w in ws))
+    -                 self.assertAlmostEqual(p.wins[0,0,0,0],sum(w for w,s in zip(ws,eligible) if s%2==0))
+    -                 p.observe(np.full((1,2,2),50. if t%2==0 else -1.),np.array([t%2==0]))
+131 +                 p.decide(0, np.array([[0, 1]]), forced_arm=0)
+132 +                 eligible = [s for s in labels if s + 2 <= t and (memory != "window" or s >= t - 3)]
+133 +                 ws = [0.8 ** (t - s) if memory == "discount" else 1 for s in eligible]
+134 +                 self.assertAlmostEqual(p.done[0, 0, 0, 0], sum(ws))
+135 +                 self.assertAlmostEqual(p.done2[0, 0, 0, 0], sum(w * w for w in ws))
+136 +                 self.assertAlmostEqual(
+137 +                     p.wins[0, 0, 0, 0], sum(w for w, s in zip(ws, eligible) if s % 2 == 0)
+138 +                 )
+139 +                 p.observe(np.full((1, 2, 2), 50.0 if t % 2 == 0 else -1.0), np.array([t % 2 == 0]))
+140 |                 labels.append(t)
+141 |
+142 |     def test_validation_and_feedback_exactly_once(self):
+    -         for options in ({'discount':0},{'discount':float('nan')},{'window':0},{'memory_bonus':'bad'}):
+    -             with self.assertRaises(ValueError):self.make(**options)
+    -         p=self.make()
+    -         with self.assertRaises(ValueError):p.observe(np.zeros((1,2,2)),np.array([True]))
+    -         p.decide(0,np.array([[0,1]]))
+    -         with self.assertRaises(ValueError):p.decide(0,np.array([[0,1]]))
+    -         with self.assertRaises(ValueError):p.observe(np.zeros((1,3,2)),np.array([True]))
+143 +         for options in (
+144 +             {"discount": 0},
+145 +             {"discount": float("nan")},
+146 +             {"window": 0},
+147 +             {"memory_bonus": "bad"},
+148 +         ):
+149 +             with self.assertRaises(ValueError):
+150 +                 self.make(**options)
+151 +         p = self.make()
+152 +         with self.assertRaises(ValueError):
+153 +             p.observe(np.zeros((1, 2, 2)), np.array([True]))
+154 +         p.decide(0, np.array([[0, 1]]))
+155 +         with self.assertRaises(ValueError):
+156 +             p.decide(0, np.array([[0, 1]]))
+157 +         with self.assertRaises(ValueError):
+158 +             p.observe(np.zeros((1, 3, 2)), np.array([True]))
+159 |
+160 |     def test_factory_keeps_legacy_policy_untouched(self):
+    -         self.assertIs(type(make_policy(Settings(),1,4,2,12,3)),Policy)
+    -         self.assertIs(type(make_policy(Settings(memory='discount'),1,4,2,12,3)),MemoryPolicy)
+161 +         self.assertIs(type(make_policy(Settings(), 1, 4, 2, 12, 3)), Policy)
+162 +         self.assertIs(type(make_policy(Settings(memory="discount"), 1, 4, 2, 12, 3)), MemoryPolicy)
+163 |
+164 |     def test_caller_context_mutation_cannot_rewrite_delayed_geometry(self):
+    -         p=self.make(discount=.5,delay=0)
+    -         roster=np.array([[0,1]])
+    -         p.decide(0,roster,forced_arm=0)
+    -         roster[:]=[2,3]
+    -         p.observe(np.full((1,2,2),50.),np.array([True]))
+    -         p.decide(0,np.array([[0,1]]),forced_arm=0)
+    -         np.testing.assert_allclose(p.done[0,:,0,0],[.5,.5,0,0])
+    -         self.assertFalse(p.design[0,2:].any())
+165 +         p = self.make(discount=0.5, delay=0)
+166 +         roster = np.array([[0, 1]])
+167 +         p.decide(0, roster, forced_arm=0)
+168 +         roster[:] = [2, 3]
+169 +         p.observe(np.full((1, 2, 2), 50.0), np.array([True]))
+170 +         p.decide(0, np.array([[0, 1]]), forced_arm=0)
+171 +         np.testing.assert_allclose(p.done[0, :, 0, 0], [0.5, 0.5, 0, 0])
+172 +         self.assertFalse(p.design[0, 2:].any())
+173 |
+174 |     def test_dual_update_uses_remaining_budget_before_charge(self):
+    -         p=self.make(eta=.2,delay=0)
+    -         p.caps=np.array([[12,12,3,3]])
+    -         p.decide(0,np.array([[0,1]]),forced_arm=5)  # gateways 0,2
+    -         self.assertAlmostEqual(p.price[0],.25+.2*(1-6/12))
+    -         np.testing.assert_allclose(p.gprice,[[0,0,.2*(1-3/12),0]])
+    -         p.observe(np.full((1,2,2),-1.),np.array([False]))
+    -         price=p.price.copy();gp=p.gprice.copy()
+    -         p.decide(0,np.array([[0,1]]),forced_arm=1)
+    -         self.assertAlmostEqual(p.price[0],max(0,price[0]-.2*5/11))
+    -         np.testing.assert_allclose(p.gprice,np.maximum(0,gp+.2*(np.array([[0,1,0,0]])-np.array([[11,12,2,3]])/11)))
+175 +         p = self.make(eta=0.2, delay=0)
+176 +         p.caps = np.array([[12, 12, 3, 3]])
+177 +         p.decide(0, np.array([[0, 1]]), forced_arm=5)  # gateways 0,2
+178 +         self.assertAlmostEqual(p.price[0], 0.25 + 0.2 * (1 - 6 / 12))
+179 +         np.testing.assert_allclose(p.gprice, [[0, 0, 0.2 * (1 - 3 / 12), 0]])
+180 +         p.observe(np.full((1, 2, 2), -1.0), np.array([False]))
+181 +         price = p.price.copy()
+182 +         gp = p.gprice.copy()
+183 +         p.decide(0, np.array([[0, 1]]), forced_arm=1)
+184 +         self.assertAlmostEqual(p.price[0], max(0, price[0] - 0.2 * 5 / 11))
+185 +         np.testing.assert_allclose(
+186 +             p.gprice,
+187 +             np.maximum(0, gp + 0.2 * (np.array([[0, 1, 0, 0]]) - np.array([[11, 12, 2, 3]]) / 11)),
+188 +         )
+189 |
+190 |     def test_memory_variants_live_loopback_and_exact_causal_replay(self):
+    -         code='''
+191 +         code = """
+192 | import json,sys
+--------------------------------------------------------------------------------
+211 |     assert all(r['metrics']['collector_phase_budget_ms']==r['window_ms'] for r in rows if r['metrics']['projection_started'])
+    - '''
+212 + """
+213 |         with tempfile.TemporaryDirectory() as tmp:
+    -             result=subprocess.run([sys.executable,'-c',code,tmp],cwd=ROOT,
+    -                 env=dict(os.environ,ADAPTIVE_CLOCK='wall',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',
+    -                     PYTHONPATH=str(ROOT/'experiments/collector_v3/kit')+os.pathsep+str(ROOT)),
+    -                 capture_output=True,text=True,timeout=180)
+    -             self.assertEqual(result.returncode,0,result.stdout[-1000:]+result.stderr[-4000:])
+214 +             result = subprocess.run(
+215 +                 [sys.executable, "-c", code, tmp],
+216 +                 cwd=ROOT,
+217 +                 env=dict(
+218 +                     os.environ,
+219 +                     ADAPTIVE_CLOCK="wall",
+220 +                     OPENBLAS_NUM_THREADS="1",
+221 +                     OMP_NUM_THREADS="1",
+222 +                     PYTHONPATH=str(ROOT / "experiments/collector_v3/kit") + os.pathsep + str(ROOT),
+223 +                 ),
+224 +                 capture_output=True,
+225 +                 text=True,
+226 +                 timeout=180,
+227 +             )
+228 +             self.assertEqual(result.returncode, 0, result.stdout[-1000:] + result.stderr[-4000:])
+229 |
+    - if __name__=='__main__':unittest.main()
+230 +
+231 + if __name__ == "__main__":
+232 +     unittest.main()
+    |
+

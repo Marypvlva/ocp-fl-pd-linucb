@@ -3,3 +3,6 @@
 *.npz -text
 *.pdf -text
 *.png -text
+# Preserve generated SVG paths and captured tool output without whitespace checks.
+research/joint_v080/evidence/figures/*.svg -whitespace
+research/joint_v080/evidence/checks/*.log -whitespace

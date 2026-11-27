@@ -1,0 +1,18 @@
+{
+  "historical": true,
+  "confirmatory": false,
+  "retuned": false,
+  "population": 16,
+  "panels": 8,
+  "month_blocks": 4,
+  "horizon": 480,
+  "windows_ms": [
+    80,
+    130,
+    200
+  ],
+  "mirror_fraction": 0.25,
+  "quota_fraction": 0.2,
+  "site_cap_rotation": "seed modulo 4; identical across methods",
+  "caution": "Additional sensitivity after the primary study. Unchanged RIPE Atlas ICMP matrices, not proof-service/TCP outcomes. Two panels within month are correlated. No primary p-value."
+}
