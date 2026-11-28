@@ -1,0 +1,1123 @@
+{
+  "kind": "comparison",
+  "jobs": [
+    {
+      "name": "932101_iid_PD",
+      "policy": "PD",
+      "seed": 932101,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932101_iid_BA_PD",
+      "policy": "BA_PD",
+      "seed": 932101,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932101_iid_reactive",
+      "policy": "reactive",
+      "seed": 932101,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932101_iid_BA_greedy",
+      "policy": "BA_greedy",
+      "seed": 932101,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932101_iid_LP",
+      "policy": "LP",
+      "seed": 932101,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932101_non_iid_BA_greedy",
+      "policy": "BA_greedy",
+      "seed": 932101,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932101_non_iid_BA_PD",
+      "policy": "BA_PD",
+      "seed": 932101,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932101_non_iid_LP",
+      "policy": "LP",
+      "seed": 932101,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932101_non_iid_reactive",
+      "policy": "reactive",
+      "seed": 932101,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932101_non_iid_PD",
+      "policy": "PD",
+      "seed": 932101,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932102_iid_reactive",
+      "policy": "reactive",
+      "seed": 932102,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932102_iid_BA_PD",
+      "policy": "BA_PD",
+      "seed": 932102,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932102_iid_BA_greedy",
+      "policy": "BA_greedy",
+      "seed": 932102,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932102_iid_PD",
+      "policy": "PD",
+      "seed": 932102,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932102_iid_LP",
+      "policy": "LP",
+      "seed": 932102,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932102_non_iid_BA_PD",
+      "policy": "BA_PD",
+      "seed": 932102,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932102_non_iid_LP",
+      "policy": "LP",
+      "seed": 932102,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932102_non_iid_PD",
+      "policy": "PD",
+      "seed": 932102,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932102_non_iid_BA_greedy",
+      "policy": "BA_greedy",
+      "seed": 932102,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932102_non_iid_reactive",
+      "policy": "reactive",
+      "seed": 932102,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932103_iid_reactive",
+      "policy": "reactive",
+      "seed": 932103,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932103_iid_LP",
+      "policy": "LP",
+      "seed": 932103,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932103_iid_BA_greedy",
+      "policy": "BA_greedy",
+      "seed": 932103,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932103_iid_PD",
+      "policy": "PD",
+      "seed": 932103,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932103_iid_BA_PD",
+      "policy": "BA_PD",
+      "seed": 932103,
+      "partition": "iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932103_non_iid_BA_greedy",
+      "policy": "BA_greedy",
+      "seed": 932103,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932103_non_iid_PD",
+      "policy": "PD",
+      "seed": 932103,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932103_non_iid_LP",
+      "policy": "LP",
+      "seed": 932103,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932103_non_iid_reactive",
+      "policy": "reactive",
+      "seed": 932103,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    },
+    {
+      "name": "932103_non_iid_BA_PD",
+      "policy": "BA_PD",
+      "seed": 932103,
+      "partition": "non_iid",
+      "mode": 1,
+      "config": {
+        "hidden": 512,
+        "horizon": 16,
+        "byte_budget": 12635943,
+        "family": "P",
+        "learning_rate": 0.0625,
+        "rho": 0.7,
+        "V": 4.0,
+        "alpha": 0.25,
+        "eta": 0.15
+      }
+    }
+  ],
+  "prior": [
+    {
+      "selected": [
+        3,
+        0
+      ],
+      "context": 0,
+      "action": "economy",
+      "accepted": 1,
+      "bytes": 869084,
+      "seconds": 1.4476122499909252
+    },
+    {
+      "selected": [
+        0,
+        1
+      ],
+      "context": 0,
+      "action": "economy",
+      "accepted": 1,
+      "bytes": 885420,
+      "seconds": 1.2867219999898225
+    },
+    {
+      "selected": [
+        1,
+        0
+      ],
+      "context": 0,
+      "action": "economy",
+      "accepted": 1,
+      "bytes": 880336,
+      "seconds": 1.4388126250123605
+    },
+    {
+      "selected": [
+        0,
+        2
+      ],
+      "context": 0,
+      "action": "economy",
+      "accepted": 1,
+      "bytes": 878125,
+      "seconds": 1.298365917056799
+    },
+    {
+      "selected": [
+        3,
+        1
+      ],
+      "context": 0,
+      "action": "economy",
+      "accepted": 1,
+      "bytes": 888829,
+      "seconds": 1.557633624994196
+    },
+    {
+      "selected": [
+        3,
+        0
+      ],
+      "context": 0,
+      "action": "economy",
+      "accepted": 1,
+      "bytes": 877288,
+      "seconds": 1.4879829999990761
+    },
+    {
+      "selected": [
+        3,
+        0
+      ],
+      "context": 0,
+      "action": "repair",
+      "accepted": 1,
+      "bytes": 869050,
+      "seconds": 1.451497875037603
+    },
+    {
+      "selected": [
+        0,
+        1
+      ],
+      "context": 0,
+      "action": "repair",
+      "accepted": 1,
+      "bytes": 885428,
+      "seconds": 1.2613269169814885
+    },
+    {
+      "selected": [
+        1,
+        0
+      ],
+      "context": 0,
+      "action": "repair",
+      "accepted": 1,
+      "bytes": 880310,
+      "seconds": 1.424761874950491
+    },
+    {
+      "selected": [
+        0,
+        2
+      ],
+      "context": 0,
+      "action": "repair",
+      "accepted": 1,
+      "bytes": 878106,
+      "seconds": 1.2760165419895202
+    },
+    {
+      "selected": [
+        3,
+        1
+      ],
+      "context": 0,
+      "action": "repair",
+      "accepted": 1,
+      "bytes": 888834,
+      "seconds": 1.55579741706606
+    },
+    {
+      "selected": [
+        3,
+        0
+      ],
+      "context": 0,
+      "action": "repair",
+      "accepted": 1,
+      "bytes": 877289,
+      "seconds": 1.4821807080879807
+    },
+    {
+      "selected": [
+        3,
+        0
+      ],
+      "context": 0,
+      "action": "reserve",
+      "accepted": 1,
+      "bytes": 1151692,
+      "seconds": 1.4532242089044303
+    },
+    {
+      "selected": [
+        0,
+        1
+      ],
+      "context": 0,
+      "action": "reserve",
+      "accepted": 1,
+      "bytes": 1176627,
+      "seconds": 1.2999287910060957
+    },
+    {
+      "selected": [
+        1,
+        0
+      ],
+      "context": 0,
+      "action": "reserve",
+      "accepted": 1,
+      "bytes": 1166487,
+      "seconds": 1.4424272920005023
+    },
+    {
+      "selected": [
+        0,
+        2
+      ],
+      "context": 0,
+      "action": "reserve",
+      "accepted": 1,
+      "bytes": 1161854,
+      "seconds": 1.3586851250147447
+    },
+    {
+      "selected": [
+        3,
+        1
+      ],
+      "context": 0,
+      "action": "reserve",
+      "accepted": 1,
+      "bytes": 1183500,
+      "seconds": 1.4740540409693494
+    },
+    {
+      "selected": [
+        3,
+        0
+      ],
+      "context": 0,
+      "action": "reserve",
+      "accepted": 1,
+      "bytes": 1160355,
+      "seconds": 1.5166787919588387
+    },
+    {
+      "selected": [
+        3,
+        0
+      ],
+      "context": 1,
+      "action": "economy",
+      "accepted": 1,
+      "bytes": 869061,
+      "seconds": 1.787011165986769
+    },
+    {
+      "selected": [
+        0,
+        1
+      ],
+      "context": 1,
+      "action": "economy",
+      "accepted": 1,
+      "bytes": 885412,
+      "seconds": 1.6163323330692947
+    },
+    {
+      "selected": [
+        1,
+        0
+      ],
+      "context": 1,
+      "action": "economy",
+      "accepted": 1,
+      "bytes": 880341,
+      "seconds": 1.869173250044696
+    },
+    {
+      "selected": [
+        0,
+        2
+      ],
+      "context": 1,
+      "action": "economy",
+      "accepted": 1,
+      "bytes": 878110,
+      "seconds": 1.559999749995768
+    },
+    {
+      "selected": [
+        3,
+        1
+      ],
+      "context": 1,
+      "action": "economy",
+      "accepted": 1,
+      "bytes": 888843,
+      "seconds": 1.5585939169395715
+    },
+    {
+      "selected": [
+        3,
+        0
+      ],
+      "context": 1,
+      "action": "economy",
+      "accepted": 0,
+      "bytes": 591856,
+      "seconds": 1.558384042000398
+    },
+    {
+      "selected": [
+        3,
+        0
+      ],
+      "context": 1,
+      "action": "repair",
+      "accepted": 1,
+      "bytes": 869093,
+      "seconds": 1.7938837920082733
+    },
+    {
+      "selected": [
+        0,
+        1
+      ],
+      "context": 1,
+      "action": "repair",
+      "accepted": 1,
+      "bytes": 885429,
+      "seconds": 1.6224079999374226
+    },
+    {
+      "selected": [
+        1,
+        0
+      ],
+      "context": 1,
+      "action": "repair",
+      "accepted": 1,
+      "bytes": 880325,
+      "seconds": 1.8684116669464856
+    },
+    {
+      "selected": [
+        0,
+        2
+      ],
+      "context": 1,
+      "action": "repair",
+      "accepted": 1,
+      "bytes": 878114,
+      "seconds": 1.5733239999972284
+    },
+    {
+      "selected": [
+        3,
+        1
+      ],
+      "context": 1,
+      "action": "repair",
+      "accepted": 1,
+      "bytes": 888841,
+      "seconds": 1.5584168749628589
+    },
+    {
+      "selected": [
+        3,
+        0
+      ],
+      "context": 1,
+      "action": "repair",
+      "accepted": 1,
+      "bytes": 1172879,
+      "seconds": 2.560583374928683
+    },
+    {
+      "selected": [
+        3,
+        0
+      ],
+      "context": 1,
+      "action": "reserve",
+      "accepted": 1,
+      "bytes": 1151693,
+      "seconds": 2.0312964170007035
+    },
+    {
+      "selected": [
+        0,
+        1
+      ],
+      "context": 1,
+      "action": "reserve",
+      "accepted": 1,
+      "bytes": 1176637,
+      "seconds": 1.7100347919622436
+    },
+    {
+      "selected": [
+        1,
+        0
+      ],
+      "context": 1,
+      "action": "reserve",
+      "accepted": 1,
+      "bytes": 1166487,
+      "seconds": 1.9977937079966068
+    },
+    {
+      "selected": [
+        0,
+        2
+      ],
+      "context": 1,
+      "action": "reserve",
+      "accepted": 1,
+      "bytes": 1161829,
+      "seconds": 1.63662691693753
+    },
+    {
+      "selected": [
+        3,
+        1
+      ],
+      "context": 1,
+      "action": "reserve",
+      "accepted": 1,
+      "bytes": 1183500,
+      "seconds": 2.2611211250768974
+    },
+    {
+      "selected": [
+        3,
+        0
+      ],
+      "context": 1,
+      "action": "reserve",
+      "accepted": 1,
+      "bytes": 1160730,
+      "seconds": 2.222695666947402
+    }
+  ],
+  "mode": 1,
+  "seeds": [
+    932101,
+    932102,
+    932103
+  ],
+  "profiles": {
+    "economy": {
+      "deadline": 1.4,
+      "compute_window": 0.55,
+      "aggregate_window": 0.35,
+      "retry_compute": false,
+      "retry_edge": false
+    },
+    "repair": {
+      "deadline": 2.4,
+      "compute_window": 0.55,
+      "aggregate_window": 0.35,
+      "resume_window": 0.2,
+      "retry_compute": true,
+      "retry_edge": true
+    },
+    "reserve": {
+      "deadline": 2.4,
+      "compute_window": 0.55,
+      "aggregate_window": 0.8,
+      "resume_window": 0.2,
+      "retry_compute": true,
+      "retry_edge": false
+    }
+  },
+  "calibration_plan_sha256": "24cf2fbf0313e6f000b27d93437e9c4ffd0ccfb0f1197e890deb7d4528f3b208",
+  "calibration_source_sha256": {
+    "adaptive_planning/__init__.py": "d95cbcc4c17c5eeec87e3d278b72a1b4a5710aea26ae05fc9a6945df157a7ba1",
+    "adaptive_planning/__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+    "adaptive_planning/adaptive_scheduler.py": "5802dc87f9a5fcae4d42b3208ec5c71d09fddd9781e4bf3c481a7884c2d54a13",
+    "adaptive_planning/aligned_scheduler.py": "79ad1558bad2d706b699eb0a28cb0ecc63a4d0871217acbd7272480ec95e8a26",
+    "adaptive_planning/attributed_pd_linucb.py": "fbc6184912dd37a36beed1ebec499d7f4c2211d5b54b71879c660af747e5dd36",
+    "adaptive_planning/availability_analyze.py": "8469741f00769427ad5df27f05f46cdf61b58ad5cfacd897d67b165f234e4d8f",
+    "adaptive_planning/availability_experiment.py": "5ed1e02a11cfb4d9d2c0ffd4b694b218971b585aee2f35089f0510369f83faf2",
+    "adaptive_planning/availability_scheduler.py": "42226252e0cccae834c0bf9dd30feebb7d377f1b42d480ed16db0b925a4760b2",
+    "adaptive_planning/ba_analysis.py": "472d2bc07e4109976d1a48c3b78f4a1482eb31c45cb884dd9f84c4a3d4dcde45",
+    "adaptive_planning/ba_experiment.py": "f1d986a56cc5152d75b366dd31d1f44df0e33997936c1a6fbd5a4b784659b9be",
+    "adaptive_planning/ba_node.py": "c4a71fad6bdd69331be154080165e8012e8f22f089115ed8f624877737d84313",
+    "adaptive_planning/ba_pd_linucb.py": "fb965019eb33900edb573df34d104d18e8ad9c0ec2f74ef53c62ccddc59e8a25",
+    "adaptive_planning/ba_study.py": "d9a2f23093ad7303258b93fa6ce40674f63e1aa7dbf79f36a547a6fb68dae8aa",
+    "adaptive_planning/ba_transport.py": "febf9eaa03929af4588915b98f75d2fa17b7e7862a2a62ae55c42c0fb4501d4c",
+    "adaptive_planning/branched_pd_linucb.py": "01f090b69c1851a774501ebc73b0e8260724187cbf0c1eb86a159c333155b0f7",
+    "adaptive_planning/byte_budget.py": "435338e8f2a5b40099f3dd5cb741d37c1780e840170e7199e3321c1e03f8e1c7",
+    "adaptive_planning/cli.py": "c83a720ff12c6a815408d9a4d868de039529b7d0c11d1a3f732d3ba23e1fc5d9",
+    "adaptive_planning/clock.py": "1e19025e600526fbba751713f3e8499565219692ff75163775acdb3b9d801a86",
+    "adaptive_planning/collector_routes.py": "c38b0ff5f9c8c092d947c6f4cdaa343542704aa4b29a8725b41a1255ac431bdb",
+    "adaptive_planning/control_telemetry.py": "80c740379fb2908b987c9f8b3e146fd783cbfdedbd2cdc1d0704d4e999a48b18",
+    "adaptive_planning/crypto_baseline.py": "182d5363e7fe96db878ec24d2b926c357bf98983298f1fda75f81eb78bd131e9",
+    "adaptive_planning/distributed.py": "6e7244cf79568a30f5238cd8a8adb6513099bbdb7963b5771698903959202bc6",
+    "adaptive_planning/distributed_control.py": "3bd3e64fd211b353aa4db4edabb8825b47d49fe941979da87e4abfc2af12b9b3",
+    "adaptive_planning/freshness_analyze.py": "326ac9ca844c9a5a25117b1d5ea59c8cd924377166079ae8625b6ded03ad182c",
+    "adaptive_planning/freshness_scheduler.py": "0e9edfbb6eb19d6f2f2edd81a7ece1841861123374a8ea2bb89205ce8035817e",
+    "adaptive_planning/lease_guard.py": "11c93e37e16bbc137da0539a31bafbc6855e39727b0a16eed89725e31ec4e13e",
+    "adaptive_planning/network_telemetry.py": "faa38f94e7d2242a11bf72f54971a47bd07cb3ed579c357730625d1fa7ad9967",
+    "adaptive_planning/node.py": "17ae6cc67aae4b86485bb579ffd95a518dd5c42fe83a397605fd1ee127e10c60",
+    "adaptive_planning/ocp_af_audit.py": "f37f3b8093087c6ae008ad43bf06957671fd153f7d71bfc7fa42f761167aeb07",
+    "adaptive_planning/ocp_analyze.py": "c7d1edda5aef25c4ccf2e4ca60e2cc5f229e039a83bfd26a423c3e3a2c6fa58b",
+    "adaptive_planning/ocp_availability_sim.py": "e3f0bbfc299a112dc7cc910c3db87b9bdd9c1c63f3c2b20db925cd895c024eab",
+    "adaptive_planning/ocp_budget_report.py": "df9e2f04dbd95a1a0a85f3f84304565d27ccdea9c0a1d8b5d8fb9bc7b045e768",
+    "adaptive_planning/ocp_chain.py": "df8342729a58e68e857b4da237907f4b19ea0a3195fb988c4a8029ef21fd43e5",
+    "adaptive_planning/ocp_compare.py": "b858694802e8a602961f3dff3aee44464a03f69726779544bff2801284a3d7de",
+    "adaptive_planning/ocp_compare_report.py": "64f1b1dc632c872e5e2ee9bcf2f7baabc31c72195dbda3f1abd298ebb3069e80",
+    "adaptive_planning/ocp_experiment.py": "20aa986b162b708bfe2cab35b3f88a6cd7f639ef1fd966160b1cfd1b82a54ca4",
+    "adaptive_planning/ocp_randomness.py": "16496c6e3f6f5ec6cd7263767976265145f2d1ade83e0ff8e7043a0faaf77b9f",
+    "adaptive_planning/ocp_roster_planning.py": "fe240845cc980b0aa0fc6481be13bd236430a0826ee42cdce4724e4e86a51c04",
+    "adaptive_planning/paths.py": "442bdb24483bfbd9f3170f53bc841a8be235e2e2b0f3a483e152e2fd9d5e990f",
+    "adaptive_planning/pd_linucb.py": "4db3b6eeab345e21b31f1fca6088bd23b6558c7c5f47ed7194d6e19da0231304",
+    "adaptive_planning/pd_linucb_analyze.py": "20e3469db007f532240eee1614e3db5bd4ec3d90173deb1126b249848130577e",
+    "adaptive_planning/pd_linucb_experiment.py": "cea3a770056350e545e90260007935825ef161cfd5bfac1aaf9701a42b93bc32",
+    "adaptive_planning/pd_linucb_planner.py": "c7d28dc8fb3866419b61b5fcd2eb67784f144c370aaf70891e6a7d9253bf21d0",
+    "adaptive_planning/protocol_feedback.py": "19299d174c6b05eebec98ca21f94ab78d97495bb8586d468f25f8eadf2722d2d",
+    "adaptive_planning/randomized_check.py": "8c2d89d688efdeca071d0095af6762d4111e2f0265867fbfd85f187ced5c8385",
+    "adaptive_planning/remedy_controls.py": "7403199072b91df224b7128028fbe27eb19f7209d05acb05dc52983b83f06536",
+    "adaptive_planning/remedy_world.py": "ab234f93c3a30e994314db113a9187001e3506fdfd37a59c7ced3e491b0200bf",
+    "adaptive_planning/staged_pd_linucb.py": "5ba105ab4c68ff15660cbe6c7257aecb9b9cf720f435b78305f42088712501ba",
+    "adaptive_planning/stand_check.py": "41c2573831cdab6eddc4c9b2de47ae79174d1d6965db0b66cb4b0e352ad5a857",
+    "adaptive_planning/structured_pd_linucb.py": "493e75694af04dfdd7a917ba281795da7bf7bc2ca98cbb2580a952a73c9385a2",
+    "adaptive_planning/tcp_closed_loop_pilot.py": "70dbae803bcb20f9e883a1720d87be0a24def1aeb652ac81758265567e1fcfff",
+    "adaptive_planning/tcp_dynamic_analyze.py": "56c7e6ee352f92c332cae20b244ffac0317486b20054d94f6a548c67936e69b3",
+    "adaptive_planning/tcp_dynamic_experiment.py": "6a8325501d9e40b8f49954a0751428ce67c2d55ceb227938178a255d294842f0",
+    "adaptive_planning/tcp_network.py": "4c2a5c57f86b8b99dd0a5238b5c87954457e7407cd1e4aae887514e7149d073b",
+    "adaptive_planning/tcp_network_analyze.py": "85cba6fc9c301c0eee84378d5a407b1b21d7ab6fad721902e34ffb68ca7f41ea",
+    "adaptive_planning/tcp_network_calibrate.py": "fac2f9780347b393e4b15cd4f40232837e8ab1d8ae36133edfb2468eab53be5e",
+    "adaptive_planning/tcp_network_sweep.py": "68faad3e7161a409e1aab4fa2ddbd72f9f4faf113d83ed3738e535ed8fb768d4",
+    "adaptive_planning/tcp_runtime.py": "0ecbbcc57360716f24d23e2825551e898cf8e0bd21a1e4153f40eb2482848bac",
+    "adaptive_planning/tcp_transport.py": "f1823a4a7ae9d0950520bdf1483450f908a10e308139654e74830456a50c95e5",
+    "adaptive_planning/telemetry_alignment_analyze.py": "8e58c0757b750ba59f9a35e18c0d6b70c0dfeebcccfaeb708affaff1308c1040",
+    "adaptive_planning/telemetry_robustness_analyze.py": "11088661ed256c4bc7b28ce6f9a1b0c680233ce925f6ab2bea2d988bef3c089c",
+    "adaptive_planning/telemetry_robustness_experiment.py": "159e8cdc8ea00a001627d2dd574e8cf3d024bfd37a3729ac011c213631598db0",
+    "adaptive_planning/training.py": "98f7f50e1a81aa1366b458347e9a2611ec46a4b3c83a6707ab7e3afef0b86e83",
+    "adaptive_planning/training_initialization_check.py": "77512618a8339429c851d756a9d3e8f71f1107b80038e84727179262246068f0",
+    "contracts/OcpfScheduler.sol": "cbe7c8f018ed6f8e46d1aa469269fc15a0faac463cc7f08e820e7a828d19cb02",
+    "contracts/artifacts/OcpfScheduler.json": "cf3bc628ddc4e2618fe64f26cc231752eb86d76182785af92754396c44b38445"
+  },
+  "policies": [
+    "BA_PD",
+    "PD",
+    "BA_greedy",
+    "reactive",
+    "LP"
+  ],
+  "cloud": false,
+  "placement": null,
+  "primary": "non-IID minimum conditional success +5pp or deficit -20% beyond all controls; throughput >=-3pp, accuracy >=-2pp",
+  "no_hyperparameter_search": true,
+  "source_sha256": {
+    "adaptive_planning/__init__.py": "d95cbcc4c17c5eeec87e3d278b72a1b4a5710aea26ae05fc9a6945df157a7ba1",
+    "adaptive_planning/__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+    "adaptive_planning/adaptive_scheduler.py": "5802dc87f9a5fcae4d42b3208ec5c71d09fddd9781e4bf3c481a7884c2d54a13",
+    "adaptive_planning/aligned_scheduler.py": "79ad1558bad2d706b699eb0a28cb0ecc63a4d0871217acbd7272480ec95e8a26",
+    "adaptive_planning/attributed_pd_linucb.py": "fbc6184912dd37a36beed1ebec499d7f4c2211d5b54b71879c660af747e5dd36",
+    "adaptive_planning/availability_analyze.py": "8469741f00769427ad5df27f05f46cdf61b58ad5cfacd897d67b165f234e4d8f",
+    "adaptive_planning/availability_experiment.py": "5ed1e02a11cfb4d9d2c0ffd4b694b218971b585aee2f35089f0510369f83faf2",
+    "adaptive_planning/availability_scheduler.py": "42226252e0cccae834c0bf9dd30feebb7d377f1b42d480ed16db0b925a4760b2",
+    "adaptive_planning/ba_analysis.py": "472d2bc07e4109976d1a48c3b78f4a1482eb31c45cb884dd9f84c4a3d4dcde45",
+    "adaptive_planning/ba_experiment.py": "4e33fcb119ebda64b02558548d43711497615d82664a6eb30b650a050977fcc5",
+    "adaptive_planning/ba_node.py": "c4a71fad6bdd69331be154080165e8012e8f22f089115ed8f624877737d84313",
+    "adaptive_planning/ba_pd_linucb.py": "fb965019eb33900edb573df34d104d18e8ad9c0ec2f74ef53c62ccddc59e8a25",
+    "adaptive_planning/ba_study.py": "b447a86bf8ce7841db516c5ffa0ba6d7e3df9836b566434a3753751d92c3cedc",
+    "adaptive_planning/ba_transport.py": "febf9eaa03929af4588915b98f75d2fa17b7e7862a2a62ae55c42c0fb4501d4c",
+    "adaptive_planning/branched_pd_linucb.py": "01f090b69c1851a774501ebc73b0e8260724187cbf0c1eb86a159c333155b0f7",
+    "adaptive_planning/byte_budget.py": "435338e8f2a5b40099f3dd5cb741d37c1780e840170e7199e3321c1e03f8e1c7",
+    "adaptive_planning/cli.py": "c83a720ff12c6a815408d9a4d868de039529b7d0c11d1a3f732d3ba23e1fc5d9",
+    "adaptive_planning/clock.py": "1e19025e600526fbba751713f3e8499565219692ff75163775acdb3b9d801a86",
+    "adaptive_planning/collector_routes.py": "c38b0ff5f9c8c092d947c6f4cdaa343542704aa4b29a8725b41a1255ac431bdb",
+    "adaptive_planning/control_telemetry.py": "80c740379fb2908b987c9f8b3e146fd783cbfdedbd2cdc1d0704d4e999a48b18",
+    "adaptive_planning/crypto_baseline.py": "182d5363e7fe96db878ec24d2b926c357bf98983298f1fda75f81eb78bd131e9",
+    "adaptive_planning/distributed.py": "6e7244cf79568a30f5238cd8a8adb6513099bbdb7963b5771698903959202bc6",
+    "adaptive_planning/distributed_control.py": "3bd3e64fd211b353aa4db4edabb8825b47d49fe941979da87e4abfc2af12b9b3",
+    "adaptive_planning/freshness_analyze.py": "326ac9ca844c9a5a25117b1d5ea59c8cd924377166079ae8625b6ded03ad182c",
+    "adaptive_planning/freshness_scheduler.py": "0e9edfbb6eb19d6f2f2edd81a7ece1841861123374a8ea2bb89205ce8035817e",
+    "adaptive_planning/lease_guard.py": "11c93e37e16bbc137da0539a31bafbc6855e39727b0a16eed89725e31ec4e13e",
+    "adaptive_planning/network_telemetry.py": "faa38f94e7d2242a11bf72f54971a47bd07cb3ed579c357730625d1fa7ad9967",
+    "adaptive_planning/node.py": "17ae6cc67aae4b86485bb579ffd95a518dd5c42fe83a397605fd1ee127e10c60",
+    "adaptive_planning/ocp_af_audit.py": "f37f3b8093087c6ae008ad43bf06957671fd153f7d71bfc7fa42f761167aeb07",
+    "adaptive_planning/ocp_analyze.py": "c7d1edda5aef25c4ccf2e4ca60e2cc5f229e039a83bfd26a423c3e3a2c6fa58b",
+    "adaptive_planning/ocp_availability_sim.py": "e3f0bbfc299a112dc7cc910c3db87b9bdd9c1c63f3c2b20db925cd895c024eab",
+    "adaptive_planning/ocp_budget_report.py": "df9e2f04dbd95a1a0a85f3f84304565d27ccdea9c0a1d8b5d8fb9bc7b045e768",
+    "adaptive_planning/ocp_chain.py": "df8342729a58e68e857b4da237907f4b19ea0a3195fb988c4a8029ef21fd43e5",
+    "adaptive_planning/ocp_compare.py": "b858694802e8a602961f3dff3aee44464a03f69726779544bff2801284a3d7de",
+    "adaptive_planning/ocp_compare_report.py": "64f1b1dc632c872e5e2ee9bcf2f7baabc31c72195dbda3f1abd298ebb3069e80",
+    "adaptive_planning/ocp_experiment.py": "20aa986b162b708bfe2cab35b3f88a6cd7f639ef1fd966160b1cfd1b82a54ca4",
+    "adaptive_planning/ocp_randomness.py": "16496c6e3f6f5ec6cd7263767976265145f2d1ade83e0ff8e7043a0faaf77b9f",
+    "adaptive_planning/ocp_roster_planning.py": "fe240845cc980b0aa0fc6481be13bd236430a0826ee42cdce4724e4e86a51c04",
+    "adaptive_planning/paths.py": "442bdb24483bfbd9f3170f53bc841a8be235e2e2b0f3a483e152e2fd9d5e990f",
+    "adaptive_planning/pd_linucb.py": "4db3b6eeab345e21b31f1fca6088bd23b6558c7c5f47ed7194d6e19da0231304",
+    "adaptive_planning/pd_linucb_analyze.py": "20e3469db007f532240eee1614e3db5bd4ec3d90173deb1126b249848130577e",
+    "adaptive_planning/pd_linucb_experiment.py": "cea3a770056350e545e90260007935825ef161cfd5bfac1aaf9701a42b93bc32",
+    "adaptive_planning/pd_linucb_planner.py": "c7d28dc8fb3866419b61b5fcd2eb67784f144c370aaf70891e6a7d9253bf21d0",
+    "adaptive_planning/protocol_feedback.py": "19299d174c6b05eebec98ca21f94ab78d97495bb8586d468f25f8eadf2722d2d",
+    "adaptive_planning/randomized_check.py": "8c2d89d688efdeca071d0095af6762d4111e2f0265867fbfd85f187ced5c8385",
+    "adaptive_planning/remedy_controls.py": "7403199072b91df224b7128028fbe27eb19f7209d05acb05dc52983b83f06536",
+    "adaptive_planning/remedy_world.py": "ab234f93c3a30e994314db113a9187001e3506fdfd37a59c7ced3e491b0200bf",
+    "adaptive_planning/staged_pd_linucb.py": "5ba105ab4c68ff15660cbe6c7257aecb9b9cf720f435b78305f42088712501ba",
+    "adaptive_planning/stand_check.py": "41c2573831cdab6eddc4c9b2de47ae79174d1d6965db0b66cb4b0e352ad5a857",
+    "adaptive_planning/structured_pd_linucb.py": "493e75694af04dfdd7a917ba281795da7bf7bc2ca98cbb2580a952a73c9385a2",
+    "adaptive_planning/tcp_closed_loop_pilot.py": "70dbae803bcb20f9e883a1720d87be0a24def1aeb652ac81758265567e1fcfff",
+    "adaptive_planning/tcp_dynamic_analyze.py": "56c7e6ee352f92c332cae20b244ffac0317486b20054d94f6a548c67936e69b3",
+    "adaptive_planning/tcp_dynamic_experiment.py": "6a8325501d9e40b8f49954a0751428ce67c2d55ceb227938178a255d294842f0",
+    "adaptive_planning/tcp_network.py": "4c2a5c57f86b8b99dd0a5238b5c87954457e7407cd1e4aae887514e7149d073b",
+    "adaptive_planning/tcp_network_analyze.py": "85cba6fc9c301c0eee84378d5a407b1b21d7ab6fad721902e34ffb68ca7f41ea",
+    "adaptive_planning/tcp_network_calibrate.py": "fac2f9780347b393e4b15cd4f40232837e8ab1d8ae36133edfb2468eab53be5e",
+    "adaptive_planning/tcp_network_sweep.py": "68faad3e7161a409e1aab4fa2ddbd72f9f4faf113d83ed3738e535ed8fb768d4",
+    "adaptive_planning/tcp_runtime.py": "0ecbbcc57360716f24d23e2825551e898cf8e0bd21a1e4153f40eb2482848bac",
+    "adaptive_planning/tcp_transport.py": "f1823a4a7ae9d0950520bdf1483450f908a10e308139654e74830456a50c95e5",
+    "adaptive_planning/telemetry_alignment_analyze.py": "8e58c0757b750ba59f9a35e18c0d6b70c0dfeebcccfaeb708affaff1308c1040",
+    "adaptive_planning/telemetry_robustness_analyze.py": "11088661ed256c4bc7b28ce6f9a1b0c680233ce925f6ab2bea2d988bef3c089c",
+    "adaptive_planning/telemetry_robustness_experiment.py": "159e8cdc8ea00a001627d2dd574e8cf3d024bfd37a3729ac011c213631598db0",
+    "adaptive_planning/training.py": "98f7f50e1a81aa1366b458347e9a2611ec46a4b3c83a6707ab7e3afef0b86e83",
+    "adaptive_planning/training_initialization_check.py": "77512618a8339429c851d756a9d3e8f71f1107b80038e84727179262246068f0",
+    "contracts/OcpfScheduler.sol": "cbe7c8f018ed6f8e46d1aa469269fc15a0faac463cc7f08e820e7a828d19cb02",
+    "contracts/artifacts/OcpfScheduler.json": "cf3bc628ddc4e2618fe64f26cc231752eb86d76182785af92754396c44b38445"
+  },
+  "plan_sha256": "f7ca4106bf98f939bf85f4f3eaa6a911b974c2b51c217d27875747d0024d67db"
+}

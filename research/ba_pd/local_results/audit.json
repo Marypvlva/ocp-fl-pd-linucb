@@ -1,0 +1,250 @@
+{
+  "complete": true,
+  "episodes": 30,
+  "rounds": 480,
+  "successful_rounds_with_recovery": 3,
+  "budget_censored_attempts": 9,
+  "checked": [
+    {
+      "job": "932101_iid_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932101_iid_BA_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932101_iid_reactive",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932101_iid_BA_greedy",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932101_iid_LP",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932101_non_iid_BA_greedy",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932101_non_iid_BA_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932101_non_iid_LP",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932101_non_iid_reactive",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932101_non_iid_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932102_iid_reactive",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932102_iid_BA_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932102_iid_BA_greedy",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932102_iid_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932102_iid_LP",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932102_non_iid_BA_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932102_non_iid_LP",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932102_non_iid_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932102_non_iid_BA_greedy",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932102_non_iid_reactive",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932103_iid_reactive",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932103_iid_LP",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932103_iid_BA_greedy",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932103_iid_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932103_iid_BA_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932103_non_iid_BA_greedy",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932103_non_iid_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932103_non_iid_LP",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932103_non_iid_reactive",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    },
+    {
+      "job": "932103_non_iid_BA_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "controller_replayed": true,
+      "certificate_verified": true,
+      "chain_segments": 1
+    }
+  ],
+  "scope": "Исходный verifier и независимые SQL-суммы/очереди; не доказательство production-консенсуса или семантической честности градиента"
+}

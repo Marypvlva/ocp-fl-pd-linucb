@@ -31,6 +31,8 @@ reproduced.json
 .bootstrap/
 .venv-linux/
 deploy/timeweb/state/
+deploy/ba_pd/state/
+research/ba_pd/cloud_kit/
 *.results.zip
 
 .venv-before-timeweb-*/

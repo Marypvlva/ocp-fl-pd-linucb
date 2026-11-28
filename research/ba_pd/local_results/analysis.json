@@ -1,0 +1,668 @@
+{
+  "complete": true,
+  "episodes": 30,
+  "expected": 30,
+  "policies": [
+    {
+      "partition": "iid",
+      "policy": "BA_PD",
+      "blocks": 3,
+      "acceptance": 0.8541666666666666,
+      "app_bytes": 12421785.333333334,
+      "bytes_per_accepted": 910331.9597069597,
+      "full_wall_s": 22.821484417576965,
+      "cpu_s": 17.453552333333356,
+      "q_min": 0.7759259259259259,
+      "q_range": 0.17645502645502642,
+      "service_deficit": 0.0,
+      "cohort_tv": 0.07463369963369963,
+      "certified_uniform_tv": 0.25,
+      "test_accuracy": 0.8083333333333333,
+      "test_loss": 1.4821280765868785,
+      "budget_censored_rounds": 0.6666666666666666,
+      "budget_utilization": 0.9830517068123316
+    },
+    {
+      "partition": "iid",
+      "policy": "BA_greedy",
+      "blocks": 3,
+      "acceptance": 0.8541666666666666,
+      "app_bytes": 12421751.333333334,
+      "bytes_per_accepted": 910329.5073260074,
+      "full_wall_s": 22.989624333102256,
+      "cpu_s": 17.50998566666669,
+      "q_min": 0.7759259259259259,
+      "q_range": 0.17645502645502642,
+      "service_deficit": 0.0,
+      "cohort_tv": 0.07463369963369963,
+      "certified_uniform_tv": 0.25,
+      "test_accuracy": 0.8083333333333333,
+      "test_loss": 1.4821280765868785,
+      "budget_censored_rounds": 0.6666666666666666,
+      "budget_utilization": 0.983049016075281
+    },
+    {
+      "partition": "iid",
+      "policy": "LP",
+      "blocks": 3,
+      "acceptance": 0.8541666666666666,
+      "app_bytes": 12421771.666666666,
+      "bytes_per_accepted": 910330.9450549451,
+      "full_wall_s": 22.91770612502781,
+      "cpu_s": 17.584922,
+      "q_min": 0.7759259259259259,
+      "q_range": 0.17645502645502642,
+      "service_deficit": 0.0,
+      "cohort_tv": 0.07463369963369963,
+      "certified_uniform_tv": 0.25,
+      "test_accuracy": 0.8083333333333333,
+      "test_loss": 1.4821280765868785,
+      "budget_censored_rounds": 0.6666666666666666,
+      "budget_utilization": 0.9830506252415563
+    },
+    {
+      "partition": "iid",
+      "policy": "PD",
+      "blocks": 3,
+      "acceptance": 0.8541666666666666,
+      "app_bytes": 12421776.666666666,
+      "bytes_per_accepted": 910331.3186813187,
+      "full_wall_s": 22.852653082964633,
+      "cpu_s": 17.355777333333382,
+      "q_min": 0.7759259259259259,
+      "q_range": 0.17645502645502642,
+      "service_deficit": 0.0,
+      "cohort_tv": 0.07463369963369963,
+      "certified_uniform_tv": 0.25,
+      "test_accuracy": 0.8083333333333333,
+      "test_loss": 1.4821280765868785,
+      "budget_censored_rounds": 0.6666666666666666,
+      "budget_utilization": 0.9830510209381814
+    },
+    {
+      "partition": "iid",
+      "policy": "reactive",
+      "blocks": 3,
+      "acceptance": 0.875,
+      "app_bytes": 12239939.666666666,
+      "bytes_per_accepted": 874281.4047619047,
+      "full_wall_s": 23.101682388728175,
+      "cpu_s": 17.528097333333342,
+      "q_min": 0.7759259259259259,
+      "q_range": 0.22407407407407406,
+      "service_deficit": 0.0,
+      "cohort_tv": 0.07738095238095238,
+      "certified_uniform_tv": 0.25,
+      "test_accuracy": 0.8138888888888889,
+      "test_loss": 1.4672559535145628,
+      "budget_censored_rounds": 0.3333333333333333,
+      "budget_utilization": 0.9686605634946808
+    },
+    {
+      "partition": "non_iid",
+      "policy": "BA_PD",
+      "blocks": 3,
+      "acceptance": 0.8541666666666666,
+      "app_bytes": 12241547.333333334,
+      "bytes_per_accepted": 896474.1648351648,
+      "full_wall_s": 22.754621721377287,
+      "cpu_s": 17.347827333333377,
+      "q_min": 0.7759259259259259,
+      "q_range": 0.17645502645502642,
+      "service_deficit": 0.0,
+      "cohort_tv": 0.07463369963369963,
+      "certified_uniform_tv": 0.25,
+      "test_accuracy": 0.5814814814814815,
+      "test_loss": 1.5886307795021708,
+      "budget_censored_rounds": 0,
+      "budget_utilization": 0.9687877931495364
+    },
+    {
+      "partition": "non_iid",
+      "policy": "BA_greedy",
+      "blocks": 3,
+      "acceptance": 0.8541666666666666,
+      "app_bytes": 12241552,
+      "bytes_per_accepted": 896474.5183150183,
+      "full_wall_s": 22.895430071512237,
+      "cpu_s": 17.385678000000052,
+      "q_min": 0.7759259259259259,
+      "q_range": 0.17645502645502642,
+      "service_deficit": 0.0,
+      "cohort_tv": 0.07463369963369963,
+      "certified_uniform_tv": 0.25,
+      "test_accuracy": 0.5814814814814815,
+      "test_loss": 1.5886307795021708,
+      "budget_censored_rounds": 0,
+      "budget_utilization": 0.9687881624663865
+    },
+    {
+      "partition": "non_iid",
+      "policy": "LP",
+      "blocks": 3,
+      "acceptance": 0.8541666666666666,
+      "app_bytes": 12241575.666666666,
+      "bytes_per_accepted": 896476.2527472527,
+      "full_wall_s": 22.76284190201356,
+      "cpu_s": 17.1995913333333,
+      "q_min": 0.7759259259259259,
+      "q_range": 0.17645502645502642,
+      "service_deficit": 0.0,
+      "cohort_tv": 0.07463369963369963,
+      "certified_uniform_tv": 0.25,
+      "test_accuracy": 0.5814814814814815,
+      "test_loss": 1.5886307795021708,
+      "budget_censored_rounds": 0,
+      "budget_utilization": 0.9687900354304121
+    },
+    {
+      "partition": "non_iid",
+      "policy": "PD",
+      "blocks": 3,
+      "acceptance": 0.8541666666666666,
+      "app_bytes": 12241679,
+      "bytes_per_accepted": 896484.1776556777,
+      "full_wall_s": 22.740381681670744,
+      "cpu_s": 17.15561999999996,
+      "q_min": 0.7759259259259259,
+      "q_range": 0.17645502645502642,
+      "service_deficit": 0.0,
+      "cohort_tv": 0.07463369963369963,
+      "certified_uniform_tv": 0.25,
+      "test_accuracy": 0.5814814814814815,
+      "test_loss": 1.5886307795021708,
+      "budget_censored_rounds": 0,
+      "budget_utilization": 0.9687982131606641
+    },
+    {
+      "partition": "non_iid",
+      "policy": "reactive",
+      "blocks": 3,
+      "acceptance": 0.875,
+      "app_bytes": 12337288,
+      "bytes_per_accepted": 881234.8571428572,
+      "full_wall_s": 22.88462063848662,
+      "cpu_s": 17.349829666666626,
+      "q_min": 0.7759259259259259,
+      "q_range": 0.22407407407407406,
+      "service_deficit": 0.0,
+      "cohort_tv": 0.07738095238095238,
+      "certified_uniform_tv": 0.25,
+      "test_accuracy": 0.5916666666666667,
+      "test_loss": 1.5731924141339229,
+      "budget_censored_rounds": 0,
+      "budget_utilization": 0.9763646448864165
+    }
+  ],
+  "paired": [
+    {
+      "partition": "iid",
+      "baseline": "PD",
+      "blocks": 3,
+      "q_min_difference": 0.0,
+      "acceptance_difference": 0.0,
+      "deficit_difference": 0.0,
+      "accuracy_difference": 0.0,
+      "raw_block_differences": [
+        {
+          "seed": 932101,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932102,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932103,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "partition": "iid",
+      "baseline": "BA_greedy",
+      "blocks": 3,
+      "q_min_difference": 0.0,
+      "acceptance_difference": 0.0,
+      "deficit_difference": 0.0,
+      "accuracy_difference": 0.0,
+      "raw_block_differences": [
+        {
+          "seed": 932101,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932102,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932103,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "partition": "iid",
+      "baseline": "reactive",
+      "blocks": 3,
+      "q_min_difference": 0.0,
+      "acceptance_difference": -0.020833333333333332,
+      "deficit_difference": 0.0,
+      "accuracy_difference": -0.005555555555555536,
+      "raw_block_differences": [
+        {
+          "seed": 932101,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932102,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932103,
+          "q_min": 0.0,
+          "acceptance": -0.0625,
+          "deficit": 0.0,
+          "accuracy": -0.016666666666666607
+        }
+      ]
+    },
+    {
+      "partition": "iid",
+      "baseline": "LP",
+      "blocks": 3,
+      "q_min_difference": 0.0,
+      "acceptance_difference": 0.0,
+      "deficit_difference": 0.0,
+      "accuracy_difference": 0.0,
+      "raw_block_differences": [
+        {
+          "seed": 932101,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932102,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932103,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "partition": "non_iid",
+      "baseline": "PD",
+      "blocks": 3,
+      "q_min_difference": 0.0,
+      "acceptance_difference": 0.0,
+      "deficit_difference": 0.0,
+      "accuracy_difference": 0.0,
+      "raw_block_differences": [
+        {
+          "seed": 932101,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932102,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932103,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "partition": "non_iid",
+      "baseline": "BA_greedy",
+      "blocks": 3,
+      "q_min_difference": 0.0,
+      "acceptance_difference": 0.0,
+      "deficit_difference": 0.0,
+      "accuracy_difference": 0.0,
+      "raw_block_differences": [
+        {
+          "seed": 932101,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932102,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932103,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "partition": "non_iid",
+      "baseline": "reactive",
+      "blocks": 3,
+      "q_min_difference": 0.0,
+      "acceptance_difference": -0.020833333333333332,
+      "deficit_difference": 0.0,
+      "accuracy_difference": -0.010185185185185186,
+      "raw_block_differences": [
+        {
+          "seed": 932101,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932102,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932103,
+          "q_min": 0.0,
+          "acceptance": -0.0625,
+          "deficit": 0.0,
+          "accuracy": -0.030555555555555558
+        }
+      ]
+    },
+    {
+      "partition": "non_iid",
+      "baseline": "LP",
+      "blocks": 3,
+      "q_min_difference": 0.0,
+      "acceptance_difference": 0.0,
+      "deficit_difference": 0.0,
+      "accuracy_difference": 0.0,
+      "raw_block_differences": [
+        {
+          "seed": 932101,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932102,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "seed": 932103,
+          "q_min": 0.0,
+          "acceptance": 0.0,
+          "deficit": 0.0,
+          "accuracy": 0.0
+        }
+      ]
+    }
+  ],
+  "audits": [
+    {
+      "episode": "932101_iid_BA_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 592241,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932101_iid_BA_greedy",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 592305,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932101_iid_LP",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 592270,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932101_iid_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 592270,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932101_iid_reactive",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 592269,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932101_non_iid_BA_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 317598,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932101_non_iid_BA_greedy",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 317584,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932101_non_iid_LP",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 317561,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932101_non_iid_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 317582,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932101_non_iid_reactive",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 317612,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932102_iid_BA_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 5911,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932102_iid_BA_greedy",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 5936,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932102_iid_LP",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 5902,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932102_iid_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 5896,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932102_iid_reactive",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 3322,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932102_non_iid_BA_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 284194,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932102_non_iid_BA_greedy",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 284205,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932102_non_iid_LP",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 284181,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932102_non_iid_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 284147,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932102_non_iid_reactive",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 284216,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932103_iid_BA_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 44321,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932103_iid_BA_greedy",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 44334,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932103_iid_LP",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 44342,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932103_iid_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 44333,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932103_iid_reactive",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 592419,
+      "https_uncertain_sends": 1
+    },
+    {
+      "episode": "932103_non_iid_BA_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 581395,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932103_non_iid_BA_greedy",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 581384,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932103_non_iid_LP",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 581360,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932103_non_iid_PD",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 581063,
+      "https_uncertain_sends": 0
+    },
+    {
+      "episode": "932103_non_iid_reactive",
+      "rounds": 16,
+      "ledger_exact": true,
+      "remaining": 294137,
+      "https_uncertain_sends": 0
+    }
+  ],
+  "statistical_unit": "seed block; IID/non-IID reuse OCP draws"
+}

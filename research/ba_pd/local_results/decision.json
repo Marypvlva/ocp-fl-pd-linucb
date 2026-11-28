@@ -1,0 +1,44 @@
+{
+  "cloud_pilot": "NO-GO",
+  "checks": [
+    {
+      "baseline": "PD",
+      "q_min_gain_pp": 0.0,
+      "deficit_reduction": 0.0,
+      "throughput_gain_pp": 0.0,
+      "no_material_harm": true,
+      "positive_blocks": 0,
+      "passed": false
+    },
+    {
+      "baseline": "BA_greedy",
+      "q_min_gain_pp": 0.0,
+      "deficit_reduction": 0.0,
+      "throughput_gain_pp": 0.0,
+      "no_material_harm": true,
+      "positive_blocks": 0,
+      "passed": false
+    },
+    {
+      "baseline": "reactive",
+      "q_min_gain_pp": 0.0,
+      "deficit_reduction": 0.0,
+      "throughput_gain_pp": -2.083333333333337,
+      "no_material_harm": true,
+      "positive_blocks": 0,
+      "passed": false
+    },
+    {
+      "baseline": "LP",
+      "q_min_gain_pp": 0.0,
+      "deficit_reduction": 0.0,
+      "throughput_gain_pp": 0.0,
+      "no_material_harm": true,
+      "positive_blocks": 0,
+      "passed": false
+    }
+  ],
+  "criterion": "Primary: non-IID conditional-success floor +5pp or net-deficit -20%; throughput >= -3pp, accuracy >= -2pp; >=2/3 blocks",
+  "scope": "Exploratory gate, not a confirmed superiority claim",
+  "bandit_needed": false
+}

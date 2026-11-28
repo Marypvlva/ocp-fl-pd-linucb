@@ -1,5 +1,16 @@
 # OCP-FL + PD-LinUCB
 
+Ветка `research/ba-pd-linucb`, prerelease **v0.9.0-rc.1**: реализован
+BA-PD-LinUCB для управления доставкой уже сертифицированного состава OCP.
+[Математика](docs/ba_pd/MATH_RU.md), [локальный протокол](docs/ba_pd/LOCAL_PROTOCOL_RU.md),
+[результаты и ограничения](docs/ba_pd/RESULTS_RU.md),
+[готовые команды Timeweb](deploy/ba_pd/RUNBOOK_RU.md).
+В независимых 480 локальных раундах преимущество BA над PD/BA-greedy/LP
+не обнаружено; реактивное восстановление приняло больше раундов.
+Рекомендация — **NO-GO для платной серии ради подтверждения преимущества**.
+Новый модуль запускается явно через `python -m adaptive_planning.ba_study`;
+исходный Joint остаётся политикой по умолчанию.
+
 This research branch includes an [action-level model study in Russian](docs/joint_action/README.md):
 audited historical data, completed-label OFUL, reward/survival ensembles and
 inventory planning. The new candidates failed the held-out improvement gate;

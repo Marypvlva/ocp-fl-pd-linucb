@@ -158,6 +158,20 @@ def serve(spec, out=sys.stdout, stdin=sys.stdin):
                         emit(dict(seq=command['seq'], grant=ack))
                     except Exception as exc:
                         emit(dict(seq=command['seq'], error=repr(exc)))
+                elif 'ba_setup' in command:
+                    try:
+                        body=command['ba_setup']
+                        server.shaper.configure(body.get('shape',{}))
+                        duration=body.get('silent_for',0.)
+                        if type(duration) not in (int,float) or not 0<=duration<=5:
+                            raise ValueError('Invalid temporary outage duration')
+                        if duration:
+                            gate.set('silent')
+                            timer=threading.Timer(duration,lambda:gate.set('up'))
+                            timer.daemon=True;timer.start()
+                        emit(dict(seq=command['seq'],ba_ready=True))
+                    except Exception as exc:
+                        emit(dict(seq=command.get('seq'),error=repr(exc)))
                 else:
                     gate.set(command["gate"])
                     emit(dict(gate=gate.mode, seq=command.get("seq")))
