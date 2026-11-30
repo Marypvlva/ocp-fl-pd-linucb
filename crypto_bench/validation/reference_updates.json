@@ -1,0 +1,26 @@
+{
+  "schema": "ocp-crypto-fixture/1",
+  "file": "model_updates.npy",
+  "sha256": "684ab0cd621bf914e3afef3facf7fedc8a1996cf5a5cb3d77dfdadb7981ec68b",
+  "clients": 4,
+  "dimension": 38410,
+  "dtype": "<i8",
+  "seed": 20261130,
+  "provenance": {
+    "kind": "ocp-gradient",
+    "hidden": 512,
+    "learning_rate": 0.0625,
+    "partition": "iid",
+    "quantization": 1000000,
+    "weighting": "four equal-role dataset shares; summed quantized updates",
+    "frozen_author_sample_size": 2,
+    "benchmark_data_contributors": 4,
+    "scope": "same frozen model/gradient function, four-party input fixture; not a k=2 OCP round"
+  },
+  "rows_sha256": [
+    "9544edb538a61d3f3c91236c2d52b3d66c1bf7cd85f92f18ce054626ef4fa7f4",
+    "fa663b99064048a13bd4ac391fe72a897afe5fcc67db77370edf17d3bb6304c6",
+    "e7808842851a2c27471027ac25f13a3720ba1a4ba3b79d2ce292a2f2ac80e013",
+    "b37ce951f1c91bf6534fae963b980bdbf23f901440541eb1a538d2fa414aa8ca"
+  ]
+}

@@ -1,0 +1,56 @@
+name: Isolated crypto protocol qualification
+on:
+  push:
+    branches: [research/crypto-protocol-bench-2026-11-30]
+    paths:
+      - 'crypto_bench/*.py'
+      - 'crypto_bench/*.cjs'
+      - 'crypto_bench/requirements.txt'
+      - 'crypto_bench/tests/**'
+      - '.github/workflows/crypto-bench.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crypto:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13.7'
+      - name: Install isolated runtime and run technical tests
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r crypto_bench/requirements.txt ruff==0.17.3
+          .venv/bin/python -m ruff check crypto_bench
+          .venv/bin/python -m unittest discover -s crypto_bench/tests -v > crypto-tests.log 2>&1
+      - name: Real 38410-coordinate proof rounds under one CPU and 2 GiB
+        run: |
+          mkdir -p work
+          cat > work/crypto_resource_smoke.py <<'PY'
+          from pathlib import Path
+          from crypto_bench.plans import create, run, audit, export
+          out = Path('work/linux_resource_smoke')
+          create(out, 'crypto_bench/validation/reference_updates.npy', scenarios=['honest'])
+          assert run(out)['complete']
+          assert audit(out)['complete']
+          print(export(out, 'work/linux_resource_export'))
+          PY
+          sudo systemd-run --scope --collect -p CPUQuota=100% -p MemoryMax=2G -p MemorySwapMax=0 env PYTHONPATH="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 "$PWD/.venv/bin/python" -u work/crypto_resource_smoke.py > crypto-resource.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ubuntu24-crypto-1cpu-2gib
+          path: |
+            crypto-tests.log
+            crypto-resource.log
+            work/linux_resource_smoke/
+            work/linux_resource_export/
