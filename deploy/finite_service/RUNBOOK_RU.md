@@ -19,7 +19,7 @@ cd /opt/research/ocp-fl-pd-linucb
 git diff --quiet && git diff --cached --quiet && \
 git fetch origin tag v0.10.0-rc.1 && \
 git switch --detach v0.10.0-rc.1 && \
-.venv/bin/python -m pip install --no-deps --no-build-isolation -e . && \
+bash deploy/finite_service/install_editable.sh && \
 .venv/bin/python deploy/finite_service/manage.py update-workers
 ```
 
@@ -27,10 +27,12 @@ Workers обновляются через уже настроенный межс
 существующий `deploy/timeweb/state/coordinator_key`, если он есть, иначе
 настроенный OpenSSH identity. Host key checking остаётся строгим. Каталоги
 venv, TLS и старых результатов не удаляются, dependencies не переустанавливаются.
+Editable install использует существующий `.bootstrap/bin/uv`, а при его
+отсутствии — pip текущего venv. Venv, созданный прежним uv без pip, поддержан.
 Вся новая функциональность использует существующие зависимости v0.9.
 
 Если требуется обновить worker отдельно через его браузерную консоль,
-выполните ту же последовательность до `pip install` включительно, без
+выполните ту же последовательность до `install_editable.sh` включительно, без
 `update-workers`. Дополнительных серверов или аккаунтов не требуется.
 
 ## 2. Готовность всех узлов

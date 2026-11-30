@@ -6,5 +6,5 @@ git diff --quiet
 git diff --cached --quiet
 git fetch origin tag v0.10.0-rc.1
 git switch --detach v0.10.0-rc.1
-.venv/bin/python -m pip install --no-deps --no-build-isolation -e .
+bash deploy/finite_service/install_editable.sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m adaptive_planning.experiment_kit readiness --require-chrony

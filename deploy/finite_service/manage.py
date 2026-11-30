@@ -42,7 +42,7 @@ def update_workers():
     command = (f'cd {shlex.quote(str(ROOT))} && '
                'git diff --quiet && git diff --cached --quiet && '
                f'git fetch origin tag {TAG} && git switch --detach {TAG} && '
-               '.venv/bin/python -m pip install --no-deps --no-build-isolation -e . && '
+               'bash deploy/finite_service/install_editable.sh && '
                'git rev-parse HEAD')
     for host in WORKERS:
         print(host, remote(host, command), flush=True)
