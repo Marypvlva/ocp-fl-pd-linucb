@@ -1,0 +1,24 @@
+test_both_protocols_with_real_tampering_and_disconnects (test_crypto_bench.PhysicalProtocolTests.test_both_protocols_with_real_tampering_and_disconnects) ... ok
+test_frozen_plan_audit_export_and_negative_rows (test_crypto_bench.PhysicalProtocolTests.test_frozen_plan_audit_export_and_negative_rows) ... {"job": "r0000_tamper_aggregate_lightverifl_layer", "outcome": "rejected_tampering"}
+ok
+test_same_fixture_hashes_for_both_methods (test_crypto_bench.PhysicalProtocolTests.test_same_fixture_hashes_for_both_methods) ... ok
+test_commitment_changes_with_message_randomness_context (test_crypto_bench.PrimitiveTests.test_commitment_changes_with_message_randomness_context) ... ok
+test_field_vectors_are_canonical_and_nonwrapping_fixture (test_crypto_bench.PrimitiveTests.test_field_vectors_are_canonical_and_nonwrapping_fixture) ... ok
+test_hash_homomorphism_and_changed_aggregate (test_crypto_bench.PrimitiveTests.test_hash_homomorphism_and_changed_aggregate) ... ok
+test_known_upstream_relations_fixture_is_not_a_secure_baseline (test_crypto_bench.PrimitiveTests.test_known_upstream_relations_fixture_is_not_a_secure_baseline) ... ok
+test_real_aead_and_context_binding (test_crypto_bench.PrimitiveTests.test_real_aead_and_context_binding) ... ok
+test_shamir_reconstructs_exact_32_byte_seeds (test_crypto_bench.PrimitiveTests.test_shamir_reconstructs_exact_32_byte_seeds) ... ok
+test_unknown_relation_bases_and_point_encoding (test_crypto_bench.PrimitiveTests.test_unknown_relation_bases_and_point_encoding) ... ok
+test_cannot_open_seeds_before_publishing_aggregate (test_crypto_bench.StateTests.test_cannot_open_seeds_before_publishing_aggregate) ... ok
+test_frozen_author_files_unchanged (test_crypto_bench.StateTests.test_frozen_author_files_unchanged) ... ok
+test_optional_zk_adapter_fails_closed_without_pinned_artifacts (test_crypto_bench.StateTests.test_optional_zk_adapter_fails_closed_without_pinned_artifacts) ... ok
+test_remote_launch_blocked_before_ssh (test_crypto_bench.StateTests.test_remote_launch_blocked_before_ssh) ... ok
+test_signed_key_substitution_is_rejected (test_crypto_bench.StateTests.test_signed_key_substitution_is_rejected) ... ok
+test_threshold_two_is_not_silently_enabled (test_crypto_bench.StateTests.test_threshold_two_is_not_silently_enabled) ... ok
+test_actual_frame_bytes_and_lossless_codec (test_crypto_bench.TransportTests.test_actual_frame_bytes_and_lossless_codec) ... ok
+test_oversized_frame_rejected_before_payload_allocation (test_crypto_bench.TransportTests.test_oversized_frame_rejected_before_payload_allocation) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 8.459s
+
+OK

@@ -1,0 +1,6 @@
+# Exact runtime distribution versions from successful Ubuntu job 142060893422
+numpy==2.3.3
+cryptography==49.0.0
+pycryptodome==3.24.1
+cffi==2.1.1
+pycparser==3.12

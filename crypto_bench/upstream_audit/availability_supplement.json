@@ -1,0 +1,16 @@
+{
+  "checked_date": "2026-11-30",
+  "zkfl": {
+    "inspected_version": "https://arxiv.org/html/2310.02554v5",
+    "original_record": "https://arxiv.org/abs/2310.02554",
+    "latest_revision": "2025-07-21",
+    "implementation_section": "VII-A2",
+    "linked_implementations": [
+      "https://github.com/arkworks-rs",
+      "https://github.com/dalek-cryptography/curve25519-dalek",
+      "https://github.com/zcash/halo2/"
+    ],
+    "finding": "Latest v5 also links dependency projects rather than an author zkFL prototype; no authenticated author code found in inspected records",
+    "scope": "Supplement to the immutable upstream.lock.json used in measured plans; not proof that no unpublished repository exists"
+  }
+}

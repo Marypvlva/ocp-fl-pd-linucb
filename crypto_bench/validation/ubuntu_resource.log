@@ -1,0 +1,4 @@
+Running as unit: run-r8e59bf2385f44ac9a394d5b816eb7af1.scope; invocation ID: d8e3704475664877b7d4e7d56e0c89fb
+{"job": "r0000_honest_verifl2022", "outcome": "accepted"}
+{"job": "r0000_honest_lightverifl_layer", "outcome": "accepted"}
+{'rows': 2, 'archive': 'work/linux_resource_export/raw.zip'}

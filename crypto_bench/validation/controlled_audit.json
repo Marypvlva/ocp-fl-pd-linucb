@@ -1,0 +1,16 @@
+{
+  "checked": [
+    {
+      "actual_application_frames_checked": true,
+      "job": "r0000_honest_verifl2022",
+      "outcome": "accepted"
+    },
+    {
+      "actual_application_frames_checked": true,
+      "job": "r0000_honest_lightverifl_layer",
+      "outcome": "accepted"
+    }
+  ],
+  "complete": true,
+  "scope": "Technical/raw-payload audit; not a proof of protocol security"
+}

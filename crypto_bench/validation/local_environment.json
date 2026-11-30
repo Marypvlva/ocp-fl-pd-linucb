@@ -1,0 +1,43 @@
+{
+  "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cpu_count": 10,
+  "runtime_versions": {
+    "python": "3.13.7",
+    "packages": {
+      "numpy": "2.3.3",
+      "cryptography": "49.0.0",
+      "pycryptodome": "3.24.1"
+    }
+  },
+  "source_sha256": {
+    "__init__.py": "76d4e6186e85a73a2c5f42cda2ad9145f1a80c750ca185f76e71c53c6c9a0efd",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "artifact_checks.py": "fb19ec0f0f2dc485d386477ccdb41e9d77f234b8075c921bcfa914214cd86721",
+    "cli.py": "581d92ca269a5b1d1aeb52235d9570f1e387b1b952d3ba08a4751c87bbac1129",
+    "client.py": "837350c48338a00bd0c9493767de6904dd4db00d771dd17af3a64e43e0e9eed1",
+    "fixtures.py": "6afccb6a286789a22a2967f4f73c09a5e3e2a77cce18c8486a3950fe072a7375",
+    "plans.py": "c82dfc591b036774065187e2c5005011d996712366be4948575c2a904c7af809",
+    "polbfl_micro.cjs": "f69472b2e46d1c58183473007f4548e3e0735bbc8a688fde4d4587373f40c8c2",
+    "polbfl_micro.py": "afa4a9bd4f0bbd4d1c7f64f206523c072fc0fddffcfee16c5f1a29858e2411c7",
+    "primitives.py": "d21f1ddf805c8b95e91af5cd087e4018f6e937df87377fe7f097ff3294977564",
+    "requirements.txt": "d009c37f7e67b186a8cbb830e98314862f0f0b3c743acccb9c8e4b14237e519c",
+    "runner.py": "14a1700cf215670a97254b985b14b481f180a2d7a52e6245841f9b6d2fbf036c",
+    "transport.py": "7d8c2e4ea928f87580a96473685b9967e65842b752c8a49c85f4e962b93e9945",
+    "upstream.lock.json": "a12d2361437ad1cc637fcd99c81458f92f8bc99fc28e9e27a1c676784a743e1b",
+    "wire.py": "d1ea1fce1c6c1b7faf3992a280d89e8bbe99972009385953ff8e170e8ebb26e6",
+    "worker.py": "f39170de690fbabc82b44046803a53f3ce5b38353d989aac5327182ebeef134d"
+  },
+  "tested_source_commit": "9846053301e6d9132273f1f2d3d31efe8116e6fa",
+  "fixture_sha256": "684ab0cd621bf914e3afef3facf7fedc8a1996cf5a5cb3d77dfdadb7981ec68b",
+  "scope": "macOS local TCP, not Ubuntu/cloud; raw one-run technical fixtures, no ranking",
+  "observed_optional_and_transitive_versions": {
+    "cffi": "2.0.0",
+    "pycparser": "3.0",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.0",
+    "joblib": "1.5.3",
+    "narwhals": "2.21.2",
+    "threadpoolctl": "3.6.0"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "checked": [
+    {
+      "actual_application_frames_checked": true,
+      "job": "r0000_honest_verifl2022",
+      "outcome": "accepted"
+    },
+    {
+      "actual_application_frames_checked": true,
+      "job": "r0000_honest_lightverifl_layer",
+      "outcome": "accepted"
+    },
+    {
+      "actual_application_frames_checked": true,
+      "job": "r0000_tamper_aggregate_verifl2022",
+      "outcome": "rejected_tampering"
+    },
+    {
+      "actual_application_frames_checked": true,
+      "job": "r0000_tamper_aggregate_lightverifl_layer",
+      "outcome": "rejected_tampering"
+    },
+    {
+      "actual_application_frames_checked": true,
+      "job": "r0000_drop_before_upload_verifl2022",
+      "outcome": "accepted"
+    },
+    {
+      "actual_application_frames_checked": true,
+      "job": "r0000_drop_before_upload_lightverifl_layer",
+      "outcome": "accepted"
+    },
+    {
+      "actual_application_frames_checked": true,
+      "job": "r0000_drop_after_upload_verifl2022",
+      "outcome": "accepted"
+    },
+    {
+      "actual_application_frames_checked": true,
+      "job": "r0000_drop_after_upload_lightverifl_layer",
+      "outcome": "accepted"
+    },
+    {
+      "actual_application_frames_checked": true,
+      "job": "r0000_insufficient_quorum_verifl2022",
+      "outcome": "protocol_abort"
+    },
+    {
+      "actual_application_frames_checked": true,
+      "job": "r0000_insufficient_quorum_lightverifl_layer",
+      "outcome": "protocol_abort"
+    }
+  ],
+  "complete": true,
+  "scope": "Technical/raw-payload audit; not a proof of protocol security"
+}

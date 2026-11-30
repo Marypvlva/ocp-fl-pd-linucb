@@ -1,0 +1,17 @@
+{
+  "mode": "controlled",
+  "codec": "zlib1",
+  "timeout_s": 180,
+  "rate_MBps": [
+    2.0,
+    4,
+    4,
+    3.2
+  ],
+  "delay_ms": [
+    25,
+    25,
+    25,
+    25
+  ]
+}

@@ -1,0 +1,1340 @@
+[
+  {
+    "job": "r0000_drop_after_upload_lightverifl_layer",
+    "schema": "ocp-crypto-result/1",
+    "protocol": "lightverifl_layer",
+    "scenario": "drop_after_upload",
+    "dimension": 38410,
+    "clients": 4,
+    "threshold": 3,
+    "fixture_sha256": "684ab0cd621bf914e3afef3facf7fedc8a1996cf5a5cb3d77dfdadb7981ec68b",
+    "input_rows_sha256": [
+      "9544edb538a61d3f3c91236c2d52b3d66c1bf7cd85f92f18ce054626ef4fa7f4",
+      "fa663b99064048a13bd4ac391fe72a897afe5fcc67db77370edf17d3bb6304c6",
+      "e7808842851a2c27471027ac25f13a3720ba1a4ba3b79d2ce292a2f2ac80e013",
+      "b37ce951f1c91bf6534fae963b980bdbf23f901440541eb1a538d2fa414aa8ca"
+    ],
+    "outcome": "accepted",
+    "protocol_accepted": true,
+    "evaluator_truth_match": true,
+    "ocp_full_roster_accepted": true,
+    "included_clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "verifier_clients": [
+      0,
+      1,
+      2
+    ],
+    "drop_events": [
+      {
+        "client": 3,
+        "stage": "after_upload",
+        "real_process_disconnected": true,
+        "observation": "EOFError",
+        "detection_s": 0.003886082995450124
+      }
+    ],
+    "error": null,
+    "setup_wall_s": 12.37108370900387,
+    "round_wall_s": 50.05546987499838,
+    "phase_wall_s": {
+      "advertise_s": 0.0038037499980418943,
+      "share_metadata_s": 0.047928209001838695,
+      "upload_with_proofs_s": 27.16712162499607,
+      "publish_and_consistency_s": 0.019755832996452227,
+      "open_and_recover_s": 0.0041148340023937635,
+      "unmask_and_verify_s": 22.74832270900515
+    },
+    "aggregation_s": 0.052814791997661814,
+    "server_recovery_s": 5.542002327274531e-06,
+    "coordinator_peak_rss_bytes": 246349824,
+    "client_peak_rss_bytes": {
+      "0": 77316096,
+      "1": 75628544,
+      "2": 78282752,
+      "3": 68927488
+    },
+    "application_bytes": 840636,
+    "application_tx_bytes": 394332,
+    "application_rx_bytes": 446304,
+    "setup_application_bytes": 336099,
+    "published_vector_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+    "expected_vector_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+    "client_results": {
+      "2": {
+        "accepted": true,
+        "id": 2,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.653911665998749,
+          "proof_generation_s": 27.07108049999806,
+          "proof_verification_s": 22.631022958004905
+        }
+      },
+      "1": {
+        "accepted": true,
+        "id": 1,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.593411750000087,
+          "proof_generation_s": 27.08445062499959,
+          "proof_verification_s": 22.667271166996215
+        }
+      },
+      "0": {
+        "accepted": true,
+        "id": 0,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.718451458000345,
+          "proof_generation_s": 27.149911874999816,
+          "proof_verification_s": 22.734965416995692
+        }
+      }
+    },
+    "network": {
+      "codec": "zlib1",
+      "delay_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "natural",
+      "rate_MBps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_s": 180.0
+    },
+    "transport": "local-tcp",
+    "scope": "real crypto and application frames; no SSH/TCP/IP wire overhead, no training/blockchain timing"
+  },
+  {
+    "job": "r0000_drop_after_upload_verifl2022",
+    "schema": "ocp-crypto-result/1",
+    "protocol": "verifl2022",
+    "scenario": "drop_after_upload",
+    "dimension": 38410,
+    "clients": 4,
+    "threshold": 3,
+    "fixture_sha256": "684ab0cd621bf914e3afef3facf7fedc8a1996cf5a5cb3d77dfdadb7981ec68b",
+    "input_rows_sha256": [
+      "9544edb538a61d3f3c91236c2d52b3d66c1bf7cd85f92f18ce054626ef4fa7f4",
+      "fa663b99064048a13bd4ac391fe72a897afe5fcc67db77370edf17d3bb6304c6",
+      "e7808842851a2c27471027ac25f13a3720ba1a4ba3b79d2ce292a2f2ac80e013",
+      "b37ce951f1c91bf6534fae963b980bdbf23f901440541eb1a538d2fa414aa8ca"
+    ],
+    "outcome": "accepted",
+    "protocol_accepted": true,
+    "evaluator_truth_match": true,
+    "ocp_full_roster_accepted": true,
+    "included_clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "verifier_clients": [
+      0,
+      1,
+      2
+    ],
+    "drop_events": [
+      {
+        "client": 3,
+        "stage": "after_upload",
+        "real_process_disconnected": true,
+        "observation": "EOFError",
+        "detection_s": 0.0038440420030383393
+      }
+    ],
+    "error": null,
+    "setup_wall_s": 14.243440374993952,
+    "round_wall_s": 54.787084499999764,
+    "phase_wall_s": {
+      "advertise_s": 0.006885499999043532,
+      "share_metadata_s": 0.006953249998332467,
+      "upload_with_proofs_s": 31.66103616700275,
+      "publish_and_consistency_s": 0.04809483300050488,
+      "open_and_recover_s": 0.003350917002535425,
+      "unmask_and_verify_s": 23.003512875002343
+    },
+    "aggregation_s": 0.04697604099783348,
+    "server_recovery_s": 6.14160016993992e-05,
+    "coordinator_peak_rss_bytes": 246349824,
+    "client_peak_rss_bytes": {
+      "0": 90423296,
+      "1": 92274688,
+      "2": 92733440,
+      "3": 81084416
+    },
+    "application_bytes": 8693561,
+    "application_tx_bytes": 3740174,
+    "application_rx_bytes": 4953387,
+    "setup_application_bytes": 336081,
+    "published_vector_sha256": "75011d72cf8b33f14b397f4c926346103b7f778f01f6cb95d32246327c8fe02c",
+    "expected_vector_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+    "client_results": {
+      "2": {
+        "accepted": true,
+        "id": 2,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 13.5278330000001,
+          "mask_generation_s": 0.1645837499963818,
+          "proof_generation_s": 30.87017695800023,
+          "proof_verification_s": 22.832716083001287,
+          "unmask_complete": true
+        }
+      },
+      "1": {
+        "accepted": true,
+        "id": 1,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 13.486088750003546,
+          "mask_generation_s": 0.16868808300205274,
+          "proof_generation_s": 30.871493582999392,
+          "proof_verification_s": 22.865615208000236,
+          "unmask_complete": true
+        }
+      },
+      "0": {
+        "accepted": true,
+        "id": 0,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 13.469388958001218,
+          "mask_generation_s": 0.16777883299801033,
+          "proof_generation_s": 30.898216166002385,
+          "proof_verification_s": 22.902908292002394,
+          "unmask_complete": true
+        }
+      }
+    },
+    "network": {
+      "codec": "zlib1",
+      "delay_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "natural",
+      "rate_MBps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_s": 180.0
+    },
+    "transport": "local-tcp",
+    "scope": "real crypto and application frames; no SSH/TCP/IP wire overhead, no training/blockchain timing"
+  },
+  {
+    "job": "r0000_drop_before_upload_lightverifl_layer",
+    "schema": "ocp-crypto-result/1",
+    "protocol": "lightverifl_layer",
+    "scenario": "drop_before_upload",
+    "dimension": 38410,
+    "clients": 4,
+    "threshold": 3,
+    "fixture_sha256": "684ab0cd621bf914e3afef3facf7fedc8a1996cf5a5cb3d77dfdadb7981ec68b",
+    "input_rows_sha256": [
+      "9544edb538a61d3f3c91236c2d52b3d66c1bf7cd85f92f18ce054626ef4fa7f4",
+      "fa663b99064048a13bd4ac391fe72a897afe5fcc67db77370edf17d3bb6304c6",
+      "e7808842851a2c27471027ac25f13a3720ba1a4ba3b79d2ce292a2f2ac80e013",
+      "b37ce951f1c91bf6534fae963b980bdbf23f901440541eb1a538d2fa414aa8ca"
+    ],
+    "outcome": "accepted",
+    "protocol_accepted": true,
+    "evaluator_truth_match": true,
+    "ocp_full_roster_accepted": false,
+    "included_clients": [
+      0,
+      1,
+      2
+    ],
+    "verifier_clients": [
+      0,
+      1,
+      2
+    ],
+    "drop_events": [
+      {
+        "client": 3,
+        "stage": "before_upload",
+        "real_process_disconnected": true,
+        "observation": "EOFError",
+        "detection_s": 0.003860832999635022
+      }
+    ],
+    "error": null,
+    "setup_wall_s": 13.659083666003426,
+    "round_wall_s": 59.78234070799954,
+    "phase_wall_s": {
+      "advertise_s": 0.0061164580038166605,
+      "share_metadata_s": 0.014231374996597879,
+      "upload_with_proofs_s": 29.61466270800156,
+      "publish_and_consistency_s": 0.023200166004244238,
+      "open_and_recover_s": 0.003950624995923135,
+      "unmask_and_verify_s": 30.059701209000195
+    },
+    "aggregation_s": 0.0483890839968808,
+    "server_recovery_s": 6.209003913681954e-06,
+    "coordinator_peak_rss_bytes": 246349824,
+    "client_peak_rss_bytes": {
+      "0": 78594048,
+      "1": 75448320,
+      "2": 77676544,
+      "3": 60424192
+    },
+    "application_bytes": 718773,
+    "application_tx_bytes": 381893,
+    "application_rx_bytes": 336880,
+    "setup_application_bytes": 336101,
+    "published_vector_sha256": "f04be663100596b19c9721a2d1924baff2b68f28987de265f243f574cdccedd5",
+    "expected_vector_sha256": "f04be663100596b19c9721a2d1924baff2b68f28987de265f243f574cdccedd5",
+    "client_results": {
+      "2": {
+        "accepted": true,
+        "id": 2,
+        "included_clients": [
+          0,
+          1,
+          2
+        ],
+        "output_sha256": "f04be663100596b19c9721a2d1924baff2b68f28987de265f243f574cdccedd5",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 12.964360165999096,
+          "proof_generation_s": 29.444420042003912,
+          "proof_verification_s": 29.912956624997605
+        }
+      },
+      "0": {
+        "accepted": true,
+        "id": 0,
+        "included_clients": [
+          0,
+          1,
+          2
+        ],
+        "output_sha256": "f04be663100596b19c9721a2d1924baff2b68f28987de265f243f574cdccedd5",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 12.939333540998632,
+          "proof_generation_s": 29.511427500001446,
+          "proof_verification_s": 29.974622374997125
+        }
+      },
+      "1": {
+        "accepted": true,
+        "id": 1,
+        "included_clients": [
+          0,
+          1,
+          2
+        ],
+        "output_sha256": "f04be663100596b19c9721a2d1924baff2b68f28987de265f243f574cdccedd5",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 12.954101000002993,
+          "proof_generation_s": 29.58661150000262,
+          "proof_verification_s": 30.045731749996776
+        }
+      }
+    },
+    "network": {
+      "codec": "zlib1",
+      "delay_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "natural",
+      "rate_MBps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_s": 180.0
+    },
+    "transport": "local-tcp",
+    "scope": "real crypto and application frames; no SSH/TCP/IP wire overhead, no training/blockchain timing"
+  },
+  {
+    "job": "r0000_drop_before_upload_verifl2022",
+    "schema": "ocp-crypto-result/1",
+    "protocol": "verifl2022",
+    "scenario": "drop_before_upload",
+    "dimension": 38410,
+    "clients": 4,
+    "threshold": 3,
+    "fixture_sha256": "684ab0cd621bf914e3afef3facf7fedc8a1996cf5a5cb3d77dfdadb7981ec68b",
+    "input_rows_sha256": [
+      "9544edb538a61d3f3c91236c2d52b3d66c1bf7cd85f92f18ce054626ef4fa7f4",
+      "fa663b99064048a13bd4ac391fe72a897afe5fcc67db77370edf17d3bb6304c6",
+      "e7808842851a2c27471027ac25f13a3720ba1a4ba3b79d2ce292a2f2ac80e013",
+      "b37ce951f1c91bf6534fae963b980bdbf23f901440541eb1a538d2fa414aa8ca"
+    ],
+    "outcome": "accepted",
+    "protocol_accepted": true,
+    "evaluator_truth_match": true,
+    "ocp_full_roster_accepted": false,
+    "included_clients": [
+      0,
+      1,
+      2
+    ],
+    "verifier_clients": [
+      0,
+      1,
+      2
+    ],
+    "drop_events": [
+      {
+        "client": 3,
+        "stage": "before_upload",
+        "real_process_disconnected": true,
+        "observation": "EOFError",
+        "detection_s": 0.003860333003103733
+      }
+    ],
+    "error": null,
+    "setup_wall_s": 12.67648024999653,
+    "round_wall_s": 51.44208100000105,
+    "phase_wall_s": {
+      "advertise_s": 0.005639707997033838,
+      "share_metadata_s": 0.0042280830020899884,
+      "upload_with_proofs_s": 24.732897333997244,
+      "publish_and_consistency_s": 0.047447666998778004,
+      "open_and_recover_s": 0.003437708001001738,
+      "unmask_and_verify_s": 26.598431291997258
+    },
+    "aggregation_s": 0.04026016700663604,
+    "server_recovery_s": 6.874999962747097e-05,
+    "coordinator_peak_rss_bytes": 246349824,
+    "client_peak_rss_bytes": {
+      "0": 85164032,
+      "1": 89899008,
+      "2": 88539136,
+      "3": 62193664
+    },
+    "application_bytes": 7454570,
+    "application_tx_bytes": 3731830,
+    "application_rx_bytes": 3722740,
+    "setup_application_bytes": 336072,
+    "published_vector_sha256": "6dc3ec8500282f18a08a4f03b4bb756273598c5da2e224b135dcbeda40b8b075",
+    "expected_vector_sha256": "f04be663100596b19c9721a2d1924baff2b68f28987de265f243f574cdccedd5",
+    "client_results": {
+      "0": {
+        "accepted": true,
+        "id": 0,
+        "included_clients": [
+          0,
+          1,
+          2
+        ],
+        "output_sha256": "f04be663100596b19c9721a2d1924baff2b68f28987de265f243f574cdccedd5",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.992934209003579,
+          "mask_generation_s": 0.10576045799825806,
+          "proof_generation_s": 24.564097125003173,
+          "proof_verification_s": 26.39354766699398,
+          "unmask_complete": true
+        }
+      },
+      "1": {
+        "accepted": true,
+        "id": 1,
+        "included_clients": [
+          0,
+          1,
+          2
+        ],
+        "output_sha256": "f04be663100596b19c9721a2d1924baff2b68f28987de265f243f574cdccedd5",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.938969458002248,
+          "mask_generation_s": 0.10411491700506303,
+          "proof_generation_s": 24.577875959002995,
+          "proof_verification_s": 26.425534750000224,
+          "unmask_complete": true
+        }
+      },
+      "2": {
+        "accepted": true,
+        "id": 2,
+        "included_clients": [
+          0,
+          1,
+          2
+        ],
+        "output_sha256": "f04be663100596b19c9721a2d1924baff2b68f28987de265f243f574cdccedd5",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.750971542001935,
+          "mask_generation_s": 0.10321016700618202,
+          "proof_generation_s": 24.565187041996978,
+          "proof_verification_s": 26.42918987500161,
+          "unmask_complete": true
+        }
+      }
+    },
+    "network": {
+      "codec": "zlib1",
+      "delay_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "natural",
+      "rate_MBps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_s": 180.0
+    },
+    "transport": "local-tcp",
+    "scope": "real crypto and application frames; no SSH/TCP/IP wire overhead, no training/blockchain timing"
+  },
+  {
+    "job": "r0000_honest_lightverifl_layer",
+    "schema": "ocp-crypto-result/1",
+    "protocol": "lightverifl_layer",
+    "scenario": "honest",
+    "dimension": 38410,
+    "clients": 4,
+    "threshold": 3,
+    "fixture_sha256": "684ab0cd621bf914e3afef3facf7fedc8a1996cf5a5cb3d77dfdadb7981ec68b",
+    "input_rows_sha256": [
+      "9544edb538a61d3f3c91236c2d52b3d66c1bf7cd85f92f18ce054626ef4fa7f4",
+      "fa663b99064048a13bd4ac391fe72a897afe5fcc67db77370edf17d3bb6304c6",
+      "e7808842851a2c27471027ac25f13a3720ba1a4ba3b79d2ce292a2f2ac80e013",
+      "b37ce951f1c91bf6534fae963b980bdbf23f901440541eb1a538d2fa414aa8ca"
+    ],
+    "outcome": "accepted",
+    "protocol_accepted": true,
+    "evaluator_truth_match": true,
+    "ocp_full_roster_accepted": true,
+    "included_clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "verifier_clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "drop_events": [],
+    "error": null,
+    "setup_wall_s": 12.6357812080023,
+    "round_wall_s": 54.04718795900408,
+    "phase_wall_s": {
+      "advertise_s": 0.005585292004980147,
+      "share_metadata_s": 0.012422790998243727,
+      "upload_with_proofs_s": 26.93063020900445,
+      "publish_and_consistency_s": 0.020500624996202532,
+      "open_and_recover_s": 0.004773082997417077,
+      "unmask_and_verify_s": 27.00910875000409
+    },
+    "aggregation_s": 0.056403374997898936,
+    "server_recovery_s": 4.125002305954695e-06,
+    "coordinator_peak_rss_bytes": 236519424,
+    "client_peak_rss_bytes": {
+      "0": 77348864,
+      "1": 75710464,
+      "2": 75399168,
+      "3": 77578240
+    },
+    "application_bytes": 977093,
+    "application_tx_bytes": 528248,
+    "application_rx_bytes": 448845,
+    "setup_application_bytes": 336090,
+    "published_vector_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+    "expected_vector_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+    "client_results": {
+      "3": {
+        "accepted": true,
+        "id": 3,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.981337582998094,
+          "proof_generation_s": 26.90407012500509,
+          "proof_verification_s": 26.97916004199942
+        }
+      },
+      "2": {
+        "accepted": true,
+        "id": 2,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.891801292003947,
+          "proof_generation_s": 26.911096833006013,
+          "proof_verification_s": 26.979925500003446
+        }
+      },
+      "0": {
+        "accepted": true,
+        "id": 0,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.919033625003067,
+          "proof_generation_s": 26.884222125001543,
+          "proof_verification_s": 26.982824457998504
+        }
+      },
+      "1": {
+        "accepted": true,
+        "id": 1,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.93080162499973,
+          "proof_generation_s": 26.883873792001395,
+          "proof_verification_s": 26.9945298330058
+        }
+      }
+    },
+    "network": {
+      "codec": "zlib1",
+      "delay_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "natural",
+      "rate_MBps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_s": 180.0
+    },
+    "transport": "local-tcp",
+    "scope": "real crypto and application frames; no SSH/TCP/IP wire overhead, no training/blockchain timing"
+  },
+  {
+    "job": "r0000_honest_verifl2022",
+    "schema": "ocp-crypto-result/1",
+    "protocol": "verifl2022",
+    "scenario": "honest",
+    "dimension": 38410,
+    "clients": 4,
+    "threshold": 3,
+    "fixture_sha256": "684ab0cd621bf914e3afef3facf7fedc8a1996cf5a5cb3d77dfdadb7981ec68b",
+    "input_rows_sha256": [
+      "9544edb538a61d3f3c91236c2d52b3d66c1bf7cd85f92f18ce054626ef4fa7f4",
+      "fa663b99064048a13bd4ac391fe72a897afe5fcc67db77370edf17d3bb6304c6",
+      "e7808842851a2c27471027ac25f13a3720ba1a4ba3b79d2ce292a2f2ac80e013",
+      "b37ce951f1c91bf6534fae963b980bdbf23f901440541eb1a538d2fa414aa8ca"
+    ],
+    "outcome": "accepted",
+    "protocol_accepted": true,
+    "evaluator_truth_match": true,
+    "ocp_full_roster_accepted": true,
+    "included_clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "verifier_clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "drop_events": [],
+    "error": null,
+    "setup_wall_s": 12.24188987499656,
+    "round_wall_s": 54.20300999999745,
+    "phase_wall_s": {
+      "advertise_s": 0.003829916997347027,
+      "share_metadata_s": 0.003965459000028204,
+      "upload_with_proofs_s": 27.26935962499556,
+      "publish_and_consistency_s": 0.0490810000046622,
+      "open_and_recover_s": 0.0038735420021112077,
+      "unmask_and_verify_s": 26.820114582995302
+    },
+    "aggregation_s": 0.04686083299748134,
+    "server_recovery_s": 8.999995770864189e-06,
+    "coordinator_peak_rss_bytes": 235323392,
+    "client_peak_rss_bytes": {
+      "0": 85819392,
+      "1": 85245952,
+      "2": 90685440,
+      "3": 90013696
+    },
+    "application_bytes": 9942834,
+    "application_tx_bytes": 4984988,
+    "application_rx_bytes": 4957846,
+    "setup_application_bytes": 336071,
+    "published_vector_sha256": "5e5fecbb86e3442fbd8fcbbd968e977fe797099a8f34529167f24248b9969ddc",
+    "expected_vector_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+    "client_results": {
+      "3": {
+        "accepted": true,
+        "id": 3,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.587839375002659,
+          "mask_generation_s": 0.10616112500429153,
+          "proof_generation_s": 27.078929791998235,
+          "proof_verification_s": 26.662863708996156,
+          "unmask_complete": true
+        }
+      },
+      "0": {
+        "accepted": true,
+        "id": 0,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.551921457998105,
+          "mask_generation_s": 0.10819962499954272,
+          "proof_generation_s": 27.043809583999973,
+          "proof_verification_s": 26.67968079100683,
+          "unmask_complete": true
+        }
+      },
+      "1": {
+        "accepted": true,
+        "id": 1,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.54444179100392,
+          "mask_generation_s": 0.10862045799876796,
+          "proof_generation_s": 27.057154624999384,
+          "proof_verification_s": 26.68767200000002,
+          "unmask_complete": true
+        }
+      },
+      "2": {
+        "accepted": true,
+        "id": 2,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+        "reason": null,
+        "timings": {
+          "generator_setup_s": 11.59216570800345,
+          "mask_generation_s": 0.10604404200421413,
+          "proof_generation_s": 27.115670291001152,
+          "proof_verification_s": 26.71778145799908,
+          "unmask_complete": true
+        }
+      }
+    },
+    "network": {
+      "codec": "zlib1",
+      "delay_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "natural",
+      "rate_MBps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_s": 180.0
+    },
+    "transport": "local-tcp",
+    "scope": "real crypto and application frames; no SSH/TCP/IP wire overhead, no training/blockchain timing"
+  },
+  {
+    "job": "r0000_insufficient_quorum_lightverifl_layer",
+    "schema": "ocp-crypto-result/1",
+    "protocol": "lightverifl_layer",
+    "scenario": "insufficient_quorum",
+    "dimension": 38410,
+    "clients": 4,
+    "threshold": 3,
+    "fixture_sha256": "684ab0cd621bf914e3afef3facf7fedc8a1996cf5a5cb3d77dfdadb7981ec68b",
+    "input_rows_sha256": [
+      "9544edb538a61d3f3c91236c2d52b3d66c1bf7cd85f92f18ce054626ef4fa7f4",
+      "fa663b99064048a13bd4ac391fe72a897afe5fcc67db77370edf17d3bb6304c6",
+      "e7808842851a2c27471027ac25f13a3720ba1a4ba3b79d2ce292a2f2ac80e013",
+      "b37ce951f1c91bf6534fae963b980bdbf23f901440541eb1a538d2fa414aa8ca"
+    ],
+    "outcome": "protocol_abort",
+    "protocol_accepted": false,
+    "evaluator_truth_match": false,
+    "ocp_full_roster_accepted": false,
+    "included_clients": [
+      0,
+      1
+    ],
+    "verifier_clients": [],
+    "drop_events": [
+      {
+        "client": 2,
+        "stage": "before_upload",
+        "real_process_disconnected": true,
+        "observation": "EOFError",
+        "detection_s": 0.003851458001008723
+      },
+      {
+        "client": 3,
+        "stage": "before_upload",
+        "real_process_disconnected": true,
+        "observation": "EOFError",
+        "detection_s": 0.0012817079987144098
+      }
+    ],
+    "error": {
+      "type": "ProtocolAbort",
+      "message": "Fewer than t input contributors; no aggregation accepted"
+    },
+    "setup_wall_s": 12.273346833004325,
+    "round_wall_s": 22.669729082997947,
+    "phase_wall_s": {
+      "advertise_s": 0.0037769580012536608,
+      "share_metadata_s": 0.012230208005348686,
+      "upload_with_proofs_s": 22.648526375000074
+    },
+    "aggregation_s": null,
+    "server_recovery_s": null,
+    "coordinator_peak_rss_bytes": 246349824,
+    "client_peak_rss_bytes": {
+      "0": 68124672,
+      "1": 69107712,
+      "2": 61063168,
+      "3": 61095936
+    },
+    "application_bytes": 230604,
+    "application_tx_bytes": 10066,
+    "application_rx_bytes": 220538,
+    "setup_application_bytes": 336089,
+    "published_vector_sha256": null,
+    "expected_vector_sha256": "e0ad2dfbe034eb1fc163ad1e9b1885d6042cb88e542a81f08202bff387d0e549",
+    "client_results": {},
+    "network": {
+      "codec": "zlib1",
+      "delay_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "natural",
+      "rate_MBps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_s": 180.0
+    },
+    "transport": "local-tcp",
+    "scope": "real crypto and application frames; no SSH/TCP/IP wire overhead, no training/blockchain timing"
+  },
+  {
+    "job": "r0000_insufficient_quorum_verifl2022",
+    "schema": "ocp-crypto-result/1",
+    "protocol": "verifl2022",
+    "scenario": "insufficient_quorum",
+    "dimension": 38410,
+    "clients": 4,
+    "threshold": 3,
+    "fixture_sha256": "684ab0cd621bf914e3afef3facf7fedc8a1996cf5a5cb3d77dfdadb7981ec68b",
+    "input_rows_sha256": [
+      "9544edb538a61d3f3c91236c2d52b3d66c1bf7cd85f92f18ce054626ef4fa7f4",
+      "fa663b99064048a13bd4ac391fe72a897afe5fcc67db77370edf17d3bb6304c6",
+      "e7808842851a2c27471027ac25f13a3720ba1a4ba3b79d2ce292a2f2ac80e013",
+      "b37ce951f1c91bf6534fae963b980bdbf23f901440541eb1a538d2fa414aa8ca"
+    ],
+    "outcome": "protocol_abort",
+    "protocol_accepted": false,
+    "evaluator_truth_match": false,
+    "ocp_full_roster_accepted": false,
+    "included_clients": [
+      0,
+      1
+    ],
+    "verifier_clients": [],
+    "drop_events": [
+      {
+        "client": 2,
+        "stage": "before_upload",
+        "real_process_disconnected": true,
+        "observation": "EOFError",
+        "detection_s": 0.003437625004153233
+      },
+      {
+        "client": 3,
+        "stage": "before_upload",
+        "real_process_disconnected": true,
+        "observation": "EOFError",
+        "detection_s": 0.0038226249962463044
+      }
+    ],
+    "error": {
+      "type": "ProtocolAbort",
+      "message": "Fewer than t input contributors; no aggregation accepted"
+    },
+    "setup_wall_s": 12.12753800000064,
+    "round_wall_s": 22.837105250000604,
+    "phase_wall_s": {
+      "advertise_s": 0.003806207998422906,
+      "share_metadata_s": 0.003950500002247281,
+      "upload_with_proofs_s": 22.822035875004076
+    },
+    "aggregation_s": null,
+    "server_recovery_s": null,
+    "coordinator_peak_rss_bytes": 246349824,
+    "client_peak_rss_bytes": {
+      "0": 77217792,
+      "1": 79069184,
+      "2": 61145088,
+      "3": 61145088
+    },
+    "application_bytes": 2497966,
+    "application_tx_bytes": 17890,
+    "application_rx_bytes": 2480076,
+    "setup_application_bytes": 336072,
+    "published_vector_sha256": null,
+    "expected_vector_sha256": "e0ad2dfbe034eb1fc163ad1e9b1885d6042cb88e542a81f08202bff387d0e549",
+    "client_results": {},
+    "network": {
+      "codec": "zlib1",
+      "delay_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "natural",
+      "rate_MBps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_s": 180.0
+    },
+    "transport": "local-tcp",
+    "scope": "real crypto and application frames; no SSH/TCP/IP wire overhead, no training/blockchain timing"
+  },
+  {
+    "job": "r0000_tamper_aggregate_lightverifl_layer",
+    "schema": "ocp-crypto-result/1",
+    "protocol": "lightverifl_layer",
+    "scenario": "tamper_aggregate",
+    "dimension": 38410,
+    "clients": 4,
+    "threshold": 3,
+    "fixture_sha256": "684ab0cd621bf914e3afef3facf7fedc8a1996cf5a5cb3d77dfdadb7981ec68b",
+    "input_rows_sha256": [
+      "9544edb538a61d3f3c91236c2d52b3d66c1bf7cd85f92f18ce054626ef4fa7f4",
+      "fa663b99064048a13bd4ac391fe72a897afe5fcc67db77370edf17d3bb6304c6",
+      "e7808842851a2c27471027ac25f13a3720ba1a4ba3b79d2ce292a2f2ac80e013",
+      "b37ce951f1c91bf6534fae963b980bdbf23f901440541eb1a538d2fa414aa8ca"
+    ],
+    "outcome": "rejected_tampering",
+    "protocol_accepted": false,
+    "evaluator_truth_match": false,
+    "ocp_full_roster_accepted": false,
+    "included_clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "verifier_clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "drop_events": [],
+    "error": null,
+    "setup_wall_s": 12.23924783399707,
+    "round_wall_s": 54.59345066699461,
+    "phase_wall_s": {
+      "advertise_s": 0.003652833001979161,
+      "share_metadata_s": 0.012345709001237992,
+      "upload_with_proofs_s": 27.238629833998857,
+      "publish_and_consistency_s": 0.020386083000630606,
+      "open_and_recover_s": 0.0048777089978102595,
+      "unmask_and_verify_s": 27.253038417002244
+    },
+    "aggregation_s": 0.05281141699379077,
+    "server_recovery_s": 6.1250029830262065e-06,
+    "coordinator_peak_rss_bytes": 242270208,
+    "client_peak_rss_bytes": {
+      "0": 78102528,
+      "1": 75120640,
+      "2": 70795264,
+      "3": 73826304
+    },
+    "application_bytes": 977181,
+    "application_tx_bytes": 528256,
+    "application_rx_bytes": 448925,
+    "setup_application_bytes": 336091,
+    "published_vector_sha256": "3d4a732a88da88088b6aa78a2f5934e89d2951c2611002a0ea90dc0185ccc3d8",
+    "expected_vector_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+    "client_results": {
+      "2": {
+        "accepted": false,
+        "id": 2,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "3d4a732a88da88088b6aa78a2f5934e89d2951c2611002a0ea90dc0185ccc3d8",
+        "reason": "aggregate_hash_mismatch",
+        "timings": {
+          "generator_setup_s": 11.57131154200033,
+          "proof_generation_s": 27.16097124999942,
+          "proof_verification_s": 27.166403667004488
+        }
+      },
+      "0": {
+        "accepted": false,
+        "id": 0,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "3d4a732a88da88088b6aa78a2f5934e89d2951c2611002a0ea90dc0185ccc3d8",
+        "reason": "aggregate_hash_mismatch",
+        "timings": {
+          "generator_setup_s": 11.522761791995435,
+          "proof_generation_s": 27.19935029100452,
+          "proof_verification_s": 27.203111374998116
+        }
+      },
+      "3": {
+        "accepted": false,
+        "id": 3,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "3d4a732a88da88088b6aa78a2f5934e89d2951c2611002a0ea90dc0185ccc3d8",
+        "reason": "aggregate_hash_mismatch",
+        "timings": {
+          "generator_setup_s": 11.43744329099718,
+          "proof_generation_s": 27.218707125000947,
+          "proof_verification_s": 27.21485933400254
+        }
+      },
+      "1": {
+        "accepted": false,
+        "id": 1,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "3d4a732a88da88088b6aa78a2f5934e89d2951c2611002a0ea90dc0185ccc3d8",
+        "reason": "aggregate_hash_mismatch",
+        "timings": {
+          "generator_setup_s": 11.587914166004339,
+          "proof_generation_s": 27.213178416997835,
+          "proof_verification_s": 27.23831641599827
+        }
+      }
+    },
+    "network": {
+      "codec": "zlib1",
+      "delay_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "natural",
+      "rate_MBps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_s": 180.0
+    },
+    "transport": "local-tcp",
+    "scope": "real crypto and application frames; no SSH/TCP/IP wire overhead, no training/blockchain timing"
+  },
+  {
+    "job": "r0000_tamper_aggregate_verifl2022",
+    "schema": "ocp-crypto-result/1",
+    "protocol": "verifl2022",
+    "scenario": "tamper_aggregate",
+    "dimension": 38410,
+    "clients": 4,
+    "threshold": 3,
+    "fixture_sha256": "684ab0cd621bf914e3afef3facf7fedc8a1996cf5a5cb3d77dfdadb7981ec68b",
+    "input_rows_sha256": [
+      "9544edb538a61d3f3c91236c2d52b3d66c1bf7cd85f92f18ce054626ef4fa7f4",
+      "fa663b99064048a13bd4ac391fe72a897afe5fcc67db77370edf17d3bb6304c6",
+      "e7808842851a2c27471027ac25f13a3720ba1a4ba3b79d2ce292a2f2ac80e013",
+      "b37ce951f1c91bf6534fae963b980bdbf23f901440541eb1a538d2fa414aa8ca"
+    ],
+    "outcome": "rejected_tampering",
+    "protocol_accepted": false,
+    "evaluator_truth_match": false,
+    "ocp_full_roster_accepted": false,
+    "included_clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "verifier_clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "drop_events": [],
+    "error": null,
+    "setup_wall_s": 11.922783709000214,
+    "round_wall_s": 55.37015120800061,
+    "phase_wall_s": {
+      "advertise_s": 0.003760250001505483,
+      "share_metadata_s": 0.004115875002753455,
+      "upload_with_proofs_s": 28.065974166995147,
+      "publish_and_consistency_s": 0.04890158300258918,
+      "open_and_recover_s": 0.003932166000595316,
+      "unmask_and_verify_s": 27.189360874996055
+    },
+    "aggregation_s": 0.04798725000000559,
+    "server_recovery_s": 1.0791998647619039e-05,
+    "coordinator_peak_rss_bytes": 242188288,
+    "client_peak_rss_bytes": {
+      "0": 89309184,
+      "1": 92700672,
+      "2": 91062272,
+      "3": 92143616
+    },
+    "application_bytes": 9942945,
+    "application_tx_bytes": 4985000,
+    "application_rx_bytes": 4957945,
+    "setup_application_bytes": 336080,
+    "published_vector_sha256": "5ff4961cba6bbfa6e41bf8cff588c0832ce3ffc4d0bd53b9ed95000e93714530",
+    "expected_vector_sha256": "d59a955ea9b9654a60cec80fcc98c2522916513b5318620457533243ff67537d",
+    "client_results": {
+      "1": {
+        "accepted": false,
+        "id": 1,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "3d4a732a88da88088b6aa78a2f5934e89d2951c2611002a0ea90dc0185ccc3d8",
+        "reason": "aggregate_hash_mismatch",
+        "timings": {
+          "generator_setup_s": 11.223896709001565,
+          "mask_generation_s": 0.1034565419977298,
+          "proof_generation_s": 27.21352837500308,
+          "proof_verification_s": 26.55175841700111,
+          "unmask_complete": true
+        }
+      },
+      "0": {
+        "accepted": false,
+        "id": 0,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "3d4a732a88da88088b6aa78a2f5934e89d2951c2611002a0ea90dc0185ccc3d8",
+        "reason": "aggregate_hash_mismatch",
+        "timings": {
+          "generator_setup_s": 11.23788762500044,
+          "mask_generation_s": 0.106321792001836,
+          "proof_generation_s": 27.189385583995318,
+          "proof_verification_s": 26.568745750002563,
+          "unmask_complete": true
+        }
+      },
+      "2": {
+        "accepted": false,
+        "id": 2,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "3d4a732a88da88088b6aa78a2f5934e89d2951c2611002a0ea90dc0185ccc3d8",
+        "reason": "aggregate_hash_mismatch",
+        "timings": {
+          "generator_setup_s": 11.04867083299905,
+          "mask_generation_s": 0.10395579200121574,
+          "proof_generation_s": 27.271197041998676,
+          "proof_verification_s": 26.611168540999643,
+          "unmask_complete": true
+        }
+      },
+      "3": {
+        "accepted": false,
+        "id": 3,
+        "included_clients": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "output_sha256": "3d4a732a88da88088b6aa78a2f5934e89d2951c2611002a0ea90dc0185ccc3d8",
+        "reason": "aggregate_hash_mismatch",
+        "timings": {
+          "generator_setup_s": 11.219891625005403,
+          "mask_generation_s": 0.102566541005217,
+          "proof_generation_s": 27.919149667002785,
+          "proof_verification_s": 27.08737262499926,
+          "unmask_complete": true
+        }
+      }
+    },
+    "network": {
+      "codec": "zlib1",
+      "delay_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": "natural",
+      "rate_MBps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_s": 180.0
+    },
+    "transport": "local-tcp",
+    "scope": "real crypto and application frames; no SSH/TCP/IP wire overhead, no training/blockchain timing"
+  }
+]

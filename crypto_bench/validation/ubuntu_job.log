@@ -1,0 +1,325 @@
+﻿2026-11-30T17:57:32.5731987Z Current runner version: '2.338.2'
+2026-11-30T17:57:32.5750902Z ##[group]Runner Image Provisioner
+2026-11-30T17:57:32.5751709Z Hosted Compute Agent
+2026-11-30T17:57:32.5752180Z Version: 20261111.635
+2026-11-30T17:57:32.5752668Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T17:57:32.5753186Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T17:57:32.5753653Z Worker ID: {443f49c5-8b6a-43ef-8299-41fc57244bd7}
+2026-11-30T17:57:32.5754217Z Region: us-west-2
+2026-11-30T17:57:32.5754615Z Cloud: AWS
+2026-11-30T17:57:32.5755010Z ##[endgroup]
+2026-11-30T17:57:32.5755992Z ##[group]Operating System
+2026-11-30T17:57:32.5756436Z Ubuntu
+2026-11-30T17:57:32.5756826Z 24.04.5
+2026-11-30T17:57:32.5757186Z LTS
+2026-11-30T17:57:32.5757567Z ##[endgroup]
+2026-11-30T17:57:32.5757960Z ##[group]Runner Image
+2026-11-30T17:57:32.5758374Z Image: ubuntu-24.04
+2026-11-30T17:57:32.5758787Z Version: 20261122.23.1
+2026-11-30T17:57:32.5759703Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T17:57:32.5761237Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T17:57:32.5761912Z ##[endgroup]
+2026-11-30T17:57:32.5762716Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T17:57:32.5764349Z Contents: read
+2026-11-30T17:57:32.5764776Z Metadata: read
+2026-11-30T17:57:32.5765220Z ##[endgroup]
+2026-11-30T17:57:32.5766673Z Secret source: Actions
+2026-11-30T17:57:32.5767307Z Cache mode: write
+2026-11-30T17:57:32.5767816Z Prepare workflow directory
+2026-11-30T17:57:32.6030807Z Prepare all required actions
+2026-11-30T17:57:32.6082039Z Getting action download info
+2026-11-30T17:57:33.0141155Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-11-30T17:57:34.4952332Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-11-30T17:57:34.5872211Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T17:57:34.8719616Z Complete job name: crypto
+2026-11-30T17:57:34.9447519Z ##[group]Run actions/checkout@v6
+2026-11-30T17:57:34.9448729Z with:
+2026-11-30T17:57:34.9449452Z   fetch-depth: 0
+2026-11-30T17:57:34.9450348Z   repository: Marypvlva/ocp-fl-pd-linucb
+2026-11-30T17:57:34.9456972Z   token: ***
+2026-11-30T17:57:34.9457738Z   ssh-strict: true
+2026-11-30T17:57:34.9458537Z   ssh-user: git
+2026-11-30T17:57:34.9459331Z   persist-credentials: true
+2026-11-30T17:57:34.9460347Z   clean: true
+2026-11-30T17:57:34.9461350Z   sparse-checkout-cone-mode: true
+2026-11-30T17:57:34.9462286Z   fetch-tags: false
+2026-11-30T17:57:34.9463127Z   show-progress: true
+2026-11-30T17:57:34.9463915Z   lfs: false
+2026-11-30T17:57:34.9464654Z   submodules: false
+2026-11-30T17:57:34.9465503Z   set-safe-directory: true
+2026-11-30T17:57:34.9466390Z   allow-unsafe-pr-checkout: false
+2026-11-30T17:57:34.9467665Z env:
+2026-11-30T17:57:34.9468373Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T17:57:34.9469227Z   OMP_NUM_THREADS: 1
+2026-11-30T17:57:34.9470043Z   MKL_NUM_THREADS: 1
+2026-11-30T17:57:34.9471105Z ##[endgroup]
+2026-11-30T17:57:38.1696837Z Syncing repository: Marypvlva/ocp-fl-pd-linucb
+2026-11-30T17:57:38.1698072Z ##[group]Getting Git version info
+2026-11-30T17:57:38.1698536Z Working directory is '/home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb'
+2026-11-30T17:57:38.1699171Z [command]/usr/bin/git version
+2026-11-30T17:57:38.4533016Z git version 2.56.1
+2026-11-30T17:57:38.4548936Z ##[endgroup]
+2026-11-30T17:57:38.4559808Z Temporarily overriding HOME='/home/runner/work/_temp/db4e386d-a023-4241-8f28-02edf3d67ce5' before making global git config changes
+2026-11-30T17:57:38.4560798Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T17:57:38.4564327Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb
+2026-11-30T17:57:38.5010783Z Deleting the contents of '/home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb'
+2026-11-30T17:57:38.5015243Z ##[group]Determining repository object format
+2026-11-30T17:57:38.5016949Z ##[endgroup]
+2026-11-30T17:57:38.5017424Z ##[group]Initializing the repository
+2026-11-30T17:57:38.5020933Z [command]/usr/bin/git init /home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb
+2026-11-30T17:57:38.5501053Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T17:57:38.5502056Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T17:57:38.5502570Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T17:57:38.5502975Z hint: call:
+2026-11-30T17:57:38.5503229Z hint:
+2026-11-30T17:57:38.5503998Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T17:57:38.5504361Z hint:
+2026-11-30T17:57:38.5504739Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T17:57:38.5505305Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T17:57:38.5505825Z hint:
+2026-11-30T17:57:38.5506154Z hint: 	git branch -m <name>
+2026-11-30T17:57:38.5506544Z hint:
+2026-11-30T17:57:38.5507050Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T17:57:38.5507868Z Initialized empty Git repository in /home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb/.git/
+2026-11-30T17:57:38.5516442Z [command]/usr/bin/git remote add origin https://github.com/Marypvlva/ocp-fl-pd-linucb
+2026-11-30T17:57:38.5569886Z ##[endgroup]
+2026-11-30T17:57:38.5570484Z ##[group]Disabling automatic garbage collection
+2026-11-30T17:57:38.5572560Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T17:57:38.5603032Z ##[endgroup]
+2026-11-30T17:57:38.5603710Z ##[group]Setting up auth
+2026-11-30T17:57:38.5604136Z Removing SSH command configuration
+2026-11-30T17:57:38.5605195Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T17:57:38.5631397Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T17:57:38.9122626Z Removing HTTP extra header
+2026-11-30T17:57:38.9128138Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T17:57:38.9153194Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T17:57:38.9300736Z Removing includeIf entries pointing to credentials config files
+2026-11-30T17:57:38.9305871Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T17:57:38.9330720Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T17:57:38.9479750Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T17:57:38.9508739Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb/.git.path /home/runner/work/_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config
+2026-11-30T17:57:38.9530237Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config
+2026-11-30T17:57:38.9562405Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config
+2026-11-30T17:57:38.9584014Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config
+2026-11-30T17:57:38.9603341Z ##[endgroup]
+2026-11-30T17:57:38.9604211Z ##[group]Fetching the repository
+2026-11-30T17:57:38.9609875Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-11-30T17:57:40.1065721Z From https://github.com/Marypvlva/ocp-fl-pd-linucb
+2026-11-30T17:57:40.1066489Z  * [new branch]      fix/control-service-061 -> origin/fix/control-service-061
+2026-11-30T17:57:40.1066990Z  * [new branch]      main                    -> origin/main
+2026-11-30T17:57:40.1067419Z  * [new branch]      research/ba-pd-linucb   -> origin/research/ba-pd-linucb
+2026-11-30T17:57:40.1068139Z  * [new branch]      research/crypto-protocol-bench-2026-11-30 -> origin/research/crypto-protocol-bench-2026-11-30
+2026-11-30T17:57:40.1068856Z  * [new branch]      research/experimental-program-070 -> origin/research/experimental-program-070
+2026-11-30T17:57:40.1069575Z  * [new branch]      research/finite-service-v0.10.0-rc.1 -> origin/research/finite-service-v0.10.0-rc.1
+2026-11-30T17:57:40.1070324Z  * [new branch]      research/joint-forgetting-071 -> origin/research/joint-forgetting-071
+2026-11-30T17:57:40.1071135Z  * [new branch]      timeweb-collector-v3    -> origin/timeweb-collector-v3
+2026-11-30T17:57:40.1071652Z  * [new tag]         v0.10.0-rc.1            -> v0.10.0-rc.1
+2026-11-30T17:57:40.1072121Z  * [new tag]         v0.5.0                  -> v0.5.0
+2026-11-30T17:57:40.1072545Z  * [new tag]         v0.6.0                  -> v0.6.0
+2026-11-30T17:57:40.1072949Z  * [new tag]         v0.6.1                  -> v0.6.1
+2026-11-30T17:57:40.1073333Z  * [new tag]         v0.7.0                  -> v0.7.0
+2026-11-30T17:57:40.1073851Z  * [new tag]         v0.7.1-rc.1             -> v0.7.1-rc.1
+2026-11-30T17:57:40.1074267Z  * [new tag]         v0.9.0-rc.1             -> v0.9.0-rc.1
+2026-11-30T17:57:40.1084856Z [command]/usr/bin/git branch --list --remote origin/research/crypto-protocol-bench-2026-11-30
+2026-11-30T17:57:40.1107688Z   origin/research/crypto-protocol-bench-2026-11-30
+2026-11-30T17:57:40.1114598Z [command]/usr/bin/git rev-parse refs/remotes/origin/research/crypto-protocol-bench-2026-11-30
+2026-11-30T17:57:40.1134651Z 2c55a00ec31eac168ebd1d748fd64e8bc7b601d1
+2026-11-30T17:57:40.1141006Z ##[endgroup]
+2026-11-30T17:57:40.1141514Z ##[group]Determining the checkout info
+2026-11-30T17:57:40.1142105Z ##[endgroup]
+2026-11-30T17:57:40.1142486Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T17:57:40.1197293Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T17:57:40.1218967Z ##[group]Checking out the ref
+2026-11-30T17:57:40.1222002Z [command]/usr/bin/git checkout --progress --force -B research/crypto-protocol-bench-2026-11-30 refs/remotes/origin/research/crypto-protocol-bench-2026-11-30
+2026-11-30T17:57:40.2733119Z Switched to a new branch 'research/crypto-protocol-bench-2026-11-30'
+2026-11-30T17:57:40.2737580Z branch 'research/crypto-protocol-bench-2026-11-30' set up to track 'origin/research/crypto-protocol-bench-2026-11-30'.
+2026-11-30T17:57:40.2750810Z ##[endgroup]
+2026-11-30T17:57:40.2790092Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T17:57:40.2810786Z 2c55a00ec31eac168ebd1d748fd64e8bc7b601d1
+2026-11-30T17:57:40.3009542Z ##[group]Run actions/setup-python@v6
+2026-11-30T17:57:40.3009811Z with:
+2026-11-30T17:57:40.3010046Z   python-version: 3.13.7
+2026-11-30T17:57:40.3010288Z   check-latest: false
+2026-11-30T17:57:40.3012304Z   token: ***
+2026-11-30T17:57:40.3012567Z   update-environment: true
+2026-11-30T17:57:40.3012841Z   allow-prereleases: false
+2026-11-30T17:57:40.3013091Z   freethreaded: false
+2026-11-30T17:57:40.3013306Z env:
+2026-11-30T17:57:40.3013525Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T17:57:40.3013787Z   OMP_NUM_THREADS: 1
+2026-11-30T17:57:40.3014049Z   MKL_NUM_THREADS: 1
+2026-11-30T17:57:40.3014275Z ##[endgroup]
+2026-11-30T17:57:40.4345598Z ##[group]Installed versions
+2026-11-30T17:57:40.4967456Z Version 3.13.7 was not found in the local cache
+2026-11-30T17:57:41.2629146Z Version 3.13.7 is available for downloading
+2026-11-30T17:57:41.2630343Z Download from "https://github.com/actions/python-versions/releases/download/3.13.7-16980743123/python-3.13.7-linux-24.04-x64.tar.gz"
+2026-11-30T17:57:42.2149116Z Extract downloaded archive
+2026-11-30T17:57:42.2238992Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/6bf6eb3d-e73a-46b3-acd1-85b5f30193c9 -f /home/runner/work/_temp/e1efc458-369c-43cc-bfec-f441686bddf5
+2026-11-30T17:57:44.0755833Z Execute installation script
+2026-11-30T17:57:44.0826203Z Check if Python hostedtoolcache folder exist...
+2026-11-30T17:57:44.0826568Z Create Python 3.13.7 folder
+2026-11-30T17:57:44.0834953Z Copy Python binaries to hostedtoolcache folder
+2026-11-30T17:57:44.3045653Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-11-30T17:57:44.3073000Z Upgrading pip...
+2026-11-30T17:57:46.2293541Z Looking in links: /tmp/tmp2j47ib8r
+2026-11-30T17:57:46.2294142Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.13.7/x64/lib/python3.13/site-packages (25.2)
+2026-11-30T17:57:47.5004253Z Collecting pip
+2026-11-30T17:57:47.5409730Z Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+2026-11-30T17:57:47.5527503Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-11-30T17:57:47.5937679Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 88.4 MB/s  0:00:00
+2026-11-30T17:57:47.5938012Z 
+2026-11-30T17:57:47.6065356Z Installing collected packages: pip
+2026-11-30T17:57:47.6065705Z Attempting uninstall: pip
+2026-11-30T17:57:47.6083371Z Found existing installation: pip 25.2
+2026-11-30T17:57:47.6255590Z Uninstalling pip-25.2:
+2026-11-30T17:57:47.6285738Z Successfully uninstalled pip-25.2
+2026-11-30T17:57:48.2612602Z Successfully installed pip-26.3
+2026-11-30T17:57:48.3080306Z Create complete file
+2026-11-30T17:57:48.3107420Z Successfully set up CPython (3.13.7)
+2026-11-30T17:57:48.3108212Z ##[endgroup]
+2026-11-30T17:57:48.3216608Z ##[group]Run python -m venv .venv
+2026-11-30T17:57:48.3217000Z [36;1mpython -m venv .venv[0m
+2026-11-30T17:57:48.3217523Z [36;1m.venv/bin/python -m pip install -r crypto_bench/requirements.txt ruff==0.17.3[0m
+2026-11-30T17:57:48.3217919Z [36;1m.venv/bin/python -m ruff check crypto_bench[0m
+2026-11-30T17:57:48.3218336Z [36;1m.venv/bin/python -m unittest discover -s crypto_bench/tests -v > crypto-tests.log 2>&1[0m
+2026-11-30T17:57:48.9128030Z shell: /usr/bin/bash -e {0}
+2026-11-30T17:57:48.9128493Z env:
+2026-11-30T17:57:48.9128974Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T17:57:48.9129322Z   OMP_NUM_THREADS: 1
+2026-11-30T17:57:48.9129731Z   MKL_NUM_THREADS: 1
+2026-11-30T17:57:48.9130144Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.7/x64
+2026-11-30T17:57:48.9130928Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.7/x64/lib/pkgconfig
+2026-11-30T17:57:48.9131530Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.7/x64
+2026-11-30T17:57:48.9132188Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.7/x64
+2026-11-30T17:57:48.9132702Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.7/x64
+2026-11-30T17:57:48.9133186Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.7/x64/lib
+2026-11-30T17:57:48.9133481Z ##[endgroup]
+2026-11-30T17:57:52.0216225Z Collecting ruff==0.17.3
+2026-11-30T17:57:52.0607544Z   Downloading ruff-0.17.3-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+2026-11-30T17:57:52.2075527Z Collecting numpy==2.3.3 (from -r crypto_bench/requirements.txt (line 1))
+2026-11-30T17:57:52.2173246Z   Downloading numpy-2.3.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-11-30T17:57:52.3640068Z Collecting cryptography==49.0.0 (from -r crypto_bench/requirements.txt (line 2))
+2026-11-30T17:57:52.3726700Z   Downloading cryptography-49.0.0-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.3 kB)
+2026-11-30T17:57:52.4345999Z Collecting pycryptodome==3.24.1 (from -r crypto_bench/requirements.txt (line 3))
+2026-11-30T17:57:52.4434322Z   Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.4 kB)
+2026-11-30T17:57:52.5209523Z Collecting cffi>=2.0.0 (from cryptography==49.0.0->-r crypto_bench/requirements.txt (line 2))
+2026-11-30T17:57:52.5317251Z   Downloading cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-11-30T17:57:52.5468379Z Collecting pycparser (from cffi>=2.0.0->cryptography==49.0.0->-r crypto_bench/requirements.txt (line 2))
+2026-11-30T17:57:52.5552496Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-11-30T17:57:52.5657636Z Downloading ruff-0.17.3-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.6 MB)
+2026-11-30T17:57:52.6241553Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.6/10.6 MB 213.1 MB/s  0:00:00
+2026-11-30T17:57:52.6360193Z Downloading numpy-2.3.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2026-11-30T17:57:52.7654969Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 128.3 MB/s  0:00:00
+2026-11-30T17:57:52.7743335Z Downloading cryptography-49.0.0-cp311-abi3-manylinux_2_34_x86_64.whl (4.7 MB)
+2026-11-30T17:57:52.7998158Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 189.0 MB/s  0:00:00
+2026-11-30T17:57:52.8076880Z Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-11-30T17:57:52.8212807Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 171.5 MB/s  0:00:00
+2026-11-30T17:57:52.8294096Z Downloading cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-11-30T17:57:52.8401918Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-11-30T17:57:52.8911773Z Installing collected packages: ruff, pycryptodome, pycparser, numpy, cffi, cryptography
+2026-11-30T17:57:54.7945874Z 
+2026-11-30T17:57:54.7958503Z Successfully installed cffi-2.1.1 cryptography-49.0.0 numpy-2.3.3 pycparser-3.12 pycryptodome-3.24.1 ruff-0.17.3
+2026-11-30T17:57:54.8564695Z 
+2026-11-30T17:57:54.8566036Z [notice] A new release of pip is available: 25.2 -> 26.3
+2026-11-30T17:57:54.8566837Z [notice] To update, run: /home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb/.venv/bin/python -m pip install --upgrade pip
+2026-11-30T17:57:55.0095490Z All checks passed!
+2026-11-30T17:58:03.7219794Z ##[group]Run mkdir -p work
+2026-11-30T17:58:03.7220297Z [36;1mmkdir -p work[0m
+2026-11-30T17:58:03.7220760Z [36;1mcat > work/crypto_resource_smoke.py <<'PY'[0m
+2026-11-30T17:58:03.7221062Z [36;1mfrom pathlib import Path[0m
+2026-11-30T17:58:03.7221429Z [36;1mfrom crypto_bench.plans import create, run, audit, export[0m
+2026-11-30T17:58:03.7221779Z [36;1mout = Path('work/linux_resource_smoke')[0m
+2026-11-30T17:58:03.7222229Z [36;1mcreate(out, 'crypto_bench/validation/reference_updates.npy', scenarios=['honest'])[0m
+2026-11-30T17:58:03.7222642Z [36;1massert run(out)['complete'][0m
+2026-11-30T17:58:03.7222905Z [36;1massert audit(out)['complete'][0m
+2026-11-30T17:58:03.7223231Z [36;1mprint(export(out, 'work/linux_resource_export'))[0m
+2026-11-30T17:58:03.7223514Z [36;1mPY[0m
+2026-11-30T17:58:03.7224342Z [36;1msudo systemd-run --scope --collect -p CPUQuota=100% -p MemoryMax=2G -p MemorySwapMax=0 env PYTHONPATH="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 "$PWD/.venv/bin/python" -u work/crypto_resource_smoke.py > crypto-resource.log 2>&1[0m
+2026-11-30T17:58:03.7249534Z shell: /usr/bin/bash -e {0}
+2026-11-30T17:58:03.7249821Z env:
+2026-11-30T17:58:03.7250155Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T17:58:03.7250406Z   OMP_NUM_THREADS: 1
+2026-11-30T17:58:03.7250724Z   MKL_NUM_THREADS: 1
+2026-11-30T17:58:03.7251035Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.7/x64
+2026-11-30T17:58:03.7251432Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.7/x64/lib/pkgconfig
+2026-11-30T17:58:03.7251806Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.7/x64
+2026-11-30T17:58:03.7252152Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.7/x64
+2026-11-30T17:58:03.7252493Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.7/x64
+2026-11-30T17:58:03.7252870Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.7/x64/lib
+2026-11-30T17:58:03.7253305Z ##[endgroup]
+2026-11-30T18:09:08.1228518Z ##[group]Run actions/upload-artifact@v4
+2026-11-30T18:09:08.1228834Z with:
+2026-11-30T18:09:08.1229090Z   name: ubuntu24-crypto-1cpu-2gib
+2026-11-30T18:09:08.1229535Z   path: crypto-tests.log
+crypto-resource.log
+work/linux_resource_smoke/
+work/linux_resource_export/
+
+2026-11-30T18:09:08.1229956Z   if-no-files-found: warn
+2026-11-30T18:09:08.1230218Z   compression-level: 6
+2026-11-30T18:09:08.1230450Z   overwrite: false
+2026-11-30T18:09:08.1231818Z   include-hidden-files: false
+2026-11-30T18:09:08.1232090Z env:
+2026-11-30T18:09:08.1232308Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T18:09:08.1232788Z   OMP_NUM_THREADS: 1
+2026-11-30T18:09:08.1233016Z   MKL_NUM_THREADS: 1
+2026-11-30T18:09:08.1233326Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.7/x64
+2026-11-30T18:09:08.1233757Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.7/x64/lib/pkgconfig
+2026-11-30T18:09:08.1234118Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.7/x64
+2026-11-30T18:09:08.1234545Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.7/x64
+2026-11-30T18:09:08.1234877Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.7/x64
+2026-11-30T18:09:08.1235237Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.7/x64/lib
+2026-11-30T18:09:08.1235528Z ##[endgroup]
+2026-11-30T18:09:08.2476631Z (node:2989) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T18:09:08.2477289Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T18:09:08.2623066Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-30T18:09:08.2625838Z The least common ancestor is /home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb. This will be the root directory of the artifact
+2026-11-30T18:09:08.2626605Z With the provided path, there will be 52 files uploaded
+2026-11-30T18:09:08.2629518Z Artifact name is valid!
+2026-11-30T18:09:08.2630964Z Root directory input is valid!
+2026-11-30T18:09:08.6825785Z Beginning upload of artifact content to blob storage
+2026-11-30T18:09:09.1504238Z (node:2989) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T18:09:10.3068056Z Uploaded bytes 8388608
+2026-11-30T18:09:10.6896677Z Uploaded bytes 15348912
+2026-11-30T18:09:10.7789307Z Finished uploading artifact content to blob storage!
+2026-11-30T18:09:10.7790266Z SHA256 digest of uploaded artifact zip is 460b626229e4941e05b0b8ea20cba5c096f4f020b55951a04b362cf52dfc0660
+2026-11-30T18:09:10.7790958Z Finalizing artifact upload
+2026-11-30T18:09:11.1706756Z Artifact ubuntu24-crypto-1cpu-2gib.zip successfully finalized. Artifact ID 15408900306
+2026-11-30T18:09:11.1707772Z Artifact ubuntu24-crypto-1cpu-2gib has been successfully uploaded! Final size is 15348912 bytes. Artifact ID is 15408900306
+2026-11-30T18:09:11.1709984Z Artifact download URL: https://github.com/Marypvlva/ocp-fl-pd-linucb/actions/runs/46479009805/artifacts/15408900306
+2026-11-30T18:09:11.1868948Z Post job cleanup.
+2026-11-30T18:09:11.2928754Z Post job cleanup.
+2026-11-30T18:09:11.3574354Z [command]/usr/bin/git version
+2026-11-30T18:09:11.3603374Z git version 2.56.1
+2026-11-30T18:09:11.3629519Z Temporarily overriding HOME='/home/runner/work/_temp/e147210d-3775-4487-a7df-c4028b6012c6' before making global git config changes
+2026-11-30T18:09:11.3630808Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T18:09:11.3633897Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb
+2026-11-30T18:09:11.3656987Z Removing SSH command configuration
+2026-11-30T18:09:11.3662128Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T18:09:11.3687513Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T18:09:11.3891678Z Removing HTTP extra header
+2026-11-30T18:09:11.3892791Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T18:09:11.3926828Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T18:09:11.4161852Z Removing includeIf entries pointing to credentials config files
+2026-11-30T18:09:11.4162596Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T18:09:11.4180861Z includeif.gitdir:/home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb/.git.path
+2026-11-30T18:09:11.4189095Z includeif.gitdir:/home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb/.git/worktrees/*.path
+2026-11-30T18:09:11.4189955Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T18:09:11.4190968Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T18:09:11.4192667Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb/.git.path
+2026-11-30T18:09:11.4211659Z /home/runner/work/_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config
+2026-11-30T18:09:11.4223157Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb/.git.path /home/runner/work/_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config
+2026-11-30T18:09:11.4262477Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb/.git/worktrees/*.path
+2026-11-30T18:09:11.4291715Z /home/runner/work/_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config
+2026-11-30T18:09:11.4296415Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/ocp-fl-pd-linucb/ocp-fl-pd-linucb/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config
+2026-11-30T18:09:11.4331921Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T18:09:11.4357085Z /github/runner_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config
+2026-11-30T18:09:11.4364120Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config
+2026-11-30T18:09:11.4389336Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T18:09:11.4407563Z /github/runner_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config
+2026-11-30T18:09:11.4413437Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config
+2026-11-30T18:09:11.4444912Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T18:09:11.4594164Z Removing credentials config '/home/runner/work/_temp/git-credentials-5a7e8915-5d20-46b7-a758-af604e8638e4.config'
+2026-11-30T18:09:11.4701324Z Cleaning up orphan processes
+2026-11-30T18:09:11.4925989Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

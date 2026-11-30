@@ -1,0 +1,27 @@
+{
+  "classification": "environment_denied_before_protocol_execution",
+  "reason": "Default sandbox denied socket.bind(127.0.0.1,0); not a cryptographic rejection or measured protocol cost",
+  "cases": 2,
+  "outcomes": [
+    {
+      "protocol": "lightverifl_layer",
+      "outcome": "protocol_abort",
+      "error": {
+        "message": "Expecting value: line 1 column 1 (char 0)",
+        "type": "JSONDecodeError"
+      },
+      "round_wall_s": null
+    },
+    {
+      "protocol": "verifl2022",
+      "outcome": "protocol_abort",
+      "error": {
+        "message": "Expecting value: line 1 column 1 (char 0)",
+        "type": "JSONDecodeError"
+      },
+      "round_wall_s": null
+    }
+  ],
+  "raw_export": "work/qualification_controlled_38410_01/export/raw.zip",
+  "retry_policy": "New frozen plan under an approved local loopback execution context; original records retained"
+}
