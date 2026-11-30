@@ -1,0 +1,6 @@
+{
+  "clients":{"0":"root@194.87.130.82","1":"root@194.87.130.82","2":"root@5.129.237.53","3":"root@5.129.237.53"},
+  "remote_dir":"/opt/research/ocp-crypto-benchmark",
+  "python":".venv/bin/python",
+  "ssh_options":["-i","/opt/research/ocp-fl-pd-linucb/deploy/timeweb/state/coordinator_key"]
+}

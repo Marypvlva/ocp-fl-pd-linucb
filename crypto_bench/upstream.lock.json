@@ -1,0 +1,82 @@
+{
+  "checked_date": "2026-11-30",
+  "candidates": [
+    {
+      "id": "verifynet",
+      "paper": "https://doi.org/10.1109/TIFS.2019.2929409",
+      "primary_record": "https://digitalcommons.memphis.edu/facpubs/3329/",
+      "author_repository": null,
+      "source_status": "No author-linked source repository found in the checked primary records and GitHub searches; absence is not proved globally",
+      "license": "unknown; no author artifact located",
+      "implementation": "unavailable in this kit",
+      "reason": "No authenticated author artifact to pin or qualify; no generic homomorphic-encryption demo is relabelled VerifyNet"
+    },
+    {
+      "id": "verifl2022",
+      "paper": "https://doi.org/10.1109/TIFS.2020.3043139",
+      "author_paper": "https://changyudong.site/assets/pdf/TIFS_20.pdf",
+      "correction": "https://eprint.iacr.org/2022/1073",
+      "correction_mirror": "https://opencryptology.org/2022/1073/versions/20240114T061334Z.pdf",
+      "author_repository": "https://github.com/ErwinSCat/VeriFL",
+      "commit": "8235a873ae37512ecfe9e770d7d8c97e49cbb4f0",
+      "license": "No repository-wide LICENSE detected at the pinned commit; third-party OpenSSL licensing is separate",
+      "author_dependencies": "Java 8, JNI C++, GCC/G++ 7.4, CMake 3.15.3; documented 8 GiB Java heap example",
+      "source_status": "Public legacy artifact; README links the 2022 correction, latest commit is README-only. Do not infer that old JNI benchmark implements the patch",
+      "implementation": "Clean-room experimental implementation of corrected Figures 2/3, batch=1, P-256 LHH/X25519/Ed25519/AES-GCM/SHA-256 commitments/Shamir",
+      "classification": "protocol adaptation; no claim of independently audited malicious-security proof",
+      "ubuntu_resource_status": "CPU-only implementation supplied; per-host 1 CPU/2 GiB acceptance requires an isolated Ubuntu run after the existing queue"
+    },
+    {
+      "id": "lightverifl_layer",
+      "paper": "https://doi.org/10.1109/JSAIT.2024.3391849",
+      "author_publications": "https://bbuyukates.github.io/publication.html",
+      "workshop_paper": "https://openreview.net/pdf?id=WA7I-Fm4tmP",
+      "workshop_accessible_version": "https://openreview.net/references/pdf?id=D5Lj5zBCGh",
+      "erratum": "https://doi.org/10.1109/JSAIT.2024.3413928",
+      "erratum_record": "https://research.birmingham.ac.uk/en/publications/erratum-to-lightverifl-a-lightweight-and-verifiable-secure-aggreg/",
+      "author_repository": "https://github.com/bbuyukates/LightVeriFL-fast",
+      "commit": "b4e2ca61a38adf94479afb07268290bfd17b6e0a",
+      "license": "Unlicense",
+      "author_dependencies": "Python, NumPy, mpi4py/OpenMPI, modified fastecdsa/GMP; N+1 MPI ranks",
+      "source_status": "Public author artifact; known public scalar relations in vector generators and Python random require explicit security qualification",
+      "implementation": "P-256 hash and one-shot coded group-mask recovery; unknown-relation public bases; signed authenticated recovery shares",
+      "classification": "verification-layer adaptation, honest clients/malicious aggregate; no complete LightVeriFL/SecAgg or malicious-client privacy claim",
+      "ubuntu_resource_status": "No MPI/GMP build required by this adaptation; same CPU-only qualification scope as VeriFL2022"
+    },
+    {
+      "id": "verifbfl",
+      "paper": "https://arxiv.org/abs/2501.04319",
+      "author_code_link_record": "https://www.greyc.fr/event/amine-bouchiha-vers-un-apprentissage-federe-decentralise-fiable-et-evolutif/",
+      "author_repository": "https://github.com/Ayoub-46/VerifBFL",
+      "checked_api": "https://api.github.com/repos/Ayoub-46/VerifBFL",
+      "source_status": "HTTP 404 for author-linked repository; unavailable/possibly private, not evidence of nonexistence",
+      "license": "not inspectable",
+      "author_dependencies": "Paper: Nova IVC/zk-SNARKs, blockchain, oracle/IPFS; original source unavailable",
+      "implementation": "unavailable in this kit; a Groth16 sum circuit is not called VerifBFL"
+    },
+    {
+      "id": "zkfl",
+      "paper": "https://arxiv.org/abs/2310.02554",
+      "inspected_version": "https://arxiv.org/html/2310.02554v3",
+      "author_repository": null,
+      "source_status": "No author-linked prototype found in the inspected paper/publication records; dependency repositories are not the zkFL implementation",
+      "license": "unknown for missing prototype",
+      "author_dependencies": "Paper: Rust/arkworks, curve25519-dalek Pedersen commitments, Halo2, PyTorch; Tesla T4/16 GiB evaluation",
+      "implementation": "unavailable in this kit",
+      "name_disambiguation": "This record is Wang et al. 2023, not the different TNSE 2025 work with the same zkFL name"
+    },
+    {
+      "id": "pol_bfl",
+      "paper": "https://doi.org/10.1145/3770855.3817739",
+      "primary_publication_record": "https://crossmark.crossref.org/dialog/?doi=10.1145/3770855.3817739",
+      "author_repository": "https://github.com/weixiubo/PoL-BFL",
+      "commit": "b6667a6dc73b942cd420c0afd6caeec941801604",
+      "license": "MIT; third-party components keep their own licences",
+      "author_dependencies": "Python 3.13, PyTorch, Node 24, Circom 2.2.2, snarkjs 0.7.5, Circomlib, Ganache/Solidity; native/GPU proving options",
+      "source_status": "Public source; reference circuit 1,090,382 constraints, production CRS file 2,416,002,200 bytes, default backend Node heap 8192 MiB",
+      "implementation": "Optional author-circuit Groth16 measurement adapter; requires real externally built artifacts, never substitutes hashes for proofs",
+      "classification": "microbenchmark of provided sampled-SGD circuit; not a 38,410-coordinate aggregate proof or complete PoL-BFL",
+      "ubuntu_resource_status": "Full stack not qualified for 1 CPU/2 GiB; a large CRS file alone does not prove an RAM lower bound. Small circuit needs a separately measured CPU smoke"
+    }
+  ]
+}

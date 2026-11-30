@@ -1,0 +1,32 @@
+{
+  "LightVeriFL-fast": {
+    "commit": "b4e2ca61a38adf94479afb07268290bfd17b6e0a",
+    "files": {
+      "LICENSE": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+      "README.md": "986afd0f9a159ff97e54e25e57418007b628cae29bbdbbe216a109ac02ffb44d",
+      "ServerVerification/utils/EC.py": "16bdd0a416389d6a5255df96b122cf5235e25e6f2f988f7f36ea965c01b38d71",
+      "ServerVerification/utils/function.py": "1f537884387f2b0dd0f4343e2c8cc17f5fdbd09d746b8fad46d65428868717d8",
+      "ServerVerification/LightVeriFL_EC_fastecdsa_amortized.py": "52a0c5e9066cb8f1c48e20524786256c0e1904ab6bc649e9f212325f54c1deab"
+    }
+  },
+  "VeriFL": {
+    "commit": "8235a873ae37512ecfe9e770d7d8c97e49cbb4f0",
+    "files": {
+      "README.md": "96465189b05913d162793080ac95016e3e6d4adf55fd8fcac97af65397511f00",
+      "Server/src/java/com/va/server/SimAggregationServer.java": "fcb67495e1111c8a1bbb60c8c1a82028abd3d75375b9726a696eef07a09534e5"
+    }
+  },
+  "PoL-BFL": {
+    "commit": "b6667a6dc73b942cd420c0afd6caeec941801604",
+    "files": {
+      "LICENSE": "11876890f0f08c473923e55e88c6e3c68736f6c5d8f5efb9a3a6bf49acca8543",
+      "config/toolchain.lock.json": "8380a70765466561dcee5227e5c4974fddc61a4c83b257135c464fd6b7254cfc",
+      "requirements-cpu.txt": "c2ccde66429eb618be85631bc9e15938ea54736cc78d81b587c02add0a9029e9",
+      "circuits/final/README.md": "5ccabc4a9f30e3480c681fd298871507993cd2ebc3e6f65dc618b0af26dc7d2f",
+      "circuits/final/sampled_sgd_transition.circom": "acb8f2e82b01738a357ad33dd2841154fca7bccc8bf08ba3691b056628dd8e8a",
+      "circuits/final/sampled_sgd_smoke.circom": "feb26b9f36a566694bab1a5d0711a20077fa036c91943e14ed5a541ed6900754",
+      "circuits/final/generate_smoke_input.cjs": "f29185a0bf5245daa87d708b42a6f4c24d76182bcdaee41978598c43271ae52a",
+      "polbfl/zk/groth16.py": "6efa0fd1c64e627e574a028991407c0745ae340c1b8b535d4f080c3ecf055d65"
+    }
+  }
+}
