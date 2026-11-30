@@ -1,0 +1,8 @@
+{
+  "common": {},
+  "epsilon_greedy": {"epsilon": 0.1},
+  "ewma_adaptive": {"ewma_beta": 0.2},
+  "online_lp": {"lp_window": 48},
+  "rolling_horizon": {"lookahead": 12},
+  "cb_packing_covering": {"squarecb_gamma": 10.0, "dual_eta": 0.1, "dual_scale": 1.0}
+}

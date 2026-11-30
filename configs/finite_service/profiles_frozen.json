@@ -1,0 +1,5 @@
+{
+  "economy": {"deadline": 1.4, "compute_window": 0.55, "aggregate_window": 0.35, "retry_compute": false, "retry_edge": false},
+  "repair": {"deadline": 2.4, "compute_window": 0.55, "aggregate_window": 0.35, "resume_window": 0.2, "retry_compute": true, "retry_edge": true},
+  "reserve": {"deadline": 2.4, "compute_window": 0.55, "aggregate_window": 0.8, "resume_window": 0.2, "retry_compute": true, "retry_edge": false}
+}

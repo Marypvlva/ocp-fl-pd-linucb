@@ -1,4 +1,21 @@
-# OCP-FL + PD-LinUCB
+# OCP-FL + PD-LinUCB — v0.10.0-rc.1
+Единый физический runner: 19 самостоятельных методов и 5 отдельных абляций,
+замороженный конечный service-credit контроллер, явные операторские планы,
+OCP/byte audit, round-boundary resume и raw JSON/JSONL/CSV export.
+
+* [Команды Timeweb: обновление и запуск](deploy/finite_service/RUNBOOK_RU.md)
+* [Параметры, журналы, восстановление и ограничения](docs/EXPERIMENT_KIT_RU.md)
+* [Методы, точные формулы адаптаций и первоисточники](docs/EXPERIMENT_METHODS_RU.md)
+
+```bash
+python -m adaptive_planning.experiment_kit methods
+python -m adaptive_planning.experiment_kit plan --help
+```
+
+Исторические результаты, исходники Joint/BA и прежние теги сохранены.
+Новая поставка не выполняет выбор лучшего метода или научный анализ.
+
+## Исторические материалы v0.9 и ранее
 
 Ветка `research/ba-pd-linucb`, prerelease **v0.9.0-rc.1**: реализован
 BA-PD-LinUCB для управления доставкой уже сертифицированного состава OCP.

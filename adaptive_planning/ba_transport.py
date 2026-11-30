@@ -150,12 +150,14 @@ class CachedWorker:
     """
     def __init__(self,service):
         self.service=service;self.lock=threading.Lock();self.cached=None
+        self.compute_delay_s=0.
 
     def handle(self,header,payload,server):
         if header['kind'] not in ('compute','resume_compute'):
             return self.service.handle(header,payload,server)
         with self.lock:
             if header['kind']=='compute':
+                if self.compute_delay_s:time.sleep(self.compute_delay_s)
                 result=self.service.handle(header,payload,server)
                 self.cached=(header['session'],header['round'],compute_digest(header['body'],payload),result)
                 return result

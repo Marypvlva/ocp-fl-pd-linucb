@@ -55,3 +55,10 @@ jobs:
           python experiments/collector_v3/kit/check_leases.py .
       - name: Short TCP integration check
         run: python project.py smoke --workers 4
+      - name: Frozen finite-service physical smoke and raw audit
+        env:
+          ADAPTIVE_CLOCK: wall
+        run: |
+          python -m adaptive_planning.experiment_kit smoke --out results/ci-finite-kit --horizon 2 --hidden 8
+          python -m adaptive_planning.experiment_kit audit --out results/ci-finite-kit
+          python -m adaptive_planning.experiment_kit export --out results/ci-finite-kit --dest results/ci-finite-export

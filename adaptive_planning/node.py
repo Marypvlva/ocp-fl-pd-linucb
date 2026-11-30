@@ -162,12 +162,24 @@ def serve(spec, out=sys.stdout, stdin=sys.stdin):
                     try:
                         body=command['ba_setup']
                         server.shaper.configure(body.get('shape',{}))
+                        compute_delay=body.get('compute_delay_s',0.)
+                        if type(compute_delay) not in (int,float) or not 0<=compute_delay<=5:
+                            raise ValueError('Invalid controlled compute delay')
+                        if hasattr(server.service,'compute_delay_s'):
+                            server.service.compute_delay_s=compute_delay
                         duration=body.get('silent_for',0.)
                         if type(duration) not in (int,float) or not 0<=duration<=5:
                             raise ValueError('Invalid temporary outage duration')
+                        previous_timer=getattr(server,'_ba_silence_timer',None)
+                        if previous_timer:previous_timer.cancel()
+                        generation=getattr(server,'_ba_outage_generation',0)+1
+                        server._ba_outage_generation=generation
                         if duration:
                             gate.set('silent')
-                            timer=threading.Timer(duration,lambda:gate.set('up'))
+                            def restore_gate(expected_generation=generation):
+                                if server._ba_outage_generation==expected_generation:gate.set('up')
+                            timer=threading.Timer(duration,restore_gate)
+                            server._ba_silence_timer=timer
                             timer.daemon=True;timer.start()
                         emit(dict(seq=command['seq'],ba_ready=True))
                     except Exception as exc:

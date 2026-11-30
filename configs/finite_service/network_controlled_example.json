@@ -1,0 +1,17 @@
+{
+  "mode": "controlled",
+  "bandwidth_MBps": [2.0, 4.0],
+  "delay_ms": [5.0, 25.0],
+  "client_bandwidth_factors": [0.5, 1.0, 1.0, 0.8],
+  "client_compute_delay_s": [0.02, 0.0, 0.01, 0.0],
+  "transient": {
+    "probability": 0.1,
+    "duration_s": [0.1, 0.3],
+    "roles": ["w0", "e0"]
+  },
+  "outages": [{"start": 30, "stop": 35, "roles": ["w2"]}],
+  "phases": [
+    {"start": 1, "context": 0},
+    {"start": 61, "context": 1, "bandwidth_MBps": [0.8, 1.2]}
+  ]
+}

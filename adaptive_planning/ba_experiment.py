@@ -20,6 +20,7 @@ from .ocp_randomness import _verify_bls
 from .tcp_runtime import make_model,flatten_model,load_model,RoundResult
 from .training import make_workers,Q_SCALE
 from .paths import ROOT
+from .control_telemetry import process_load
 
 
 GENESIS=2524608000
@@ -107,7 +108,7 @@ def recover_model_chain(chain,rows,seed):
         chain.model_events.extend(chain._receipt_events(receipt,'ModelRecorded'))
 
 
-def run_episode(config,directory,*,policy,seed,partition,mode,prior=(),forced=None,placement=None,stop_file=None):
+def run_episode(config,directory,*,policy,seed,partition,mode,prior=(),forced=None,placement=None,stop_file=None,round_limit=None):
     """Finish or stop at a committed round. A hard-killed ambiguous frame is never silently replayed."""
     transport.install();transport.install_https()
     directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
@@ -136,16 +137,28 @@ def run_episode(config,directory,*,policy,seed,partition,mode,prior=(),forced=No
     _verify_bls.cache_clear();chain=OcpChain.local(4,2,genesis_timestamp=GENESIS)
     recover_model_chain(chain,rows,seed)
     dimension=model.nparam;budget=int(config['byte_budget']);horizon=config['horizon']
-    engine=BiasAwarePDLinUCB(4,2,tuple(PROFILES),horizon,budget,policy=policy,
-        rho=config.get('rho',.7),V=config.get('V',4.),alpha=config.get('alpha',.25),
-        eta=config.get('eta',.15),byte_unit=dimension*8*2,contexts=2,
-        time_budget=config.get('time_budget'))
+    profiles=config.get('profiles',PROFILES)
+    kit_method=config.get('method')
+    if kit_method:
+        from .experiment_kit.methods import ACTIONS,make_method
+        engine=make_method(kit_method,4,2,ACTIONS,horizon,budget,rng_seed=seed,
+            rho=config.get('rho',.7),byte_unit=dimension*8*2,
+            contexts=config.get('contexts',2),**config.get('controller_parameters',{}))
+    else:
+        engine=BiasAwarePDLinUCB(4,2,tuple(PROFILES),horizon,budget,policy=policy,
+            rho=config.get('rho',.7),V=config.get('V',4.),alpha=config.get('alpha',.25),
+            eta=config.get('eta',.15),byte_unit=dimension*8*2,contexts=2,
+            time_budget=config.get('time_budget'))
     engine.warm(prior)
     for row in rows:
-        token,action=engine.choose(row['selected'],row['decision']['remaining_bytes'],context=mode,
+        token,action=engine.choose(row['selected'],row['decision']['remaining_bytes'],context=row['decision']['context'],
             elapsed=row['elapsed_before'],forced_action=forced)
         if action!=row['action']:raise ValueError('Controller replay differs')
+        if kit_method and engine.last_decision!=row['decision']:
+            raise ValueError('Controller decision telemetry differs during replay')
         engine.feedback(token,row['accepted'],row['app_bytes'],row['full_wall_s'],censored=row['budget_censored'])
+        if kit_method and engine.state()!=row['controller']:
+            raise ValueError('Controller state differs during replay')
     ledger=Ledger(directory/'budget.sqlite',budget)
     state=ledger.apply('coordinator','state',{})
     if state['reserved'] or state['spent']!=sum(r['app_bytes'] for r in rows):
@@ -156,7 +169,8 @@ def run_episode(config,directory,*,policy,seed,partition,mode,prior=(),forced=No
     place=load_placement(placement['placement'] if distributed else 'local',4)
     control=config.get('control',{})
     coordinator=control.get('coordinator','127.0.0.1')
-    tls_dir=Path(control.get('tls_dir',directory.parent/'private_tls')).resolve()
+    default_tls=ROOT/'work/finite_service_private_tls' if kit_method else directory.parent/'private_tls'
+    tls_dir=Path(control.get('tls_dir',default_tls)).resolve()
     tls_material(tls_dir,coordinator)
     service=ControlServer(('0.0.0.0' if distributed else '127.0.0.1',9443 if distributed else 0),
         ledger,keys,lambda _: {},str(tls_dir/'tls.crt'),str(tls_dir/'tls.key'),
@@ -174,39 +188,46 @@ def run_episode(config,directory,*,policy,seed,partition,mode,prior=(),forced=No
     def on_stop(*_):interrupted[0]=True
     for sig in (signal.SIGTERM,signal.SIGINT):old_handlers[sig]=signal.signal(sig,on_stop)
     elapsed=sum(r['full_wall_s'] for r in rows)
+    initial_model_sha256=rows[0]['before_sha256'] if rows else sha256(flatten_model(model)).hexdigest()
     try:
         with cluster:
             cluster.round_id=len(rows);transport.configure(cluster.session,'zlib1');cluster.shaper=shaper
             with (directory/'rounds.jsonl').open('a') as stream:
+                resumed_at=len(rows)
                 for t in range(len(rows)+1,horizon+1):
                     if interrupted[0] or (stop_file and Path(stop_file).exists()):break
+                    if round_limit is not None and t>resumed_at+round_limit:break
                     # Evaluator-only reference on the local host. No controller receives it.
                     expected={s:expected_update(model,groups,s) for s in engine.cohorts} if not distributed else {}
                     before=flatten_model(model);cpu_before=cluster.process_cpu();https_before=control_totals(cluster.counter_sample)
                     started=time.perf_counter();ticket=ceremony(chain,seed,t)
-                    selection=ticket['selected'];world=trace(seed,t,mode)
+                    selection=ticket['selected'];world=trace(seed,t,mode);context=mode
+                    if kit_method:
+                        from .experiment_kit.environment import round_environment,apply_environment
+                        context,world=round_environment(config['network'],seed,t)
                     physical=ledger.apply('coordinator','state',{})
                     remaining=budget-physical['spent']-physical['reserved']
                     # Conservative full broadcast threshold, known from current bytes before choice.
                     minimum=2*(len(zlib.compress(before,1))+2048)
                     available=remaining if remaining>=minimum else 0
-                    token,action=engine.choose(selection,int(available),context=mode,elapsed=elapsed,forced_action=forced)
+                    token,action=engine.choose(selection,int(available),context=context,elapsed=elapsed,forced_action=forced)
                     decision=dict(engine.last_decision)
                     # Align exogenous outages to delivery, not policy computation time.
-                    setup_shapes(cluster,shaper,world)
+                    if kit_method:apply_environment(cluster,shaper,world)
+                    else:setup_shapes(cluster,shaper,world)
                     service_start=time.perf_counter()
                     if action is None:
                         cluster.round_id=t;result=RoundResult();result.metrics['accepted']=0
                     else:
-                        cluster.profile=PROFILES[action]
+                        cluster.profile=profiles[action]
                         if config.get('family','P')=='B' and action!='reserve':
-                            result=transport.direct_exact(cluster,model,ticket,PROFILES[action]['deadline'])
+                            result=transport.direct_exact(cluster,model,ticket,profiles[action]['deadline'])
                         else:
                             family=config.get('family','P')
                             name=('R+' if action=='reserve' else 'F+')+family
-                            result=cluster.run_round(model,name,selection=ticket,deadline_s=PROFILES[action]['deadline'])
+                            result=cluster.run_round(model,name,selection=ticket,deadline_s=profiles[action]['deadline'])
                     service_wall=time.perf_counter()-service_start
-                    cluster.gates({'w0':'up','e0':'up'})
+                    cluster.gates({r:'up' for r in cluster.peers} if kit_method else {'w0':'up','e0':'up'})
                     drain=time.perf_counter()
                     state=ledger.apply('coordinator','state',{})
                     while state['reserved'] and time.perf_counter()-drain<10:
@@ -240,6 +261,17 @@ def run_episode(config,directory,*,policy,seed,partition,mode,prior=(),forced=No
                         model_hash=model_hash,reference_verified=bool(expected),hidden_world=world,
                         errors=result.errors,metrics=metrics,
                         repair_calls=[r for r in cluster.repair_calls if r['round']==t])
+                    if kit_method:
+                        row.update(schema='ocp-fl-physical-round/1',method=kit_method,
+                            context=context,remaining_bytes=budget-state['spent'],
+                            initial_model_sha256=initial_model_sha256,
+                            certificate_verified=list(chain.authorize(ticket,t,4))==list(selection),
+                            verifier=dict(family='P',lossless_codec='zlib1',
+                                exact_all_selected=True,accepted=int(result.accepted)),
+                            coordinator_memory=process_load(),
+                            child_peak_rss_sum_bytes=metrics.get('child_peak_rss_sum_bytes'),
+                            profile=profiles[action] if action else None,
+                            invitation_counted=True,actual_fl_bytes=app)
                     stream.write(json.dumps(row,allow_nan=False)+'\n');stream.flush();os.fsync(stream.fileno())
                     rows.append(row);elapsed+=full
                     temp=directory/'model.bin.tmp';temp.write_bytes(flatten_model(model));temp.replace(directory/'model.bin')
@@ -254,6 +286,18 @@ def run_episode(config,directory,*,policy,seed,partition,mode,prior=(),forced=No
     if len(rows)<horizon:
         dump(directory/'interrupted.json',dict(completed_rounds=len(rows),horizon=horizon,safe_round_boundary=True))
         return dict(interrupted=True,rounds=len(rows))
+    if kit_method:
+        summary=dict(schema='ocp-fl-physical-episode/1',method=kit_method,seed=seed,
+            partition=partition,rounds=len(rows),byte_budget=budget,
+            app_bytes=sum(r['app_bytes'] for r in rows),
+            invited=engine.N.tolist(),served=engine.served.tolist(),
+            final_virtual_deficit=engine.Z.tolist(),
+            model_sha256=sha256(flatten_model(model)).hexdigest(),
+            initial_model_sha256=initial_model_sha256,segments=segment+1,
+            source_sha256=settings['source_sha256'],
+            scope='Raw single-episode accounting only; no comparison or ranking')
+        dump(directory/'summary.json',summary)
+        return summary
     invited=np.zeros(4,dtype=int);served=invited.copy()
     for r in rows:invited[r['selected']]+=1;served[r['selected']]+=r['accepted']
     q=np.divide(served,invited,out=np.full(4,np.nan),where=invited>0)
