@@ -16,16 +16,18 @@ def canonical_hash(value):
     return sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
 
-def generate(directory, seed):
+def generate(directory, seed, *, horizon=HORIZON):
+    if not 1 <= horizon <= HORIZON:
+        raise ValueError('Certificate deck horizon outside the supported range')
     path = Path(directory)/f'{seed}.json'
     if path.exists():
         return seed
     chain = OcpChain.local(4, 2, genesis_timestamp=GENESIS)
     tickets = []
-    for slot in range(1, HORIZON+1):
+    for slot in range(1, horizon+1):
         tickets.append(ceremony(chain, seed, slot))
         if slot % 36 == 0:
-            print(f'OCP {seed} {slot}/{HORIZON}', flush=True)
+            print(f'OCP {seed} {slot}/{horizon}', flush=True)
     anchor = chain.export()
     dump(path, dict(seed=seed, tickets=tickets, tickets_sha256=canonical_hash(tickets), chain=anchor))
     return seed
@@ -39,16 +41,18 @@ class DeckAuthority:
     ticket separately from the scheduling policy.
     """
 
-    def __init__(self, path):
+    def __init__(self, path, *, horizon=HORIZON):
+        if not 1 <= horizon <= HORIZON:
+            raise ValueError('Certificate deck horizon outside the supported range')
         deck = json.loads(path.read_text())
         anchor = deck['chain']
         self.tickets = deck['tickets']
         self.digest = canonical_hash(self.tickets)
-        if self.digest != deck['tickets_sha256'] or len(self.tickets) != HORIZON:
+        if self.digest != deck['tickets_sha256'] or len(self.tickets) != horizon:
             raise ValueError('Certificate deck digest or length differs')
         spec = BeaconSpec(**anchor['beacon_spec'])
         finals = {r['block_number']: r['block_hash'] for r in anchor['receipts'] if r['operation'] == 'finalize'}
-        if len(finals) != HORIZON:
+        if len(finals) != horizon:
             raise ValueError('Expected a unique canonical finalization for every slot')
         self.rosters = []
         for i, ticket in enumerate(self.tickets, 1):
@@ -59,6 +63,6 @@ class DeckAuthority:
             self.rosters.append(verify_certificate(ticket, spec))
 
     def authorize(self, ticket, round_id, workers):
-        if workers != 4 or not 1 <= round_id <= HORIZON or ticket != self.tickets[round_id-1]:
+        if workers != 4 or not 1 <= round_id <= len(self.tickets) or ticket != self.tickets[round_id-1]:
             raise ValueError('Uncertified OCP ticket for this execution slot')
         return self.rosters[round_id-1]

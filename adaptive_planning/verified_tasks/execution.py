@@ -85,7 +85,7 @@ def replay_episode(instance, budget, calibration, setup, method):
 def audited_ledger(directory, trace, authority, catalogue, scheduler, budget):
     ledger = ledger_audit(directory/'budget.sqlite')
     if (ledger['spent'] != sum(r['bytes'] for r in trace) or ledger['limit'] != budget
-            or ledger['reserved'] or len(trace) != HORIZON):
+            or ledger['reserved'] or len(trace) != len(authority.tickets)):
         raise ValueError('The episode does not reconcile to a settled ledger')
     arrivals = releases(catalogue.jobs.values())
     witnesses = {}

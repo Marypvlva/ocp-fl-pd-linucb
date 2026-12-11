@@ -1,0 +1,9 @@
+{
+  "source": "https://proceedings.mlr.press/v306/li26ae.html",
+  "reproduce": "Same calibration panel, tuning seeds, verified input/transport, released budgets, and independent TCP and virtual traces as plan.json",
+  "budget_variants": [1.0, 0.68],
+  "selection": "Tune only the added comparator. Own profile and primary study comparator settings remain frozen.",
+  "estimand": "FedQueue delay prediction and adaptive work admission adapted to fixed verified receipts",
+  "gate": "Measured elapsed-minus-service delay proxy, EWMA 0.2, safety buffer 0.12 s, synchronization 1.8 s",
+  "inference": "Extra named comparator included in the family correction. Original study settings frozen in plan.json."
+}

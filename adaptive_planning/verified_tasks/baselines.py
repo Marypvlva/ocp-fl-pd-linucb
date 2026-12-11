@@ -6,7 +6,6 @@ from math import ceil
 
 import numpy as np
 
-from .decks import HORIZON
 from .estimates import BASE_WIDTH, UPGRADE, PairedQualityGain, gain_features
 from .policy import BudgetedQueue, Choice
 from .windows import PAIRS, PAIR_ID
@@ -95,7 +94,7 @@ class ExternalScheduler(BudgetedQueue):
             required += quote*(1 if state.receipts.get(BASE_WIDTH) else 2)
             if required > self.allowance('base', state.job.deadline)-self.spent['base']:
                 return []
-        predicted_arrivals = ceil(max(0, HORIZON-11-slot)/5)
+        predicted_arrivals = ceil(max(0, self.horizon-11-slot)/5)
         return candidates if required+2*predicted_arrivals*quote <= self.budgets['base']-self.spent['base'] else []
 
     def mandatory_options(self, slot, context, roster, active, offers):

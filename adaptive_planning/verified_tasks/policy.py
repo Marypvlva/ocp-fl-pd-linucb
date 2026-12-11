@@ -40,9 +40,12 @@ class BudgetedQueue:
     """Settle a charged action once and enforce the two measured prefix limits."""
 
     def __init__(self, budget, calibration, setup):
+        self.horizon = setup.get('horizon', HORIZON)
+        self.last_release = setup.get('last_release', self.horizon-8)
         self.jobs: dict[int, JobState] = {}
         self.quote = {int(width): cost for width, cost in calibration['reserve'].items()}
-        floor = ceil(2.10*MAX_REQUESTS*self.quote[BASE_WIDTH])
+        maximum = setup.get('maximum_requests', (self.horizon-12)//4+1)
+        floor = ceil(2.10*maximum*self.quote[BASE_WIDTH])
         self.budgets = dict(base=min(budget, floor), extra=max(0, budget-floor))
         self.burst = dict(base=2*self.quote[BASE_WIDTH], extra=max(self.quote.values()))
         self.spent = dict(base=0, extra=0)
@@ -54,7 +57,7 @@ class BudgetedQueue:
         self.quality = LinearQuality(calibration['quality'])
 
     def begin(self, slot, arrivals):
-        if self.open or slot != self.slot+1 or not 1 <= slot <= HORIZON:
+        if self.open or slot != self.slot+1 or not 1 <= slot <= self.horizon:
             raise ValueError('Slots must advance after settlement')
         for job in arrivals:
             if job.start != slot or job.id in self.jobs:
@@ -67,7 +70,7 @@ class BudgetedQueue:
 
     def allowance(self, fund, slot):
         limit = self.budgets[fund]
-        return min(limit, limit*slot//HORIZON+self.burst[fund])
+        return min(limit, limit*slot//self.horizon+self.burst[fund])
 
     def cap(self, slot, choice):
         if choice is None:
@@ -118,7 +121,7 @@ class BudgetedQueue:
                     if loss < state.best_loss:
                         state.best_loss, state.best_width = loss, choice.width
         discretionary = cost if choice is not None and choice.fund == 'extra' else 0
-        target = self.budgets['extra']/HORIZON
+        target = self.budgets['extra']/self.horizon
         self.price = max(0., self.price+self.eta*(discretionary-target)/OUTCOME_UNIT)
         self.open = False
 

@@ -5,7 +5,6 @@ from math import ceil, sqrt
 
 import numpy as np
 
-from ..verified_tasks.decks import HORIZON
 from ..verified_tasks.estimates import BASE_WIDTH, OUTCOME_UNIT, UPGRADE
 from ..verified_tasks.policy import Choice, Scheduler
 from ..verified_tasks.windows import PAIR_ID, PAIRS
@@ -73,6 +72,7 @@ class ResilientScheduler(Scheduler):
         super().__init__(budget, calibration, setup)
         self.config = config
         self.budget = budget
+        self.prefix_burst = round(max(self.quote.values())*setup.get('burst_scale', 1.))
         self.reserve = 0
         self.forecast = ArrivalForecast()
         self.model = Channel(calibration, config.adaptive, config.bonus, lag=lag, heterogeneous=heterogeneous)
@@ -87,7 +87,7 @@ class ResilientScheduler(Scheduler):
         return sum(self.spent.values())
 
     def prefix(self, slot):
-        return min(self.budget, self.budget*slot//HORIZON+max(self.quote.values()))
+        return min(self.budget, self.budget*slot//self.horizon+self.prefix_burst)
 
     def cap(self, slot, choice):
         common = self.prefix(slot)
@@ -151,11 +151,11 @@ class ResilientScheduler(Scheduler):
             sums += demand
             variance += proxy
         if self.config.arrivals:
-            opportunities = max(0, HORIZON-8-self.slot)
+            opportunities = max(0, self.last_release-self.slot)
             lifetime = self.forecast.lifetime
             # At the episode boundary an arrival may have a shorter window.
-            far = max(0, min(opportunities, HORIZON-lifetime-self.slot))
-            sizes = [(lifetime+1, far)]+[(HORIZON-self.slot-d+1, 1)
+            far = max(0, min(opportunities, self.horizon-lifetime-self.slot))
+            sizes = [(lifetime+1, far)]+[(self.horizon-self.slot-d+1, 1)
                                          for d in range(far+1, opportunities+1)]
             for left, multiplicity in sizes:
                 if not multiplicity:
@@ -208,8 +208,16 @@ class ResilientScheduler(Scheduler):
             return None
         return action
 
+    def planning_size(self, slot, jobs, upcoming):
+        return min(self.config.span, self.horizon-slot), self.config.samples
+
+    @staticmethod
+    def window_values(window, jobs, root, draws, samples):
+        paths = window.draw(draws, samples) if samples else None
+        return window.evaluate(jobs, [None, *root], paths)
+
     def base_gains(self, slot, context, jobs, upcoming, root):
-        span = min(self.config.span, HORIZON-slot)
+        span, samples = self.planning_size(slot, jobs, upcoming)
         remaining = ((self.budget-self.charged) if self.config.reserve else
                      (self.budgets['base']-self.spent['base']))
         if self.config.reserve:
@@ -221,14 +229,14 @@ class ResilientScheduler(Scheduler):
             unissued = tuple(ceil((self.budgets['base']-self.allowance('base', t))/UNIT)
                              for t in range(slot+1, slot+span+1))
         p = self.forecast.probability if self.config.arrivals else 0.
-        arrivals = np.array([p if slot+t <= HORIZON-8 else 0. for t in range(1, span+1)])
+        arrivals = np.array([p if slot+t <= self.last_release else 0. for t in range(1, span+1)])
         table = [(q, ceil(a/UNIT), ceil(b/UNIT)) for q, a, b in upcoming]
         price = self.price*UNIT/OUTCOME_UNIT
         args = (table, (arrivals, self.forecast.lifetime), span, remaining//UNIT)
         draws = np.random.default_rng([21937, slot, context])
-        window = Window(*args, price, unissued, HORIZON-slot)
-        paths = window.draw(draws, self.config.samples) if self.config.samples else None
+        window = Window(*args, price, unissued, self.horizon-slot)
         if not self.config.joint:
+            paths = window.draw(draws, samples) if samples else None
             values = []
             for root_action in root:
                 j, *rest = root_action
@@ -236,7 +244,7 @@ class ResilientScheduler(Scheduler):
                 values.append(alone[1]-alone[0])
             return values
         try:
-            values = window.evaluate(jobs, [None, *root], paths)
+            values = self.window_values(window, jobs, root, draws, samples)
         except StateLimit:
             self.fallbacks += 1
             values = window.evaluate(jobs, [None, *root], window.draw(draws, FULL.samples))
@@ -280,4 +288,4 @@ class ResilientScheduler(Scheduler):
             self.model.observe(choice.width, context, roster, accepted, cost, elapsed, censored)
         super().settle(choice, context, roster, accepted, cost, censored, loss)
         # All paid attempts, including failed base attempts, contribute to the dual.
-        self.price = max(0., before+.68*(cost-self.budget/HORIZON)/OUTCOME_UNIT) if self.config.dual else 0.
+        self.price = max(0., before+.68*(cost-self.budget/self.horizon)/OUTCOME_UNIT) if self.config.dual else 0.

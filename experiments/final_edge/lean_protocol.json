@@ -1,0 +1,10 @@
+{
+  "profile": "lean",
+  "description": "Previous pooled_point queue with calibrated point probabilities frozen after calibration. Dynamic reserve, price on base receipts, optional skip, and common Monte Carlo of 24 paths remain.",
+  "trigger": "Separate mechanism replay panel showed no resolved advantage for numerical switching, adaptive pace or online refitting. Its seeds do not appear in the final TCP panel.",
+  "validation": "Identical independent TCP seeds, shared probes and two tuning variants. Primary candidate and all planned competitors remain frozen.",
+  "simplicity_rule": "Prefer lean, then pooled_point, to the frozen candidate only if the paired lower 95% limit for coverage is above -2 points, the upper limit for test log loss is below +0.05, and the upper limit for traffic is below +0.10 MB. This is a safety margin on simplification, not a superiority claim.",
+  "coverage_margin_pp": -2.0,
+  "loss_margin": 0.05,
+  "traffic_margin_mb": 0.10
+}
