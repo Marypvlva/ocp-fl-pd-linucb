@@ -1,0 +1,557 @@
+{
+  "primary": "jobs with verified usable model at deadline and actual application bytes, at a shared hard limit",
+  "secondary": "mean terminal test log loss, using log(10) for deadline misses",
+  "policy": "fixed base/extra funds, exact fixed-continuation expectation, one LinUCB bonus for optional quality",
+  "methods": [
+    "exact_pd",
+    "edf",
+    "rtdeepiot",
+    "cp_sat"
+  ],
+  "live": [
+    {
+      "seed": 943101,
+      "budget": 6000000,
+      "scenario": "stationary",
+      "order": [
+        "exact_pd",
+        "edf",
+        "rtdeepiot",
+        "cp_sat"
+      ]
+    },
+    {
+      "seed": 943102,
+      "budget": 6000000,
+      "scenario": "shift",
+      "order": [
+        "edf",
+        "rtdeepiot",
+        "cp_sat",
+        "exact_pd"
+      ]
+    },
+    {
+      "seed": 943103,
+      "budget": 6000000,
+      "scenario": "stationary",
+      "order": [
+        "rtdeepiot",
+        "cp_sat",
+        "exact_pd",
+        "edf"
+      ]
+    },
+    {
+      "seed": 943104,
+      "budget": 6000000,
+      "scenario": "shift",
+      "order": [
+        "cp_sat",
+        "exact_pd",
+        "edf",
+        "rtdeepiot"
+      ]
+    },
+    {
+      "seed": 943105,
+      "budget": 8000000,
+      "scenario": "shift",
+      "order": [
+        "exact_pd",
+        "edf",
+        "rtdeepiot",
+        "cp_sat"
+      ]
+    },
+    {
+      "seed": 943106,
+      "budget": 12000000,
+      "scenario": "stationary",
+      "order": [
+        "edf",
+        "rtdeepiot",
+        "cp_sat",
+        "exact_pd"
+      ]
+    }
+  ],
+  "replay": [
+    {
+      "seed": 943301,
+      "budget": 6000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943302,
+      "budget": 6000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943303,
+      "budget": 6000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943304,
+      "budget": 6000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943305,
+      "budget": 6000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943306,
+      "budget": 6000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943307,
+      "budget": 6000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943308,
+      "budget": 6000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943309,
+      "budget": 6000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943310,
+      "budget": 6000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943311,
+      "budget": 6000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943312,
+      "budget": 6000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943321,
+      "budget": 8000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943322,
+      "budget": 8000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943323,
+      "budget": 8000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943324,
+      "budget": 8000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943325,
+      "budget": 8000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943326,
+      "budget": 8000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943327,
+      "budget": 8000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943328,
+      "budget": 8000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943329,
+      "budget": 8000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943330,
+      "budget": 8000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943331,
+      "budget": 8000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943332,
+      "budget": 8000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943341,
+      "budget": 12000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943342,
+      "budget": 12000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943343,
+      "budget": 12000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943344,
+      "budget": 12000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943345,
+      "budget": 12000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943346,
+      "budget": 12000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943347,
+      "budget": 12000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943348,
+      "budget": 12000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943349,
+      "budget": 12000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943350,
+      "budget": 12000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943351,
+      "budget": 12000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943352,
+      "budget": 12000000,
+      "scenario": "stationary"
+    },
+    {
+      "seed": 943401,
+      "budget": 6000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943402,
+      "budget": 6000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943403,
+      "budget": 6000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943404,
+      "budget": 6000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943405,
+      "budget": 6000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943406,
+      "budget": 6000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943407,
+      "budget": 6000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943408,
+      "budget": 6000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943409,
+      "budget": 6000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943410,
+      "budget": 6000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943411,
+      "budget": 6000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943412,
+      "budget": 6000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943421,
+      "budget": 8000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943422,
+      "budget": 8000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943423,
+      "budget": 8000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943424,
+      "budget": 8000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943425,
+      "budget": 8000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943426,
+      "budget": 8000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943427,
+      "budget": 8000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943428,
+      "budget": 8000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943429,
+      "budget": 8000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943430,
+      "budget": 8000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943431,
+      "budget": 8000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943432,
+      "budget": 8000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943441,
+      "budget": 12000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943442,
+      "budget": 12000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943443,
+      "budget": 12000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943444,
+      "budget": 12000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943445,
+      "budget": 12000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943446,
+      "budget": 12000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943447,
+      "budget": 12000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943448,
+      "budget": 12000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943449,
+      "budget": 12000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943450,
+      "budget": 12000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943451,
+      "budget": 12000000,
+      "scenario": "shift"
+    },
+    {
+      "seed": 943452,
+      "budget": 12000000,
+      "scenario": "shift"
+    }
+  ],
+  "horizon": 144,
+  "network": {
+    "deadline": 1.8,
+    "compute_window": 0.5,
+    "aggregate_window": 0.47,
+    "resume_window": 0.16,
+    "retry_compute": true,
+    "retry_edge": true
+  },
+  "calibration": "ecb676a4e050d0cf1e7a7dba84933bdc81ab3a7ffb4940cd62297ea72366dd41",
+  "setup": "702d538145a056c19cf0a264d8e4be3aad08a4747d786cab9b056e974bd5a328",
+  "engine": {
+    "adaptive_planning/__init__.py": "4a76ef2d622ae5a2e1f008d5e75e6aa1239649ffc1747e213a5a0893e0184435",
+    "adaptive_planning/__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+    "adaptive_planning/adaptive_scheduler.py": "5802dc87f9a5fcae4d42b3208ec5c71d09fddd9781e4bf3c481a7884c2d54a13",
+    "adaptive_planning/aligned_scheduler.py": "79ad1558bad2d706b699eb0a28cb0ecc63a4d0871217acbd7272480ec95e8a26",
+    "adaptive_planning/attributed_pd_linucb.py": "fbc6184912dd37a36beed1ebec499d7f4c2211d5b54b71879c660af747e5dd36",
+    "adaptive_planning/availability_analyze.py": "8469741f00769427ad5df27f05f46cdf61b58ad5cfacd897d67b165f234e4d8f",
+    "adaptive_planning/availability_experiment.py": "5ed1e02a11cfb4d9d2c0ffd4b694b218971b585aee2f35089f0510369f83faf2",
+    "adaptive_planning/availability_scheduler.py": "42226252e0cccae834c0bf9dd30feebb7d377f1b42d480ed16db0b925a4760b2",
+    "adaptive_planning/ba_analysis.py": "5d65ca9139e2b1057f76d7037f4eb7243657e9dd8e85a4a1e63272b298d88da8",
+    "adaptive_planning/ba_experiment.py": "077c6312a9d793136a0c5910c992af71949ad6b98a1223ed038c4b358375c754",
+    "adaptive_planning/ba_node.py": "904c341eabc8f4994e09a9c617209ec6ce75385a173a43826f932ca2b89e9084",
+    "adaptive_planning/ba_pd_linucb.py": "fb965019eb33900edb573df34d104d18e8ad9c0ec2f74ef53c62ccddc59e8a25",
+    "adaptive_planning/ba_study.py": "b447a86bf8ce7841db516c5ffa0ba6d7e3df9836b566434a3753751d92c3cedc",
+    "adaptive_planning/ba_transport.py": "a7c073ad8056e0e163bea81c521b5bc1c72d60286aabf9052f6d961ab736a34b",
+    "adaptive_planning/branched_pd_linucb.py": "01f090b69c1851a774501ebc73b0e8260724187cbf0c1eb86a159c333155b0f7",
+    "adaptive_planning/byte_budget.py": "435338e8f2a5b40099f3dd5cb741d37c1780e840170e7199e3321c1e03f8e1c7",
+    "adaptive_planning/cli.py": "c83a720ff12c6a815408d9a4d868de039529b7d0c11d1a3f732d3ba23e1fc5d9",
+    "adaptive_planning/clock.py": "1e19025e600526fbba751713f3e8499565219692ff75163775acdb3b9d801a86",
+    "adaptive_planning/collector_routes.py": "c38b0ff5f9c8c092d947c6f4cdaa343542704aa4b29a8725b41a1255ac431bdb",
+    "adaptive_planning/control_telemetry.py": "80c740379fb2908b987c9f8b3e146fd783cbfdedbd2cdc1d0704d4e999a48b18",
+    "adaptive_planning/crypto_baseline.py": "182d5363e7fe96db878ec24d2b926c357bf98983298f1fda75f81eb78bd131e9",
+    "adaptive_planning/distributed.py": "6e7244cf79568a30f5238cd8a8adb6513099bbdb7963b5771698903959202bc6",
+    "adaptive_planning/distributed_control.py": "3bd3e64fd211b353aa4db4edabb8825b47d49fe941979da87e4abfc2af12b9b3",
+    "adaptive_planning/experiment_kit/__init__.py": "5d03b8718734fb403429a575370efab4b237032163b51c98face76ed71167743",
+    "adaptive_planning/experiment_kit/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "adaptive_planning/experiment_kit/audit.py": "4fcd72fb1486b3ce9897d6688c4010c1c6af5f7157577df415285138d03d6468",
+    "adaptive_planning/experiment_kit/boundary_methods.py": "00731ab397b978eb41401340c2ff5c45f11691bdba078d3f66bd97014dd909c0",
+    "adaptive_planning/experiment_kit/buffer_execution.py": "6fbaaebb5b06ed587eefd96911db582b21d0ff480992f8c16af00436df805d8f",
+    "adaptive_planning/experiment_kit/buffer_methods.py": "bd7be1f8f047bd7340cc3a70037334cd062ac344b7800b12dff0faf2a039de34",
+    "adaptive_planning/experiment_kit/cli.py": "415cc489e9c9888783aa3c83adda184d5d763e1e49ac99bc2100aa86cdc8221d",
+    "adaptive_planning/experiment_kit/environment.py": "a17c37dd92b39063aab3931c6975619b8e37a4eaecd0043dec1b7bc3044071ee",
+    "adaptive_planning/experiment_kit/methods.py": "d83264524031cc573229a32dde3c7c1ae9dec27346e999c6059f21f2f2ab8b9d",
+    "adaptive_planning/experiment_kit/plans.py": "0c41a4a3d6001fc295ff0123271264b4ac8a533a2a870a8fac84e4b03e7ebd7f",
+    "adaptive_planning/experiment_kit/runner.py": "aea6d957e1670b1f523c42d5a6454beeba56c3c0819cbe4185f8ddfdc38cd028",
+    "adaptive_planning/experiment_kit/terminal_advantage.py": "034b43904750146c9ba062df453f7d512b12bb3886375b52243d78be9478cbc5",
+    "adaptive_planning/experiment_kit/width_methods.py": "bba15cbe92c254b36d0dfa028f04854a409d529e61f453e17a3f15a44b84c5d9",
+    "adaptive_planning/finite_service/__init__.py": "09446b8335712a54c97f8cad134795a237be856f8b0add477582092070d6430f",
+    "adaptive_planning/finite_service/deferral_pd.py": "84a1e3b8e9da85597ad641b5bf25468afeb2bcde38c582c4f76e7a6c2d2b6501",
+    "adaptive_planning/finite_service/feasibility_probe.py": "48a7da3743003f9055f11277b44a38b2b93c5c6fd44dcd79a32eb11352340871",
+    "adaptive_planning/finite_service/finite_credit.py": "83fced68bf2662d2ab049c2bd4e5582071d5e6957a7f7a35e7ed4b29cc3ce947",
+    "adaptive_planning/finite_service/selected_controller.py": "e7fb1ed835d2f40ee8d74085b17b4492d6626a5d505a721d7c69238ef39100e2",
+    "adaptive_planning/freshness_analyze.py": "326ac9ca844c9a5a25117b1d5ea59c8cd924377166079ae8625b6ded03ad182c",
+    "adaptive_planning/freshness_scheduler.py": "0e9edfbb6eb19d6f2f2edd81a7ece1841861123374a8ea2bb89205ce8035817e",
+    "adaptive_planning/lease_guard.py": "11c93e37e16bbc137da0539a31bafbc6855e39727b0a16eed89725e31ec4e13e",
+    "adaptive_planning/local_training.py": "30a52b4b184afbef5073d7ee05dbbad3af97b717719325e70a776e0116f96693",
+    "adaptive_planning/model_delivery.py": "77f175b61f74231c92572c83d8b06ef8141e10c32834465627b704395c79a796",
+    "adaptive_planning/network_telemetry.py": "faa38f94e7d2242a11bf72f54971a47bd07cb3ed579c357730625d1fa7ad9967",
+    "adaptive_planning/node.py": "8665086bbe7b7995eea8c763d6759db98c80434cca2bb7ac23815e74dafeb9c2",
+    "adaptive_planning/ocp_af_audit.py": "f37f3b8093087c6ae008ad43bf06957671fd153f7d71bfc7fa42f761167aeb07",
+    "adaptive_planning/ocp_analyze.py": "c7d1edda5aef25c4ccf2e4ca60e2cc5f229e039a83bfd26a423c3e3a2c6fa58b",
+    "adaptive_planning/ocp_availability_sim.py": "e3f0bbfc299a112dc7cc910c3db87b9bdd9c1c63f3c2b20db925cd895c024eab",
+    "adaptive_planning/ocp_budget_report.py": "df9e2f04dbd95a1a0a85f3f84304565d27ccdea9c0a1d8b5d8fb9bc7b045e768",
+    "adaptive_planning/ocp_chain.py": "df8342729a58e68e857b4da237907f4b19ea0a3195fb988c4a8029ef21fd43e5",
+    "adaptive_planning/ocp_compare.py": "b858694802e8a602961f3dff3aee44464a03f69726779544bff2801284a3d7de",
+    "adaptive_planning/ocp_compare_report.py": "64f1b1dc632c872e5e2ee9bcf2f7baabc31c72195dbda3f1abd298ebb3069e80",
+    "adaptive_planning/ocp_experiment.py": "20aa986b162b708bfe2cab35b3f88a6cd7f639ef1fd966160b1cfd1b82a54ca4",
+    "adaptive_planning/ocp_randomness.py": "16496c6e3f6f5ec6cd7263767976265145f2d1ade83e0ff8e7043a0faaf77b9f",
+    "adaptive_planning/ocp_roster_planning.py": "fe240845cc980b0aa0fc6481be13bd236430a0826ee42cdce4724e4e86a51c04",
+    "adaptive_planning/paths.py": "442bdb24483bfbd9f3170f53bc841a8be235e2e2b0f3a483e152e2fd9d5e990f",
+    "adaptive_planning/pd_linucb.py": "4db3b6eeab345e21b31f1fca6088bd23b6558c7c5f47ed7194d6e19da0231304",
+    "adaptive_planning/pd_linucb_analyze.py": "20e3469db007f532240eee1614e3db5bd4ec3d90173deb1126b249848130577e",
+    "adaptive_planning/pd_linucb_experiment.py": "cea3a770056350e545e90260007935825ef161cfd5bfac1aaf9701a42b93bc32",
+    "adaptive_planning/pd_linucb_planner.py": "c7d28dc8fb3866419b61b5fcd2eb67784f144c370aaf70891e6a7d9253bf21d0",
+    "adaptive_planning/protocol_feedback.py": "19299d174c6b05eebec98ca21f94ab78d97495bb8586d468f25f8eadf2722d2d",
+    "adaptive_planning/randomized_check.py": "8c2d89d688efdeca071d0095af6762d4111e2f0265867fbfd85f187ced5c8385",
+    "adaptive_planning/remedy_controls.py": "7403199072b91df224b7128028fbe27eb19f7209d05acb05dc52983b83f06536",
+    "adaptive_planning/remedy_world.py": "ab234f93c3a30e994314db113a9187001e3506fdfd37a59c7ced3e491b0200bf",
+    "adaptive_planning/ridge_statistics.py": "2b581ea49f52769f2fb634bc6e2a53a47072d23d6574770281807fa1f179b7ee",
+    "adaptive_planning/staged_pd_linucb.py": "5ba105ab4c68ff15660cbe6c7257aecb9b9cf720f435b78305f42088712501ba",
+    "adaptive_planning/stand_check.py": "41c2573831cdab6eddc4c9b2de47ae79174d1d6965db0b66cb4b0e352ad5a857",
+    "adaptive_planning/structured_pd_linucb.py": "493e75694af04dfdd7a917ba281795da7bf7bc2ca98cbb2580a952a73c9385a2",
+    "adaptive_planning/submodel.py": "767e7a73bf2034c918f421014a94cd4d96abbd9b9be06b986ee699d5e57cfbcd",
+    "adaptive_planning/tcp_closed_loop_pilot.py": "70dbae803bcb20f9e883a1720d87be0a24def1aeb652ac81758265567e1fcfff",
+    "adaptive_planning/tcp_dynamic_analyze.py": "56c7e6ee352f92c332cae20b244ffac0317486b20054d94f6a548c67936e69b3",
+    "adaptive_planning/tcp_dynamic_experiment.py": "6a8325501d9e40b8f49954a0751428ce67c2d55ceb227938178a255d294842f0",
+    "adaptive_planning/tcp_network.py": "4c2a5c57f86b8b99dd0a5238b5c87954457e7407cd1e4aae887514e7149d073b",
+    "adaptive_planning/tcp_network_analyze.py": "85cba6fc9c301c0eee84378d5a407b1b21d7ab6fad721902e34ffb68ca7f41ea",
+    "adaptive_planning/tcp_network_calibrate.py": "fac2f9780347b393e4b15cd4f40232837e8ab1d8ae36133edfb2468eab53be5e",
+    "adaptive_planning/tcp_network_sweep.py": "68faad3e7161a409e1aab4fa2ddbd72f9f4faf113d83ed3738e535ed8fb768d4",
+    "adaptive_planning/tcp_runtime.py": "706f916483d6a845f436e135d4135d178e70ed1dfaeffd6cbca3474457f4d498",
+    "adaptive_planning/tcp_transport.py": "f1823a4a7ae9d0950520bdf1483450f908a10e308139654e74830456a50c95e5",
+    "adaptive_planning/telemetry_alignment_analyze.py": "8e58c0757b750ba59f9a35e18c0d6b70c0dfeebcccfaeb708affaff1308c1040",
+    "adaptive_planning/telemetry_robustness_analyze.py": "11088661ed256c4bc7b28ce6f9a1b0c680233ce925f6ab2bea2d988bef3c089c",
+    "adaptive_planning/telemetry_robustness_experiment.py": "159e8cdc8ea00a001627d2dd574e8cf3d024bfd37a3729ac011c213631598db0",
+    "adaptive_planning/training.py": "98f7f50e1a81aa1366b458347e9a2611ec46a4b3c83a6707ab7e3afef0b86e83",
+    "adaptive_planning/training_initialization_check.py": "77512618a8339429c851d756a9d3e8f71f1107b80038e84727179262246068f0",
+    "contracts/OcpfScheduler.sol": "cbe7c8f018ed6f8e46d1aa469269fc15a0faac463cc7f08e820e7a828d19cb02",
+    "contracts/artifacts/OcpfScheduler.json": "cf3bc628ddc4e2618fe64f26cc231752eb86d76182785af92754396c44b38445"
+  },
+  "harness": {
+    "ocp-paper-validation/validate.py": "2ed0b577faae786dd034e72bff981ed25a4de799da98e11c763179514c49c40e",
+    "ocp-reserve-study/controller.py": "6edd2e92152a77411372623ece361e5995b1f9411bf9602435895a45bf9f2f7f",
+    "ocp-reserve-study/windows.py": "fce35ae31675f6f44fa1c1e55509078092b20af2d074170fbfbd9086c9157b85",
+    "ocp-task-queue-bench/benchmark.py": "4a61b9ccee9affb2c75918617befa47402564ded5161faa5e5c962c233d3dea8",
+    "ocp-task-queue-bench/dispatch.py": "548e5735ae11a18b983a4e019ff46beeb7e0cd7e3fb71230ab80cadc45696a67",
+    "ocp-task-queue-study/policies.py": "588bab163a3206d967472c5ca3fa207fb195e053cc656ea75a7fc8fcd9fc3363",
+    "ocp-task-queue-study/protected.py": "f0c4e94d4ea8ff6c54d6fc5cc9a6b3b21cb318f8ec56ef741c9d02b4ac0b87fa",
+    "ocp-task-queue-study/protected_physical.py": "d1263e7beb23f4cdc705c1f4da307c0a76788c950d3d3de72ee2d22098886dd0",
+    "ocp-task-queue-study/replay.py": "4302d8121cbc0cce56d43f9f257773428dcbb7af541dbd8bdd58b5777a1163cb",
+    "ocp-task-queue-study/transport.py": "60fbdd66c2d89539fdf8193a726bed629ee83a1ef1510e436bce73e65dee4061",
+    "ocp-task-queue-study/workload.py": "3c0bc9b15c2fcceca496cf797d4b01d0f01e9d8a74b3e7480b80a37f3f1cccda",
+    "ocp-task-queue-study/decks.py": "c15a5e6832e67ae8989ce0a5cbb5b8d226466dfc711fd5796eef6bcf35d0bd61"
+  },
+  "plan_sha256": "5469e8914be0e56b0724a59087297e1018cfbaceccaae25f98a8ec4e24aa34df"
+}

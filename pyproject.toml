@@ -12,6 +12,7 @@ dependencies = ["numpy>=1.24", "scipy>=1.14", "matplotlib>=3.7", "scikit-learn>=
 
 [project.optional-dependencies]
 dev = ["ruff==0.17.3"]
+verified-tasks = ["ortools==9.14.6206"]
 
 [project.scripts]
 adaptive-planning = "adaptive_planning.cli:main"
@@ -20,6 +21,9 @@ ocp-fl-kit = "adaptive_planning.experiment_kit.cli:main"
 [tool.setuptools.packages.find]
 include = ["adaptive_planning*", "legacy*"]
 exclude = ["tests*", "work*", "results*"]
+
+[tool.setuptools.package-data]
+"adaptive_planning.verified_tasks" = ["data/*.json"]
 
 [tool.ruff]
 line-length = 100

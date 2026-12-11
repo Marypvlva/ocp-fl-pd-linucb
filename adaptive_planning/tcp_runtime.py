@@ -202,7 +202,13 @@ class WorkerService:
                 denominator = integer(
                     body.get("selected_examples", self.total_examples), len(y), self.total_examples
                 )
-                weighted = self.model.gradient(X, y) * (len(y) / denominator) * Q_SCALE
+                if hasattr(self, 'local_steps'):
+                    from .local_training import mean_local_gradient
+                    gradient = mean_local_gradient(self.model,X,y,self.local_steps,
+                                                   delay_s=self.local_step_delay_s)
+                else:
+                    gradient = self.model.gradient(X, y)
+                weighted = gradient * (len(y) / denominator) * Q_SCALE
                 require(np.all(np.isfinite(weighted)), "Nonfinite gradient")
                 rounded = np.rint(weighted)
                 require(np.all(np.abs(rounded) <= MAX_UPDATE), "UPDATE_OUT_OF_RANGE")
@@ -297,7 +303,7 @@ class WorkerService:
                     "Invalid challenge count",
                 )
                 challenge = projection.Challenge(
-                    bytes.fromhex(server.session),
+                    getattr(server, 'proof_session', bytes.fromhex(server.session)),
                     1,
                     round_id,
                     hex_bytes(body["hash"], 32),
@@ -695,8 +701,14 @@ class Cluster:
         proof_collectors=None,
         proof_budget_ms=None,
         emulated_link_ms=None,
+        proof_session=None,
+        model_payloads=None,
     ):
         require(action in ACTIONS, "Unknown action")
+        if proof_session is not None:
+            require(action == 'F+P' and recovery_gate is None and proof_collectors is None
+                    and type(proof_session) is bytes and len(proof_session) == 16,
+                    'Bound proof context requires the base projection path')
         if proof_collectors is not None:
             require(action.endswith("+P") and self.selection_authority is not None,"Collector needs certified P")
             require(isinstance(proof_collectors,(list,tuple)) and 1<=len(proof_collectors)<=2 and
@@ -727,12 +739,18 @@ class Cluster:
         else:
             require(selection is None, "A schedule requires a configured authority")
             selected = tuple(range(len(self.groups)))
+        if model_payloads is not None:
+            require(proof_session is not None and set(model_payloads) == set(selected)
+                    and all(type(payload) is bytes for payload in model_payloads.values()),
+                    'Custom model frames require a bound task for the certified roster')
         selected_examples = sum(len(self.groups[i][1]) for i in selected)
         selected_keys = {i: self.public_keys[i] for i in selected}
         fault = fault or Fault()
         self.round_id += 1
         result = RoundResult()
         metrics = result.metrics
+        if model_payloads is not None:
+            metrics['model_acknowledged'] = []
         metrics.update(
             protocol_round=self.round_id,
             action=action,
@@ -803,13 +821,15 @@ class Cluster:
                             fault, "projection_failure_delay_s", 0.0
                         ),
                     },
-                    params,
+                    params if model_payloads is None else model_payloads[i],
                 )
                 for i in selected
             ]
             t = perf_counter()
             metrics["compute_started"] = True
             responses, errors = self.parallel(calls, deadline)
+            if model_payloads is not None:
+                metrics['model_acknowledged'] = sorted(int(name[1:]) for name in responses)
             metrics["worker_rpc_wall_s"] = perf_counter() - t
             result.errors.extend(errors)
             packets = []
@@ -974,7 +994,7 @@ class Cluster:
                     else:
                         verifier = projection.Verifier(
                             selected_keys,
-                            bytes.fromhex(self.session),
+                            proof_session if proof_session is not None else bytes.fromhex(self.session),
                             1,
                             self.round_id,
                             max_abs_update=MAX_UPDATE,

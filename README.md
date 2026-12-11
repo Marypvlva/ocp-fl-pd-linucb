@@ -1,4 +1,9 @@
 # OCP-FL + PD-LinUCB — v0.10.0-rc.1
+
+**Исследовательская ветка планирования проверяемых задач.** Реализация с точным расчётом окон OCP, защищённым байтовым бюджетом и PD‑LinUCB доступна в `adaptive_planning.verified_tasks`. [Финальная архитектура, результаты и воспроизведение](docs/verified_tasks/README.md) · [Материалы для статьи](docs/verified_tasks/PAPER_RU.md)
+
+## Исходный физический runner
+
 Единый физический runner: 19 самостоятельных методов и 5 отдельных абляций,
 замороженный конечный service-credit контроллер, явные операторские планы,
 OCP/byte audit, round-boundary resume и raw JSON/JSONL/CSV export.

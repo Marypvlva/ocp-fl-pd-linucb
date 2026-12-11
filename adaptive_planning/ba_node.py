@@ -23,7 +23,10 @@ def build(spec):
     client=ControlClient(url=config['url'],owner=config['owner'],key=config['keys'][config['owner']],
         ca=config['ca'],timeout=3.,pool_size=4,attempts=2)
     server.shaper=transport.FrameShaper(RemoteBudget(client),getattr(server.shaper,'guard',None))
-    if spec['role']=='worker':server.service=transport.CachedWorker(server.service)
+    if config.get('submodel'):
+        from .submodel import SubmodelRole
+        server.service = SubmodelRole(spec['identity'], server.service)
+    elif spec['role']=='worker':server.service=transport.CachedWorker(server.service)
     return server,key
 
 

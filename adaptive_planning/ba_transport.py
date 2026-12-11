@@ -151,6 +151,7 @@ class CachedWorker:
     def __init__(self,service):
         self.service=service;self.lock=threading.Lock();self.cached=None
         self.compute_delay_s=0.
+        self.payload_loader=None
 
     def handle(self,header,payload,server):
         if header['kind'] not in ('compute','resume_compute'):
@@ -158,7 +159,8 @@ class CachedWorker:
         with self.lock:
             if header['kind']=='compute':
                 if self.compute_delay_s:time.sleep(self.compute_delay_s)
-                result=self.service.handle(header,payload,server)
+                expanded=self.payload_loader(payload) if self.payload_loader is not None else payload
+                result=self.service.handle(header,expanded,server)
                 self.cached=(header['session'],header['round'],compute_digest(header['body'],payload),result)
                 return result
             tr.require(header['sender']=='coordinator' and not payload,'Resume requires coordinator')
@@ -248,6 +250,10 @@ class BACluster(RemoteCluster):
             reply=self.replies[name].get(timeout=max(.01,deadline-time.monotonic()))
             tr.require(reply is not None and reply.get('seq')==seq and reply.get('ba_ready') is True,
                        f'BA role configuration failed at {name}')
+            task = configs[name].get('submodel_task')
+            if task is not None:
+                from .submodel import digest
+                tr.require(reply.get('task_sha256') == digest(task), f'Submodel acknowledgement differs at {name}')
 
     def parallel(self,calls,deadline):
         if not calls:return {},[]

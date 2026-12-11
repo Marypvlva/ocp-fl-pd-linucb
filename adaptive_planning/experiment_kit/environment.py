@@ -101,7 +101,7 @@ def round_environment(network, seed, t):
                          silence_s=silence, down_roles=down)
 
 
-def apply_environment(cluster, shaper, world):
+def apply_environment(cluster, shaper, world, *, submodel_task=None):
     rate, delay = world['rate_MBps'], world['delay_ms']
     factors = dict(zip((f'w{i}' for i in range(4)), world['client_bandwidth_factors']))
     shaper.configure(dict(rates={'*': rate, **{r: rate*f for r, f in factors.items()}}, delay_ms=delay))
@@ -109,6 +109,9 @@ def apply_environment(cluster, shaper, world):
                      silent_for=0. if r in world['down_roles'] else world['silence_s'][r],
                      compute_delay_s=world['client_compute_delay_s'][int(r[1:])] if r.startswith('w') else 0.)
              for r in cluster.peers}
+    if submodel_task is not None:
+        for spec in specs.values():
+            spec['submodel_task'] = submodel_task
     cluster.configure_roles(specs)
     if world['down_roles']:
         cluster.gates({r: 'silent' for r in world['down_roles']})

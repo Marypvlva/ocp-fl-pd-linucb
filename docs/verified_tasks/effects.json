@@ -1,0 +1,3013 @@
+{
+  "plan_sha256": "5469e8914be0e56b0724a59087297e1018cfbaceccaae25f98a8ec4e24aa34df",
+  "verified_packaged_replays": 288,
+  "groups": {
+    "tcp_6000000": {
+      "summary": {
+        "exact_pd": {
+          "done": 104,
+          "requests": 104,
+          "bytes": 5175177.25,
+          "loss": 0.3435717320132159,
+          "attempts": 278,
+          "episodes": 4
+        },
+        "edf": {
+          "done": 100,
+          "requests": 104,
+          "bytes": 5820451.25,
+          "loss": 0.4135748382844735,
+          "attempts": 313,
+          "episodes": 4
+        },
+        "rtdeepiot": {
+          "done": 99,
+          "requests": 104,
+          "bytes": 5802643.75,
+          "loss": 0.429788925065389,
+          "attempts": 312,
+          "episodes": 4
+        },
+        "cp_sat": {
+          "done": 91,
+          "requests": 104,
+          "bytes": 5816711.25,
+          "loss": 0.5870026401586865,
+          "attempts": 313,
+          "episodes": 4
+        }
+      },
+      "paired": {
+        "edf": {
+          "pairs": 4,
+          "done": 4,
+          "bytes": -645274,
+          "loss": -0.0700031062712576,
+          "coverage": 0.03849002849002849,
+          "ci": {
+            "coverage": [
+              0.03739316239316239,
+              0.039615384615384615
+            ],
+            "bytes": [
+              -803088.25,
+              -537807.75
+            ],
+            "loss": [
+              -0.07138441987040633,
+              -0.06857807405630831
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943101,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.037037037037037035,
+              "bytes": -603189,
+              "loss": -0.0676805755662811
+            },
+            {
+              "seed": 943102,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.038461538461538464,
+              "bytes": -516014,
+              "loss": -0.06956300977793661
+            },
+            {
+              "seed": 943103,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.04,
+              "bytes": -586663,
+              "loss": -0.07127056952638994
+            },
+            {
+              "seed": 943104,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.038461538461538464,
+              "bytes": -875230,
+              "loss": -0.07149827021442273
+            }
+          ]
+        },
+        "rtdeepiot": {
+          "pairs": 4,
+          "done": 5,
+          "bytes": -627466.5,
+          "loss": -0.08621719305217308,
+          "coverage": 0.04774928774928775,
+          "ci": {
+            "coverage": [
+              0.038461538461538464,
+              0.06517094017094016
+            ],
+            "bytes": [
+              -789293.5,
+              -524094.5
+            ],
+            "loss": [
+              -0.11722033439905477,
+              -0.07004682488705814
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943101,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07407407407407407,
+              "bytes": -532207,
+              "loss": -0.13253692268994305
+            },
+            {
+              "seed": 943102,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.038461538461538464,
+              "bytes": -515982,
+              "loss": -0.06956300977793661
+            },
+            {
+              "seed": 943103,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.04,
+              "bytes": -586688,
+              "loss": -0.07127056952638994
+            },
+            {
+              "seed": 943104,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.038461538461538464,
+              "bytes": -874989,
+              "loss": -0.07149827021442273
+            }
+          ]
+        },
+        "cp_sat": {
+          "pairs": 4,
+          "done": 13,
+          "bytes": -641534,
+          "loss": -0.24343090814547058,
+          "coverage": 0.12623931623931622,
+          "ci": {
+            "coverage": [
+              0.038461538461538464,
+              0.20777777777777778
+            ],
+            "bytes": [
+              -801187.25,
+              -542534.25
+            ],
+            "loss": [
+              -0.40394476927909784,
+              -0.07321766746601892
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943101,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 3,
+              "coverage": 0.1111111111111111,
+              "bytes": -526741,
+              "loss": -0.21338990551851428
+            },
+            {
+              "seed": 943102,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -571847,
+              "loss": 0.0
+            },
+            {
+              "seed": 943103,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 6,
+              "coverage": 0.24,
+              "bytes": -589914,
+              "loss": -0.4674630571992924
+            },
+            {
+              "seed": 943104,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 4,
+              "coverage": 0.15384615384615385,
+              "bytes": -877634,
+              "loss": -0.2928706698640757
+            }
+          ]
+        }
+      }
+    },
+    "tcp_8000000": {
+      "summary": {
+        "exact_pd": {
+          "done": 26,
+          "requests": 26,
+          "bytes": 6067330,
+          "loss": 0.34865518016002756,
+          "attempts": 74,
+          "episodes": 1
+        },
+        "edf": {
+          "done": 26,
+          "requests": 26,
+          "bytes": 7138067,
+          "loss": 0.34865518016002756,
+          "attempts": 81,
+          "episodes": 1
+        },
+        "rtdeepiot": {
+          "done": 26,
+          "requests": 26,
+          "bytes": 7133005,
+          "loss": 0.3458227027727832,
+          "attempts": 81,
+          "episodes": 1
+        },
+        "cp_sat": {
+          "done": 26,
+          "requests": 26,
+          "bytes": 6999892,
+          "loss": 0.34577333185404224,
+          "attempts": 81,
+          "episodes": 1
+        }
+      },
+      "paired": {
+        "edf": {
+          "pairs": 1,
+          "done": 0,
+          "bytes": -1070737,
+          "loss": 0.0,
+          "coverage": 0.0,
+          "ci": {
+            "coverage": [
+              0.0,
+              0.0
+            ],
+            "bytes": [
+              -1070737.0,
+              -1070737.0
+            ],
+            "loss": [
+              0.0,
+              0.0
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943105,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1070737,
+              "loss": 0.0
+            }
+          ]
+        },
+        "rtdeepiot": {
+          "pairs": 1,
+          "done": 0,
+          "bytes": -1065675,
+          "loss": 0.0028324773872443476,
+          "coverage": 0.0,
+          "ci": {
+            "coverage": [
+              0.0,
+              0.0
+            ],
+            "bytes": [
+              -1065675.0,
+              -1065675.0
+            ],
+            "loss": [
+              0.0028324773872443476,
+              0.0028324773872443476
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943105,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1065675,
+              "loss": 0.0028324773872443476
+            }
+          ]
+        },
+        "cp_sat": {
+          "pairs": 1,
+          "done": 0,
+          "bytes": -932562,
+          "loss": 0.002881848305985313,
+          "coverage": 0.0,
+          "ci": {
+            "coverage": [
+              0.0,
+              0.0
+            ],
+            "bytes": [
+              -932562.0,
+              -932562.0
+            ],
+            "loss": [
+              0.002881848305985313,
+              0.002881848305985313
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943105,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -932562,
+              "loss": 0.002881848305985313
+            }
+          ]
+        }
+      }
+    },
+    "tcp_12000000": {
+      "summary": {
+        "exact_pd": {
+          "done": 29,
+          "requests": 29,
+          "bytes": 10498448,
+          "loss": 0.2894485447862169,
+          "attempts": 89,
+          "episodes": 1
+        },
+        "edf": {
+          "done": 29,
+          "requests": 29,
+          "bytes": 11607503,
+          "loss": 0.28849009808641546,
+          "attempts": 107,
+          "episodes": 1
+        },
+        "rtdeepiot": {
+          "done": 29,
+          "requests": 29,
+          "bytes": 11578127,
+          "loss": 0.28849009808641546,
+          "attempts": 108,
+          "episodes": 1
+        },
+        "cp_sat": {
+          "done": 29,
+          "requests": 29,
+          "bytes": 11649431,
+          "loss": 0.2835924745379925,
+          "attempts": 110,
+          "episodes": 1
+        }
+      },
+      "paired": {
+        "edf": {
+          "pairs": 1,
+          "done": 0,
+          "bytes": -1109055,
+          "loss": 0.0009584466998014407,
+          "coverage": 0.0,
+          "ci": {
+            "coverage": [
+              0.0,
+              0.0
+            ],
+            "bytes": [
+              -1109055.0,
+              -1109055.0
+            ],
+            "loss": [
+              0.0009584466998014407,
+              0.0009584466998014407
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943106,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1109055,
+              "loss": 0.0009584466998014407
+            }
+          ]
+        },
+        "rtdeepiot": {
+          "pairs": 1,
+          "done": 0,
+          "bytes": -1079679,
+          "loss": 0.0009584466998014407,
+          "coverage": 0.0,
+          "ci": {
+            "coverage": [
+              0.0,
+              0.0
+            ],
+            "bytes": [
+              -1079679.0,
+              -1079679.0
+            ],
+            "loss": [
+              0.0009584466998014407,
+              0.0009584466998014407
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943106,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1079679,
+              "loss": 0.0009584466998014407
+            }
+          ]
+        },
+        "cp_sat": {
+          "pairs": 1,
+          "done": 0,
+          "bytes": -1150983,
+          "loss": 0.0058560702482243765,
+          "coverage": 0.0,
+          "ci": {
+            "coverage": [
+              0.0,
+              0.0
+            ],
+            "bytes": [
+              -1150983.0,
+              -1150983.0
+            ],
+            "loss": [
+              0.0058560702482243765,
+              0.0058560702482243765
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943106,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1150983,
+              "loss": 0.0058560702482243765
+            }
+          ]
+        }
+      }
+    },
+    "replay_6000000": {
+      "summary": {
+        "exact_pd": {
+          "done": 634,
+          "requests": 644,
+          "bytes": 5099659.666666667,
+          "loss": 0.35231106610851937,
+          "attempts": 1649,
+          "episodes": 24
+        },
+        "edf": {
+          "done": 614,
+          "requests": 644,
+          "bytes": 5773087,
+          "loss": 0.4132464483672699,
+          "attempts": 1867,
+          "episodes": 24
+        },
+        "rtdeepiot": {
+          "done": 613,
+          "requests": 644,
+          "bytes": 5769937.791666667,
+          "loss": 0.41650382573174616,
+          "attempts": 1866,
+          "episodes": 24
+        },
+        "cp_sat": {
+          "done": 585,
+          "requests": 644,
+          "bytes": 5817053.875,
+          "loss": 0.5009667406903708,
+          "attempts": 1881,
+          "episodes": 24
+        }
+      },
+      "paired": {
+        "edf": {
+          "pairs": 24,
+          "done": 20,
+          "bytes": -673427.3333333334,
+          "loss": -0.060935382258750524,
+          "coverage": 0.031055926300179174,
+          "ci": {
+            "coverage": [
+              0.014569023701926002,
+              0.04896861506416097
+            ],
+            "bytes": [
+              -812660.3166666665,
+              -539253.9541666666
+            ],
+            "loss": [
+              -0.09605597849317832,
+              -0.029345329397314483
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943301,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07407407407407407,
+              "bytes": -967783,
+              "loss": -0.1463082826239402
+            },
+            {
+              "seed": 943302,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07407407407407407,
+              "bytes": -372112,
+              "loss": -0.1327362248128477
+            },
+            {
+              "seed": 943303,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07407407407407407,
+              "bytes": -743734,
+              "loss": -0.15739791531339964
+            },
+            {
+              "seed": 943304,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -665106,
+              "loss": 0.0
+            },
+            {
+              "seed": 943305,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1189383,
+              "loss": 0.0
+            },
+            {
+              "seed": 943306,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07407407407407407,
+              "bytes": -663088,
+              "loss": -0.14593164491347105
+            },
+            {
+              "seed": 943307,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.03571428571428571,
+              "bytes": -663967,
+              "loss": -0.06328002314056719
+            },
+            {
+              "seed": 943308,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -816404,
+              "loss": 0.0
+            },
+            {
+              "seed": 943309,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 3,
+              "coverage": 0.11538461538461539,
+              "bytes": -744346,
+              "loss": -0.22379461650925958
+            },
+            {
+              "seed": 943310,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 3,
+              "coverage": 0.1111111111111111,
+              "bytes": -886246,
+              "loss": -0.20829344293248075
+            },
+            {
+              "seed": 943311,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.038461538461538464,
+              "bytes": -356023,
+              "loss": -0.08189455606852131
+            },
+            {
+              "seed": 943312,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -368654,
+              "loss": -0.00925477266522029
+            },
+            {
+              "seed": 943401,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -443188,
+              "loss": 0.0
+            },
+            {
+              "seed": 943402,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -520243,
+              "loss": 0.0
+            },
+            {
+              "seed": 943403,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -889828,
+              "loss": 0.0
+            },
+            {
+              "seed": 943404,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": -1,
+              "coverage": -0.03571428571428571,
+              "bytes": -80450,
+              "loss": 0.06306973740988331
+            },
+            {
+              "seed": 943405,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.03571428571428571,
+              "bytes": -444797,
+              "loss": -0.06455030997629607
+            },
+            {
+              "seed": 943406,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -440873,
+              "loss": 0.0035799203912971755
+            },
+            {
+              "seed": 943407,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1338251,
+              "loss": 0.0
+            },
+            {
+              "seed": 943408,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": -1,
+              "coverage": -0.034482758620689655,
+              "bytes": -4698,
+              "loss": 0.07421600738078132
+            },
+            {
+              "seed": 943409,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.04,
+              "bytes": -1187925,
+              "loss": -0.08378984862814437
+            },
+            {
+              "seed": 943410,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -890393,
+              "loss": 0.0
+            },
+            {
+              "seed": 943411,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1114989,
+              "loss": -0.0047153204519035374
+            },
+            {
+              "seed": 943412,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 4,
+              "coverage": 0.14285714285714285,
+              "bytes": -369775,
+              "loss": -0.2813678813559228
+            }
+          ]
+        },
+        "rtdeepiot": {
+          "pairs": 24,
+          "done": 21,
+          "bytes": -670278.125,
+          "loss": -0.06419275962322679,
+          "coverage": 0.03259913617672238,
+          "ci": {
+            "coverage": [
+              0.015713297451803197,
+              0.050978545932568856
+            ],
+            "bytes": [
+              -807636.9906250001,
+              -536953.7166666668
+            ],
+            "loss": [
+              -0.10070143699923122,
+              -0.031263711022830015
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943301,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 3,
+              "coverage": 0.1111111111111111,
+              "bytes": -893663,
+              "loss": -0.2244853393713705
+            },
+            {
+              "seed": 943302,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07407407407407407,
+              "bytes": -372112,
+              "loss": -0.1327362248128477
+            },
+            {
+              "seed": 943303,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07407407407407407,
+              "bytes": -743734,
+              "loss": -0.15739791531339964
+            },
+            {
+              "seed": 943304,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -665106,
+              "loss": 0.0
+            },
+            {
+              "seed": 943305,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1189383,
+              "loss": 0.0
+            },
+            {
+              "seed": 943306,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07407407407407407,
+              "bytes": -663213,
+              "loss": -0.14593164491347105
+            },
+            {
+              "seed": 943307,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.03571428571428571,
+              "bytes": -663967,
+              "loss": -0.06328002314056719
+            },
+            {
+              "seed": 943308,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -816404,
+              "loss": 0.0
+            },
+            {
+              "seed": 943309,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 3,
+              "coverage": 0.11538461538461539,
+              "bytes": -744346,
+              "loss": -0.22379461650925958
+            },
+            {
+              "seed": 943310,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 3,
+              "coverage": 0.1111111111111111,
+              "bytes": -886246,
+              "loss": -0.20829344293248075
+            },
+            {
+              "seed": 943311,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.038461538461538464,
+              "bytes": -356649,
+              "loss": -0.08189455606852131
+            },
+            {
+              "seed": 943312,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -368654,
+              "loss": -0.00925477266522029
+            },
+            {
+              "seed": 943401,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -442349,
+              "loss": 0.0
+            },
+            {
+              "seed": 943402,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -520243,
+              "loss": 0.0
+            },
+            {
+              "seed": 943403,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -889804,
+              "loss": 0.0
+            },
+            {
+              "seed": 943404,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": -1,
+              "coverage": -0.03571428571428571,
+              "bytes": -80450,
+              "loss": 0.06306973740988331
+            },
+            {
+              "seed": 943405,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.03571428571428571,
+              "bytes": -444797,
+              "loss": -0.06455030997629607
+            },
+            {
+              "seed": 943406,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -440873,
+              "loss": 0.0035799203912971755
+            },
+            {
+              "seed": 943407,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1336457,
+              "loss": 0.0
+            },
+            {
+              "seed": 943408,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": -1,
+              "coverage": -0.034482758620689655,
+              "bytes": -4698,
+              "loss": 0.07421600738078132
+            },
+            {
+              "seed": 943409,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.04,
+              "bytes": -1188370,
+              "loss": -0.08378984862814437
+            },
+            {
+              "seed": 943410,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -890393,
+              "loss": 0.0
+            },
+            {
+              "seed": 943411,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1114989,
+              "loss": -0.0047153204519035374
+            },
+            {
+              "seed": 943412,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 4,
+              "coverage": 0.14285714285714285,
+              "bytes": -369775,
+              "loss": -0.2813678813559228
+            }
+          ]
+        },
+        "cp_sat": {
+          "pairs": 24,
+          "done": 49,
+          "bytes": -717394.2083333334,
+          "loss": -0.14865567458185142,
+          "coverage": 0.07548226624376049,
+          "ci": {
+            "coverage": [
+              0.05552213459433287,
+              0.09712066334049091
+            ],
+            "bytes": [
+              -867352.9822916667,
+              -571007.5375000001
+            ],
+            "loss": [
+              -0.1916926842076315,
+              -0.10901407464311864
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943301,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 4,
+              "coverage": 0.14814814814814814,
+              "bytes": -893564,
+              "loss": -0.2903191252214953
+            },
+            {
+              "seed": 943302,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 3,
+              "coverage": 0.1111111111111111,
+              "bytes": -371382,
+              "loss": -0.2156207442960505
+            },
+            {
+              "seed": 943303,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07407407407407407,
+              "bytes": -748117,
+              "loss": -0.15739791531339964
+            },
+            {
+              "seed": 943304,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -664257,
+              "loss": 0.0
+            },
+            {
+              "seed": 943305,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 3,
+              "coverage": 0.11538461538461539,
+              "bytes": -1117283,
+              "loss": -0.22360292394140702
+            },
+            {
+              "seed": 943306,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07407407407407407,
+              "bytes": -662188,
+              "loss": -0.14824364386963895
+            },
+            {
+              "seed": 943307,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07142857142857142,
+              "bytes": -811361,
+              "loss": -0.12593961377261442
+            },
+            {
+              "seed": 943308,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.037037037037037035,
+              "bytes": -743069,
+              "loss": -0.06801662605642728
+            },
+            {
+              "seed": 943309,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 4,
+              "coverage": 0.15384615384615385,
+              "bytes": -969941,
+              "loss": -0.3034902093796201
+            },
+            {
+              "seed": 943310,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 4,
+              "coverage": 0.14814814814814814,
+              "bytes": -885769,
+              "loss": -0.2879769898297816
+            },
+            {
+              "seed": 943311,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07692307692307693,
+              "bytes": -286391,
+              "loss": -0.1627681849931631
+            },
+            {
+              "seed": 943312,
+              "scenario": "stationary",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07142857142857142,
+              "bytes": -443998,
+              "loss": -0.1515954033812013
+            },
+            {
+              "seed": 943401,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -518731,
+              "loss": 0.0
+            },
+            {
+              "seed": 943402,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07407407407407407,
+              "bytes": -522855,
+              "loss": -0.13421801667115646
+            },
+            {
+              "seed": 943403,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1109669,
+              "loss": 0.0
+            },
+            {
+              "seed": 943404,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 3,
+              "coverage": 0.10714285714285714,
+              "bytes": -80540,
+              "loss": -0.20644989662654534
+            },
+            {
+              "seed": 943405,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07142857142857142,
+              "bytes": -519943,
+              "loss": -0.1317968447462406
+            },
+            {
+              "seed": 943406,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -591554,
+              "loss": 0.003693642309549716
+            },
+            {
+              "seed": 943407,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 1,
+              "coverage": 0.04,
+              "bytes": -1559197,
+              "loss": -0.07411423924267635
+            },
+            {
+              "seed": 943408,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.06896551724137931,
+              "bytes": -4327,
+              "loss": -0.15442522428834515
+            },
+            {
+              "seed": 943409,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.08,
+              "bytes": -1339292,
+              "loss": -0.158158091128616
+            },
+            {
+              "seed": 943410,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -890268,
+              "loss": 0.0
+            },
+            {
+              "seed": 943411,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 2,
+              "coverage": 0.07407407407407407,
+              "bytes": -1114963,
+              "loss": -0.15082445790352134
+            },
+            {
+              "seed": 943412,
+              "scenario": "shift",
+              "budget": 6000000,
+              "done": 6,
+              "coverage": 0.21428571428571427,
+              "bytes": -368802,
+              "loss": -0.4264716816120831
+            }
+          ]
+        }
+      }
+    },
+    "replay_8000000": {
+      "summary": {
+        "exact_pd": {
+          "done": 647,
+          "requests": 647,
+          "bytes": 6328398.25,
+          "loss": 0.3256059658572682,
+          "attempts": 1896,
+          "episodes": 24
+        },
+        "edf": {
+          "done": 645,
+          "requests": 647,
+          "bytes": 7645118.041666667,
+          "loss": 0.32999430954201153,
+          "attempts": 2143,
+          "episodes": 24
+        },
+        "rtdeepiot": {
+          "done": 646,
+          "requests": 647,
+          "bytes": 7552329.958333333,
+          "loss": 0.32672469590345,
+          "attempts": 2117,
+          "episodes": 24
+        },
+        "cp_sat": {
+          "done": 645,
+          "requests": 647,
+          "bytes": 7609544,
+          "loss": 0.32991576078862844,
+          "attempts": 2137,
+          "episodes": 24
+        }
+      },
+      "paired": {
+        "edf": {
+          "pairs": 24,
+          "done": 2,
+          "bytes": -1316719.7916666667,
+          "loss": -0.004388343684743362,
+          "coverage": 0.002976190476190476,
+          "ci": {
+            "coverage": [
+              0.0,
+              0.007440476190476189
+            ],
+            "bytes": [
+              -1411499.4177083333,
+              -1224127.9479166667
+            ],
+            "loss": [
+              -0.012524675385531913,
+              0.0012287502317304847
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943321,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1222695,
+              "loss": 0.0016761099612356833
+            },
+            {
+              "seed": 943322,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1528723,
+              "loss": 0.002714105560500002
+            },
+            {
+              "seed": 943323,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 1,
+              "coverage": 0.03571428571428571,
+              "bytes": -1239857,
+              "loss": -0.06375301824617224
+            },
+            {
+              "seed": 943324,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1289478,
+              "loss": 0.001598560048744646
+            },
+            {
+              "seed": 943325,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1195229,
+              "loss": 0.0017520009379407009
+            },
+            {
+              "seed": 943326,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1754484,
+              "loss": 0.0014452017291466945
+            },
+            {
+              "seed": 943327,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1624863,
+              "loss": 0.0
+            },
+            {
+              "seed": 943328,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1406578,
+              "loss": 0.0011251655226314772
+            },
+            {
+              "seed": 943329,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1343638,
+              "loss": 0.0
+            },
+            {
+              "seed": 943330,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1456549,
+              "loss": 0.0
+            },
+            {
+              "seed": 943331,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 1,
+              "coverage": 0.03571428571428571,
+              "bytes": -1174954,
+              "loss": -0.06496905820501847
+            },
+            {
+              "seed": 943332,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -990146,
+              "loss": 0.0
+            },
+            {
+              "seed": 943421,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -994618,
+              "loss": 0.0
+            },
+            {
+              "seed": 943422,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1483019,
+              "loss": 0.0
+            },
+            {
+              "seed": 943423,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1339288,
+              "loss": 0.0
+            },
+            {
+              "seed": 943424,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1300002,
+              "loss": 0.0
+            },
+            {
+              "seed": 943425,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1270761,
+              "loss": 0.0016035347865558935
+            },
+            {
+              "seed": 943426,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1141470,
+              "loss": 0.004487902511510322
+            },
+            {
+              "seed": 943427,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1078802,
+              "loss": 0.0012687065769387829
+            },
+            {
+              "seed": 943428,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -803589,
+              "loss": 0.0014207515237901203
+            },
+            {
+              "seed": 943429,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1119034,
+              "loss": 0.0
+            },
+            {
+              "seed": 943430,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1550408,
+              "loss": 0.0
+            },
+            {
+              "seed": 943431,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1584940,
+              "loss": 0.0027504949896319797
+            },
+            {
+              "seed": 943432,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1708150,
+              "loss": 0.0015592938687237212
+            }
+          ]
+        },
+        "rtdeepiot": {
+          "pairs": 24,
+          "done": 1,
+          "bytes": -1223931.7083333333,
+          "loss": -0.0011187300461817952,
+          "coverage": 0.001488095238095238,
+          "ci": {
+            "coverage": [
+              0.0,
+              0.004464285714285714
+            ],
+            "bytes": [
+              -1326156.6635416665,
+              -1123651.8791666667
+            ],
+            "loss": [
+              -0.006785194442986925,
+              0.002110274046735205
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943321,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1187942,
+              "loss": 0.0016761099612356833
+            },
+            {
+              "seed": 943322,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1562002,
+              "loss": 0.002714105560500002
+            },
+            {
+              "seed": 943323,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1297175,
+              "loss": 0.003904067091448804
+            },
+            {
+              "seed": 943324,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1053558,
+              "loss": 0.003639661498877955
+            },
+            {
+              "seed": 943325,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -919405,
+              "loss": 0.0017520009379407009
+            },
+            {
+              "seed": 943326,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1534207,
+              "loss": 0.0016566830352071626
+            },
+            {
+              "seed": 943327,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1381548,
+              "loss": 0.0
+            },
+            {
+              "seed": 943328,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1186162,
+              "loss": 0.0011251655226314772
+            },
+            {
+              "seed": 943329,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1193093,
+              "loss": 0.0
+            },
+            {
+              "seed": 943330,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1372484,
+              "loss": 0.0
+            },
+            {
+              "seed": 943331,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 1,
+              "coverage": 0.03571428571428571,
+              "bytes": -1206417,
+              "loss": -0.062865873183653
+            },
+            {
+              "seed": 943332,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1067331,
+              "loss": 0.0
+            },
+            {
+              "seed": 943421,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -796265,
+              "loss": 0.0
+            },
+            {
+              "seed": 943422,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1652628,
+              "loss": 0.0
+            },
+            {
+              "seed": 943423,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -757103,
+              "loss": 0.0
+            },
+            {
+              "seed": 943424,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1300002,
+              "loss": 0.0
+            },
+            {
+              "seed": 943425,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1274700,
+              "loss": 0.003171915035691364
+            },
+            {
+              "seed": 943426,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1109097,
+              "loss": 0.006366427205596936
+            },
+            {
+              "seed": 943427,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1101184,
+              "loss": 0.0014452729136035791
+            },
+            {
+              "seed": 943428,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -729024,
+              "loss": 0.0014207515237901203
+            },
+            {
+              "seed": 943429,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1268421,
+              "loss": 0.003552010444564657
+            },
+            {
+              "seed": 943430,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1334069,
+              "loss": 0.0
+            },
+            {
+              "seed": 943431,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1360904,
+              "loss": 0.0
+            },
+            {
+              "seed": 943432,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1729640,
+              "loss": 0.0035921813442014727
+            }
+          ]
+        },
+        "cp_sat": {
+          "pairs": 24,
+          "done": 2,
+          "bytes": -1281145.75,
+          "loss": -0.004309794931360247,
+          "coverage": 0.003031305114638448,
+          "ci": {
+            "coverage": [
+              0.0,
+              0.0075507054673721345
+            ],
+            "bytes": [
+              -1392493.1229166666,
+              -1169948.1239583334
+            ],
+            "loss": [
+              -0.013388297522593594,
+              0.0021084125354971527
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943321,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1188660,
+              "loss": 0.0
+            },
+            {
+              "seed": 943322,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1716017,
+              "loss": 0.002714105560500002
+            },
+            {
+              "seed": 943323,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1336167,
+              "loss": 0.0020334749590406043
+            },
+            {
+              "seed": 943324,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1176863,
+              "loss": 0.0020411014501332536
+            },
+            {
+              "seed": 943325,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1049623,
+              "loss": 0.001795007029280704
+            },
+            {
+              "seed": 943326,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1649898,
+              "loss": 0.003075299541283938
+            },
+            {
+              "seed": 943327,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1276253,
+              "loss": 0.0
+            },
+            {
+              "seed": 943328,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1532931,
+              "loss": 0.0011251655226314772
+            },
+            {
+              "seed": 943329,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 1,
+              "coverage": 0.037037037037037035,
+              "bytes": -1355098,
+              "loss": -0.07861333337314519
+            },
+            {
+              "seed": 943330,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1450457,
+              "loss": 0.002113824262049424
+            },
+            {
+              "seed": 943331,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 1,
+              "coverage": 0.03571428571428571,
+              "bytes": -1117529,
+              "loss": -0.06628450296031524
+            },
+            {
+              "seed": 943332,
+              "scenario": "stationary",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1127147,
+              "loss": 0.0
+            },
+            {
+              "seed": 943421,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -631759,
+              "loss": 0.0013985081948718059
+            },
+            {
+              "seed": 943422,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1500969,
+              "loss": 0.0
+            },
+            {
+              "seed": 943423,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1071701,
+              "loss": 0.0
+            },
+            {
+              "seed": 943424,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1445954,
+              "loss": 0.0017947405364297508
+            },
+            {
+              "seed": 943425,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1130898,
+              "loss": 0.00414954210794044
+            },
+            {
+              "seed": 943426,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1186616,
+              "loss": 0.0076922615878551315
+            },
+            {
+              "seed": 943427,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -806477,
+              "loss": 0.0019466547735257356
+            },
+            {
+              "seed": 943428,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -951685,
+              "loss": 0.0014207515237901203
+            },
+            {
+              "seed": 943429,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1135193,
+              "loss": 0.0020412915136061027
+            },
+            {
+              "seed": 943430,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1500475,
+              "loss": 0.002404191369332065
+            },
+            {
+              "seed": 943431,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1775677,
+              "loss": 0.0
+            },
+            {
+              "seed": 943432,
+              "scenario": "shift",
+              "budget": 8000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1633451,
+              "loss": 0.0037168380485439467
+            }
+          ]
+        }
+      }
+    },
+    "replay_12000000": {
+      "summary": {
+        "exact_pd": {
+          "done": 651,
+          "requests": 651,
+          "bytes": 9917703.083333334,
+          "loss": 0.3229817593131489,
+          "attempts": 2103,
+          "episodes": 24
+        },
+        "edf": {
+          "done": 651,
+          "requests": 651,
+          "bytes": 11353736.791666666,
+          "loss": 0.3207901329141712,
+          "attempts": 2505,
+          "episodes": 24
+        },
+        "rtdeepiot": {
+          "done": 651,
+          "requests": 651,
+          "bytes": 11428852.708333334,
+          "loss": 0.3185917284513179,
+          "attempts": 2483,
+          "episodes": 24
+        },
+        "cp_sat": {
+          "done": 650,
+          "requests": 651,
+          "bytes": 11427582.458333334,
+          "loss": 0.32053218012975254,
+          "attempts": 2511,
+          "episodes": 24
+        }
+      },
+      "paired": {
+        "edf": {
+          "pairs": 24,
+          "done": 0,
+          "bytes": -1436033.7083333333,
+          "loss": 0.0021916263989776676,
+          "coverage": 0.0,
+          "ci": {
+            "coverage": [
+              0.0,
+              0.0
+            ],
+            "bytes": [
+              -1549840.4291666667,
+              -1314833.8739583334
+            ],
+            "loss": [
+              0.0013196149840216053,
+              0.003122825746036468
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943341,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1243393,
+              "loss": -0.0004890426430785855
+            },
+            {
+              "seed": 943342,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1406424,
+              "loss": 0.003063083734030969
+            },
+            {
+              "seed": 943343,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1210836,
+              "loss": 0.007413432117769125
+            },
+            {
+              "seed": 943344,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1689261,
+              "loss": 0.0008364526662379967
+            },
+            {
+              "seed": 943345,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1617379,
+              "loss": -0.00024444252381555787
+            },
+            {
+              "seed": 943346,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1659593,
+              "loss": 0.0006297252176370449
+            },
+            {
+              "seed": 943347,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -898595,
+              "loss": 0.0009588348859561613
+            },
+            {
+              "seed": 943348,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1533657,
+              "loss": 0.006260240440842335
+            },
+            {
+              "seed": 943349,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1414911,
+              "loss": -0.0007894166333518582
+            },
+            {
+              "seed": 943350,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1774778,
+              "loss": -0.0018113069318038688
+            },
+            {
+              "seed": 943351,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1955072,
+              "loss": 0.0003303866806879663
+            },
+            {
+              "seed": 943352,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1262387,
+              "loss": 0.004856643003005701
+            },
+            {
+              "seed": 943441,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1072067,
+              "loss": -0.0008222035043203291
+            },
+            {
+              "seed": 943442,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1761936,
+              "loss": 0.004248837242026016
+            },
+            {
+              "seed": 943443,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1217220,
+              "loss": 0.0030356923673727776
+            },
+            {
+              "seed": 943444,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1885393,
+              "loss": 0.002953704705014326
+            },
+            {
+              "seed": 943445,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1599739,
+              "loss": 0.004005001214158033
+            },
+            {
+              "seed": 943446,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1586617,
+              "loss": 0.00272265177391795
+            },
+            {
+              "seed": 943447,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1421318,
+              "loss": 0.0
+            },
+            {
+              "seed": 943448,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1255384,
+              "loss": 0.0031763120129554845
+            },
+            {
+              "seed": 943449,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1419786,
+              "loss": 0.003231425374107866
+            },
+            {
+              "seed": 943450,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1444634,
+              "loss": 0.0030258140821997626
+            },
+            {
+              "seed": 943451,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -646303,
+              "loss": 0.002121592556965479
+            },
+            {
+              "seed": 943452,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1488126,
+              "loss": 0.003885615736949233
+            }
+          ]
+        },
+        "rtdeepiot": {
+          "pairs": 24,
+          "done": 0,
+          "bytes": -1511149.625,
+          "loss": 0.004390030861830985,
+          "coverage": 0.0,
+          "ci": {
+            "coverage": [
+              0.0,
+              0.0
+            ],
+            "bytes": [
+              -1636083.183333333,
+              -1381364.069791667
+            ],
+            "loss": [
+              0.003209200660672752,
+              0.005666109776708512
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943341,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1612294,
+              "loss": 0.011941044287100244
+            },
+            {
+              "seed": 943342,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1494309,
+              "loss": 0.004036315844148375
+            },
+            {
+              "seed": 943343,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1207853,
+              "loss": 0.007413432117769125
+            },
+            {
+              "seed": 943344,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1649627,
+              "loss": 0.0056029087408822065
+            },
+            {
+              "seed": 943345,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1843337,
+              "loss": 0.0051805608352676336
+            },
+            {
+              "seed": 943346,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1418070,
+              "loss": 0.0024218312063982728
+            },
+            {
+              "seed": 943347,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -813433,
+              "loss": 0.0016921437922164384
+            },
+            {
+              "seed": 943348,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1728294,
+              "loss": 0.003276641589010254
+            },
+            {
+              "seed": 943349,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1351408,
+              "loss": 0.0006729331581004638
+            },
+            {
+              "seed": 943350,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1699782,
+              "loss": 0.0008834034788580691
+            },
+            {
+              "seed": 943351,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -2028552,
+              "loss": 0.0006569467938917217
+            },
+            {
+              "seed": 943352,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1495892,
+              "loss": 0.00952145280996014
+            },
+            {
+              "seed": 943441,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1292337,
+              "loss": 0.0009813171551167899
+            },
+            {
+              "seed": 943442,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1725755,
+              "loss": 0.0065322902387228154
+            },
+            {
+              "seed": 943443,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1148910,
+              "loss": 0.005556535214072622
+            },
+            {
+              "seed": 943444,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -2222698,
+              "loss": 0.006791537905830147
+            },
+            {
+              "seed": 943445,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1656969,
+              "loss": 0.004645306091611234
+            },
+            {
+              "seed": 943446,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1679991,
+              "loss": 0.003033393993747635
+            },
+            {
+              "seed": 943447,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1601405,
+              "loss": 0.00574060291195283
+            },
+            {
+              "seed": 943448,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1211156,
+              "loss": 0.0004034009671921579
+            },
+            {
+              "seed": 943449,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1420032,
+              "loss": 0.0021046292605905736
+            },
+            {
+              "seed": 943450,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1586190,
+              "loss": 0.004590210237728043
+            },
+            {
+              "seed": 943451,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -825505,
+              "loss": 0.0020030416725412836
+            },
+            {
+              "seed": 943452,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1553792,
+              "loss": 0.009678860381234555
+            }
+          ]
+        },
+        "cp_sat": {
+          "pairs": 24,
+          "done": 1,
+          "bytes": -1509879.375,
+          "loss": 0.0024495791833963124,
+          "coverage": 0.001488095238095238,
+          "ci": {
+            "coverage": [
+              0.0,
+              0.004464285714285714
+            ],
+            "bytes": [
+              -1644684.2052083334,
+              -1372221.6760416667
+            ],
+            "loss": [
+              -0.0036616558063071983,
+              0.006182236598700083
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 943341,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1723549,
+              "loss": 0.007160769860539928
+            },
+            {
+              "seed": 943342,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 1,
+              "coverage": 0.03571428571428571,
+              "bytes": -1226239,
+              "loss": -0.06114674465617953
+            },
+            {
+              "seed": 943343,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1114870,
+              "loss": 0.012104038854753474
+            },
+            {
+              "seed": 943344,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1280825,
+              "loss": 0.005222795250102108
+            },
+            {
+              "seed": 943345,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1853702,
+              "loss": 0.006058177646351415
+            },
+            {
+              "seed": 943346,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1492725,
+              "loss": 0.00628226605547294
+            },
+            {
+              "seed": 943347,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -868066,
+              "loss": 0.0011473667054234804
+            },
+            {
+              "seed": 943348,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1666372,
+              "loss": 0.002545245946417418
+            },
+            {
+              "seed": 943349,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1367446,
+              "loss": -0.0012737784834161991
+            },
+            {
+              "seed": 943350,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1765911,
+              "loss": 0.005225809085627919
+            },
+            {
+              "seed": 943351,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -2205577,
+              "loss": 0.003351002575506412
+            },
+            {
+              "seed": 943352,
+              "scenario": "stationary",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1570618,
+              "loss": 0.007580308818191717
+            },
+            {
+              "seed": 943441,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1282801,
+              "loss": 0.0006203306805029896
+            },
+            {
+              "seed": 943442,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1602591,
+              "loss": 0.009851489274548209
+            },
+            {
+              "seed": 943443,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1530530,
+              "loss": 0.002722459318992343
+            },
+            {
+              "seed": 943444,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -2255073,
+              "loss": 0.006649925899456621
+            },
+            {
+              "seed": 943445,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1581539,
+              "loss": 0.002253788322387207
+            },
+            {
+              "seed": 943446,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1644170,
+              "loss": 0.007472505537131635
+            },
+            {
+              "seed": 943447,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1515795,
+              "loss": 0.006559728516809082
+            },
+            {
+              "seed": 943448,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1347601,
+              "loss": 0.00529100529708143
+            },
+            {
+              "seed": 943449,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1346988,
+              "loss": 0.008335639734020572
+            },
+            {
+              "seed": 943450,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1762101,
+              "loss": 0.004389911733751362
+            },
+            {
+              "seed": 943451,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -747075,
+              "loss": 0.0008959594192896048
+            },
+            {
+              "seed": 943452,
+              "scenario": "shift",
+              "budget": 12000000,
+              "done": 0,
+              "coverage": 0.0,
+              "bytes": -1484941,
+              "loss": 0.009489899008749358
+            }
+          ]
+        }
+      }
+    }
+  },
+  "attribution": {
+    "summary": {
+      "exact_pd": {
+        "done": 634,
+        "requests": 644,
+        "bytes": 5099659.666666667,
+        "loss": 0.35231106610851937,
+        "attempts": 1649,
+        "episodes": 24
+      },
+      "independent": {
+        "done": 616,
+        "requests": 644,
+        "bytes": 5257294.5,
+        "loss": 0.4061125204851559,
+        "attempts": 1700,
+        "episodes": 24
+      }
+    },
+    "paired": {
+      "pairs": 24,
+      "done": 18,
+      "bytes": -157634.83333333334,
+      "loss": -0.05380145437663651,
+      "coverage": 0.026864073559475857,
+      "ci": {
+        "coverage": [
+          0.006172839506172839,
+          0.05111451447658344
+        ],
+        "bytes": [
+          -275377.7708333333,
+          -46407.46875
+        ],
+        "loss": [
+          -0.10531881753467756,
+          -0.01234496555457052
+        ]
+      },
+      "per_seed": [
+        {
+          "seed": 943301,
+          "scenario": "stationary",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": -73424,
+          "loss": 0.0
+        },
+        {
+          "seed": 943302,
+          "scenario": "stationary",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": -849,
+          "loss": 0.0
+        },
+        {
+          "seed": 943303,
+          "scenario": "stationary",
+          "budget": 6000000,
+          "done": 4,
+          "coverage": 0.14814814814814814,
+          "bytes": -595073,
+          "loss": -0.3173665601962292
+        },
+        {
+          "seed": 943304,
+          "scenario": "stationary",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": -146811,
+          "loss": 0.0
+        },
+        {
+          "seed": 943305,
+          "scenario": "stationary",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": -146807,
+          "loss": 0.0
+        },
+        {
+          "seed": 943306,
+          "scenario": "stationary",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": -71798,
+          "loss": 0.0
+        },
+        {
+          "seed": 943307,
+          "scenario": "stationary",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": 296027,
+          "loss": 0.0
+        },
+        {
+          "seed": 943308,
+          "scenario": "stationary",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": -818318,
+          "loss": 0.0
+        },
+        {
+          "seed": 943309,
+          "scenario": "stationary",
+          "budget": 6000000,
+          "done": 1,
+          "coverage": 0.038461538461538464,
+          "bytes": -888582,
+          "loss": -0.06795556003202519
+        },
+        {
+          "seed": 943310,
+          "scenario": "stationary",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": -75718,
+          "loss": 0.0
+        },
+        {
+          "seed": 943311,
+          "scenario": "stationary",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": 229221,
+          "loss": 0.0
+        },
+        {
+          "seed": 943312,
+          "scenario": "stationary",
+          "budget": 6000000,
+          "done": 4,
+          "coverage": 0.14285714285714285,
+          "bytes": -444092,
+          "loss": -0.25459835484913546
+        },
+        {
+          "seed": 943401,
+          "scenario": "shift",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": 76289,
+          "loss": 0.0
+        },
+        {
+          "seed": 943402,
+          "scenario": "shift",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": -77009,
+          "loss": 0.0
+        },
+        {
+          "seed": 943403,
+          "scenario": "shift",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": -74026,
+          "loss": 0.0
+        },
+        {
+          "seed": 943404,
+          "scenario": "shift",
+          "budget": 6000000,
+          "done": 4,
+          "coverage": 0.14285714285714285,
+          "bytes": -75910,
+          "loss": -0.30887998573780406
+        },
+        {
+          "seed": 943405,
+          "scenario": "shift",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": 182,
+          "loss": 0.0
+        },
+        {
+          "seed": 943406,
+          "scenario": "shift",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": 74566,
+          "loss": 0.01313737078573407
+        },
+        {
+          "seed": 943407,
+          "scenario": "shift",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": 0,
+          "loss": 0.0
+        },
+        {
+          "seed": 943408,
+          "scenario": "shift",
+          "budget": 6000000,
+          "done": 5,
+          "coverage": 0.1724137931034483,
+          "bytes": -8114,
+          "loss": -0.3555718150098165
+        },
+        {
+          "seed": 943409,
+          "scenario": "shift",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": -74527,
+          "loss": 0.0
+        },
+        {
+          "seed": 943410,
+          "scenario": "shift",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": -446631,
+          "loss": 0.0
+        },
+        {
+          "seed": 943411,
+          "scenario": "shift",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": -514458,
+          "loss": 0.0
+        },
+        {
+          "seed": 943412,
+          "scenario": "shift",
+          "budget": 6000000,
+          "done": 0,
+          "coverage": 0.0,
+          "bytes": 72626,
+          "loss": 0.0
+        }
+      ]
+    }
+  }
+}

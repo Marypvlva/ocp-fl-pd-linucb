@@ -167,6 +167,9 @@ def serve(spec, out=sys.stdout, stdin=sys.stdin):
                             raise ValueError('Invalid controlled compute delay')
                         if hasattr(server.service,'compute_delay_s'):
                             server.service.compute_delay_s=compute_delay
+                        task_ack = {}
+                        if 'submodel_task' in body:
+                            task_ack['task_sha256'] = server.service.configure(body['submodel_task'])
                         duration=body.get('silent_for',0.)
                         if type(duration) not in (int,float) or not 0<=duration<=5:
                             raise ValueError('Invalid temporary outage duration')
@@ -181,7 +184,7 @@ def serve(spec, out=sys.stdout, stdin=sys.stdin):
                             timer=threading.Timer(duration,restore_gate)
                             server._ba_silence_timer=timer
                             timer.daemon=True;timer.start()
-                        emit(dict(seq=command['seq'],ba_ready=True))
+                        emit(dict(seq=command['seq'],ba_ready=True,**task_ack))
                     except Exception as exc:
                         emit(dict(seq=command.get('seq'),error=repr(exc)))
                 else:
