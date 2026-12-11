@@ -1,0 +1,16 @@
+{
+  "base": "28469043a94cf9d2edcd5ee20863e90e849a7286",
+  "historical_base": "f6e48c31325245c35eeeedea63de12a994360952",
+  "horizon": 64,
+  "budgets": [1900000, 3000000, 4700000],
+  "modes": ["moderate", "bursty"],
+  "calibration": {"seeds": [994001, 994002, 994003, 994004], "protocol": "exogenous randomly assigned width, no policy access, budget 22000000"},
+  "tuning": {"first_seed": 994021, "paths_per_cell": 2, "candidates_per_family": 2, "model": "paired calibrated TCP outcome reservoir, exogenous burst state"},
+  "tcp_validation": {"first_seed": 994101, "paths_per_cell": 2, "workers": 4},
+  "virtual_validation": {"first_seed": 994201, "paths_per_cell": 4, "workers": [4, 8, 12]},
+  "primary_metric": "trace-mean fraction of requests with verified result by deadline",
+  "secondary_metrics": ["paired held-out log loss", "charged bytes", "attempts and rejects by cause", "planner time and peak Python memory"],
+  "configuration_selection": "Each family gets two frozen variants. Rank by across-trace completion fraction; within 1 percentage point of the best choose smaller log loss, then bytes. Choose a single architecture among new families and earlier variants using tuning only.",
+  "inference": {"paired_bootstrap": 10000, "seed": 10580, "strata": ["budget", "mode"], "uncertainty": "95 percent descriptive intervals and Holm correction for all final primary comparator contrasts"},
+  "resources": "The original 4-worker OCP and TCP verification. Scaling above 4 workers means virtual replica groups, no change to receipt compatibility."
+}
