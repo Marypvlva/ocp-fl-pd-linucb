@@ -1,10 +1,12 @@
 import unittest
+from threading import Event, Thread
 
 import numpy as np
 
+from adaptive_planning.node import Gate
 from adaptive_planning.resilient_tasks.channel import Channel
 from adaptive_planning.resilient_tasks.planning import StateLimit, Window
-from adaptive_planning.resilient_tasks.policy import ResilientScheduler
+from adaptive_planning.resilient_tasks.policy import ResilientScheduler, VARIANTS
 from adaptive_planning.resilient_tasks.runner import parameters
 from adaptive_planning.resilient_tasks.scenario import Network
 from adaptive_planning.verified_tasks.policy import Choice
@@ -39,6 +41,33 @@ class WindowTest(unittest.TestCase):
         self.assertEqual(window.evaluate(((1, 1),), [None]), [0.])
 
 
+class GateTest(unittest.TestCase):
+    def test_idle_listener_yields_to_control(self):
+        gate = Gate(('127.0.0.1', 0))
+        stop, switched = Event(), Event()
+
+        def listen():
+            while not stop.is_set():
+                gate.accept()
+
+        def change():
+            gate.set('silent')
+            switched.set()
+
+        listener = Thread(target=listen)
+        command = Thread(target=change)
+        listener.start()
+        command.start()
+        try:
+            self.assertTrue(switched.wait(2.))
+            self.assertEqual(gate.mode, 'silent')
+        finally:
+            stop.set()
+            listener.join()
+            command.join()
+            gate.close()
+
+
 class ReserveTest(unittest.TestCase):
     def setUp(self):
         self.calibration, self.setup = parameters()
@@ -64,6 +93,28 @@ class ReserveTest(unittest.TestCase):
         model.observe(128, 2, (0, 1), False, 10_000, 1.8, False)
         self.assertFalse(np.array_equal(before, model.gram[128]))
         self.assertGreater(model.delay[0], .65)
+
+    def test_matched_pacing_control_keeps_floor_and_episode_limit(self):
+        queue = ResilientScheduler(10_000_000, self.calibration, self.setup, VARIANTS['fixed'], common_pacing=True)
+        base = Choice(0, 128, None, 'base')
+        extra = Choice(0, 256, None, 'extra')
+        self.assertEqual(queue.cap(1, base), queue.prefix(1))
+        self.assertEqual(queue.cap(1, extra), queue.prefix(1))
+        self.assertEqual(queue.cap(144, base), queue.budgets['base'])
+        self.assertEqual(queue.cap(144, extra), queue.budgets['extra'])
+
+    def test_causally_identical_prefix_reproduces_adaptive_decisions(self):
+        left, right = (ResilientScheduler(4_000_000, self.calibration, self.setup) for _ in range(2))
+        request = Request(0, 0, 1, 15, 72, 1)
+        for slot in (1, 2, 3):
+            roster = ((0, 1), (0, 2), (0, 3))[slot-1]
+            for queue in (left, right):
+                queue.begin(slot, [request] if slot == 1 else [])
+            a, b = [queue.choose(slot, 0, roster) for queue in (left, right)]
+            self.assertEqual(a, b)
+            for queue in (left, right):
+                queue.settle_observed(a, 0, roster, False, 12_000 if a else 0, False, None, 1.8 if a else 0.)
+            self.assertEqual(left.price, right.price)
 
     def test_impairments_are_persistent_and_policy_independent(self):
         first, second = Network(500, 1, True), Network(500, 1, True)

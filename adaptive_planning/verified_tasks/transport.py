@@ -37,7 +37,7 @@ class PacedLedger(Ledger):
 
 
 @contextmanager
-def live(directory, authority, catalogue, budget, state):
+def live(directory, authority, catalogue, budget, state, *, management_timeout=10.):
     if (directory/'budget.sqlite').exists():
         raise ValueError(f'Preserve clustered evidence at {directory}')
     directory.mkdir(parents=True, exist_ok=True)
@@ -52,7 +52,7 @@ def live(directory, authority, catalogue, budget, state):
     spec = dict(url=url, ca=ca, keys={r: k.hex() for r, k in keys.items()}, source_hashes=sources(), submodel=True)
     cluster = ba_transport.BACluster(catalogue.packed, hidden=384, rpc_timeout=3., selection_authority=authority,
                                      placement=load_placement('local', 4), physical_faults=False,
-                                     ba_control=spec, startup_timeout=120)
+                                     ba_control=spec, startup_timeout=120, control_timeout=management_timeout)
     client = ControlClient(url=url, owner='coordinator', key=keys['coordinator'].hex(),
                            ca=ca, timeout=3., pool_size=4, attempts=2)
     try:

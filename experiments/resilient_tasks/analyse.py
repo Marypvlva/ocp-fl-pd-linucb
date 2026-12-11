@@ -11,7 +11,6 @@ from statistics import mean
 
 import numpy as np
 
-from adaptive_planning.ba_experiment import dump
 from adaptive_planning.verified_tasks.decks import canonical_hash
 
 
@@ -39,7 +38,12 @@ def row_summary(rows):
 
 
 def compare(rows, candidate, baseline, sample_rng):
-    grouped = divided(rows, lambda r: (r['budget'], r['workers'], r['shift']))
+    relevant = [r for r in rows if r['policy'] in (candidate, baseline)]
+    grouped = divided(relevant, lambda r: (r['budget'], r['workers'], r['shift']))
+    if any(len(part) < 4 for part in grouped.values()):
+        # Supplementary pairs have one trace per regime and cell. Resample
+        # the two regimes together rather than producing a degenerate CI.
+        grouped = divided(relevant, lambda r: (r['budget'], r['workers']))
     data = []
     for _, values in sorted(grouped.items()):
         left = {r['seed']: r for r in values if r['policy'] == candidate}
@@ -109,6 +113,10 @@ def main():
         groups[str(key)] = cases
     for key, cases in divided(rows, lambda r: (r['budget'], r['workers'])).items():
         groups[f'{key[0]}_{key[1]}'] = cases
+    for key, cases in divided(rows, lambda r: r['workers']).items():
+        groups[f'workers_{key}'] = cases
+    for key, cases in divided(rows, lambda r: r['shift']).items():
+        groups['shift' if key else 'bursty'] = cases
     effects = {}
     for key, cases in groups.items():
         by_policy = divided(cases, lambda r: r['policy'])
@@ -118,8 +126,11 @@ def main():
     raw = []
     for r in tcp_rows:
         path = state/'tcp'/f"{r['seed']}_{r['policy']}"/'rounds.jsonl'
-        for line in path.read_text().splitlines():
-            record = json.loads(line)
+        reports = [json.loads(line) for line in path.read_text().splitlines()]
+        if (len(reports) != r['decisions'] or sum(q['bytes'] for q in reports) != r['bytes'] or
+                r['ledger']['limit'] != r['budget'] or r['ledger']['spent'] != r['bytes'] or r['ledger']['reserved']):
+            raise ValueError(f'Additional ledger reconciliation failed at {path}')
+        for record in reports:
             raw.append(dict(seed=r['seed'], policy=r['policy'], **{k: record[k] for k in (
                 'slot', 'context', 'roster', 'prefix_cap', 'choice', 'price', 'outage', 'accepted', 'bytes',
                 'censored', 'elapsed_s')}, digest=record.get('digest')))
@@ -150,10 +161,32 @@ def main():
     point_effects = dict(summary={m: row_summary(rs) for m, rs in point.items()},
                          comparison={m: compare(confirm_rows, 'no_bonus', m, rng) for m in point if m != 'no_bonus'},
                          margin_pp=confirmation['noninferiority_margin_pp'])
-    dump(output/'effects.json', dict(selection=selected, validation=effects, scale=scale_report(scale),
-                                    channel=channel_effects, confirmation=point_effects, tcp=tcp_rows, signature=sig))
+    pooled = read(state/'pooling.json')
+    pooled_rows = pooled['rows']
+    if len(pooled_rows) != 36*len(pooled['methods']):
+        raise ValueError('Pooling confirmation is incomplete')
+    tuning = read(state/'tuning.json')['rows']
+    cohorts = [{r['seed'] for r in panel} for panel in (tuning, rows, tcp_rows, channel_rows, confirm_rows, pooled_rows)]
+    if len(set.union(*cohorts)) != sum(map(len, cohorts)):
+        raise ValueError('The experiment panels reused a trace seed')
+    if any(not (0 <= r['bytes'] <= r['budget'] and 0 <= r['done'] <= r['requests'])
+           for panel in (tuning, rows, channel_rows, fixed_rows, confirm_rows, pooled_rows) for r in panel):
+        raise ValueError('A virtual evaluation violated the resource or outcome bound')
+    by_pooling = divided(pooled_rows, lambda r: r['policy'])
+    pool_effects = dict(summary={m: row_summary(rs) for m, rs in by_pooling.items()},
+                        comparison={m: compare(pooled_rows, 'pooled_point', m, rng)
+                                    for m in by_pooling if m != 'pooled_point'},
+                        margin_pp=pooled['noninferiority_margin_pp'])
+    report = dict(selection=selected, validation=effects, scale=scale_report(scale),
+                  channel=channel_effects, confirmation=point_effects, pooling=pool_effects,
+                  tcp=tcp_rows, signature=sig,
+                  virtual_failure_rate=mean(r['base_potential_reject_fraction'] for r in rows
+                                            if r['policy'] == candidate))
+    serial = json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2)+'\n'
+    (output/'effects.json.gz').write_bytes(gzip.compress(serial.encode(), mtime=0))
     for name, entries in [('validation', rows), ('scale', scale), ('tcp-slots', raw),
-                          ('channel', equal_pacing), ('confirm', confirm_rows), ('tuning', read(state/'tuning.json')['rows'])]:
+                          ('channel', equal_pacing), ('confirm', confirm_rows), ('pooling', pooled_rows),
+                          ('tuning', tuning)]:
         if entries:
             (output/f'{name}.csv.gz').write_bytes(gzip.compress(csv_data(entries), mtime=0))
 

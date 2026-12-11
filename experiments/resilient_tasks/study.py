@@ -85,7 +85,7 @@ def main():
         methods = tuple(args.methods or REPLAY)
     else:
         methods = tuple(args.methods or (*REPLAY, *COMPARATORS))
-    if len(set(methods)) != len(methods) or set(methods)-set(COMPARATORS)-set(configs):
+    if len(set(methods)) != len(methods) or set(methods)-set(COMPARATORS)-set(configs)-{'pooled_point'}:
         parser.error('Unknown or repeated method')
     if args.stage == 'tcp':
         for block in blocks:

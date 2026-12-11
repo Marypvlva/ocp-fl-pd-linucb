@@ -27,10 +27,16 @@ python -m experiments.resilient_tasks.study validation --usps-dir work/usps --st
 python -m experiments.resilient_tasks.channel_study --usps-dir work/usps --output work/resilience/channel.json
 python -m experiments.resilient_tasks.channel_study --fixed-only --usps-dir work/usps --output work/resilience/fixed_same_prefix.json
 python -m experiments.resilient_tasks.confirm --usps-dir work/usps --output work/resilience/confirm.json
+python -m experiments.resilient_tasks.pooling --usps-dir work/usps --output work/resilience/pooling.json
 python -m experiments.resilient_tasks.scale --output work/resilience/scale.json
 ADAPTIVE_CLOCK=wall python -m experiments.resilient_tasks.study tcp \
   --usps-dir work/usps --state work/resilience --methods exact_pd edf rtdeepiot cp_sat full
+ADAPTIVE_CLOCK=wall python -m experiments.resilient_tasks.study tcp \
+  --usps-dir work/usps --state work/resilience --methods no_bonus
+ADAPTIVE_CLOCK=wall python -m experiments.resilient_tasks.study tcp \
+  --usps-dir work/usps --state work/resilience --methods pooled_point
 python -m experiments.resilient_tasks.analyse --state work/resilience --output work/resilience/report
+python -m experiments.resilient_tasks.render work/resilience/report
 ADAPTIVE_CLOCK=monotonic python -m unittest discover -s tests -p test_resilient_tasks.py
 ```
 

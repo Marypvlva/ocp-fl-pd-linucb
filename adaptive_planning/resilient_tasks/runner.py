@@ -42,6 +42,8 @@ def controller(budget, calibration, setup, method, configs):
         return LegacyWindows(budget, calibration, setup)
     if method == 'fixed_same_prefix':
         return ResilientScheduler(budget, calibration, setup, configs['fixed'], common_pacing=True)
+    if method == 'pooled_point':
+        return ResilientScheduler(budget, calibration, setup, configs['no_bonus'], heterogeneous=False)
     if method in CHANNEL_TESTS:
         return ResilientScheduler(budget, calibration, setup, configs['full'], **CHANNEL_TESTS[method])
     if method in configs:
@@ -154,7 +156,9 @@ def tcp(state, block, data, methods, configs, plan_digest):
             path.rename(path.with_name(f'{path.name}.interrupted-{int(time())}'))
         scheduler = controller(budget, calibration, setup, method, configs)
         fitted, witnesses, trace, times = {}, {}, [], []
-        with live(path, authority, catalogue, budget, state) as bench, (path/'rounds.jsonl').open('w') as stream:
+        # Host-side orchestration can contend with other admitted experiments.
+        # The receipt itself keeps the original PROFILE execution deadline.
+        with live(path, authority, catalogue, budget, state, management_timeout=45.) as bench, (path/'rounds.jsonl').open('w') as stream:
             for slot in range(1, HORIZON+1):
                 context, _, world = network.slot(slot)
                 roster = tuple(sorted(authority.rosters[slot-1]))

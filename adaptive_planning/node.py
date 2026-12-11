@@ -110,12 +110,14 @@ class Gate:
         # The lock is held while waiting (<= 0.1 s), so a gate switch is
         # acknowledged only after any pending accept has returned.
         with self.lock:
-            if self.listener is not None and self.mode == "up":
+            listening = self.listener is not None and self.mode == "up"
+            if listening:
                 try:
                     return self.listener.accept()[0]
                 except (socket.timeout, OSError):
-                    return None
-        sleep(0.02)
+                    pass
+        # Give queued control commands a turn before reacquiring the lock.
+        sleep(.001 if listening else .02)
         return None
 
     def close(self):
