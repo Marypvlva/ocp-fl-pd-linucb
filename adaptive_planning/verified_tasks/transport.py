@@ -92,6 +92,7 @@ class Bench:
         result = self.cluster.run_round(model, 'F+P', selection=ticket, proof_session=scope,
                                         deadline_s=PROFILE['deadline'])
         interrupted = {r: 'up' for r, duration in world['silence_s'].items() if duration > 0.}
+        interrupted.update(dict.fromkeys(world['down_roles'], 'up'))
         if interrupted:
             self.cluster.gates(interrupted)
         stop = time.monotonic()+7.

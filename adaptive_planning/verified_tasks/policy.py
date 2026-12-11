@@ -151,11 +151,15 @@ class Scheduler(BudgetedQueue):
         unit = self.quote[BASE_WIDTH]
         capacity = [(self.allowance('base', t)-self.spent['base'])//unit for t in range(slot+1, stop+1)]
         projection = Projection(slot, roster, unfinished, capacity, BASE_WIDTH)
-        scores, _ = projection.exact(offers)
+        scores = self.project(projection, offers)
         choice = best_action(offers, scores, default)
         self.projections += 1
         self.changed_base_decisions += int(choice != default)
         return choice
+
+    @staticmethod
+    def project(projection, offers):
+        return projection.exact(offers)[0]
 
     def optional(self, slot, context, roster, active):
         room = self.allowance('extra', slot)-self.spent['extra']
