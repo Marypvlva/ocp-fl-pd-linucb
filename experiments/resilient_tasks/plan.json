@@ -1,0 +1,13 @@
+{
+  "base": "f6e48c31325245c35eeeedea63de12a994360952",
+  "unit": "paired trace",
+  "tuning": {"seeds": [983001, 983002, 983003, 983004, 983005, 983006, 983007, 983008]},
+  "validation": {"first_seed": 984001, "traces_per_cell": 8, "budgets": [4000000, 6500000, 10000000], "workers": [4, 8, 12]},
+  "tcp": {"seeds": [983101, 983102, 983103], "budgets": [4000000, 6500000, 10000000], "workers": 4},
+  "primary": "completed fraction by deadline",
+  "secondary": ["wire bytes", "held-out log loss", "failures", "decision latency"],
+  "bootstrap": {"paired": true, "seed": 9617, "replicates": 6000},
+  "selection": "Compare the full proposal and one-at-a-time removals on tuning only. Prefer simpler models when tuning favors removal. Confirm selected package and show all holdout contrasts; paired bootstrap intervals are descriptive without multiplicity adjustment.",
+  "lookahead": 4,
+  "scenarios_per_cell": ["bursty", "shift"]
+}
