@@ -1,0 +1,8 @@
+{
+  "profile": "switch",
+  "variant": 0,
+  "tuned_candidate": "switch",
+  "horizon": 64,
+  "plan_sha256": "e9c063757657751a75bb73e855d6211d4a1bef731797973f3f194e7bb086e050",
+  "probe_sha256": "a8d06d5738340772897422687c90cd2b9f53d7b0fb6d2bb59d5ebc962555119d"
+}

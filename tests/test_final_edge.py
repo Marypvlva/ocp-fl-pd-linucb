@@ -1,6 +1,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -9,9 +10,12 @@ from adaptive_planning.final_edge.scenario import HORIZON, Network, Reservoir, b
 from adaptive_planning.final_edge.study import models
 from adaptive_planning.resilient_tasks.runner import settle
 from adaptive_planning.resilient_tasks.scenario import Outcome
+from adaptive_planning.tcp_transport import ProtocolError
 from adaptive_planning.verified_tasks.decks import DeckAuthority, canonical_hash
 from adaptive_planning.verified_tasks.workload import Request
 from experiments.final_edge.fedqueue import METHOD, factory
+from experiments.final_edge.lean import METHOD as LEAN, factory as lean_factory
+from experiments.final_edge.run import job
 
 
 class ModelsTest(unittest.TestCase):
@@ -24,9 +28,9 @@ class ModelsTest(unittest.TestCase):
         self.assertAlmostEqual(Competitor.resolve_price(demand, 0), .5)
 
     def test_dispatch_family_preserves_causal_queue_and_episode_ceiling(self):
-        for method in (*FAMILIES, METHOD):
+        for method in (*FAMILIES, METHOD, LEAN):
             with self.subTest(method=method):
-                build = factory if method == METHOD else make_policy
+                build = {METHOD: factory, LEAN: lean_factory}.get(method, make_policy)
                 controller = build(1_900_000, self.calibration, self.setup, method, 0)
                 for t in range(1, HORIZON+1):
                     arrivals = [Request(0, 0, 1, 16, 128, 5)] if t == 1 else []
@@ -53,6 +57,19 @@ class ModelsTest(unittest.TestCase):
             p.write_text(f'{{"chain":{{}}, "tickets":[], "tickets_sha256":"{canonical_hash([])}"}}')
             with self.assertRaisesRegex(ValueError, 'length'):
                 DeckAuthority(p, horizon=3)
+
+    def test_transport_restarts_only_for_management_failure(self):
+        with TemporaryDirectory() as path:
+            args = ('tcp_validation', {'seed': 7}, None, Path(path), [], [], 'test')
+            with patch('experiments.final_edge.run.paired_tcp',
+                       side_effect=[ProtocolError('Role e0 failed to start'), []]) as attempt:
+                self.assertEqual(job(args), [])
+                self.assertEqual(attempt.call_count, 2)
+            with patch('experiments.final_edge.run.paired_tcp',
+                       side_effect=ProtocolError('Receipt verification failed')) as attempt:
+                with self.assertRaisesRegex(ProtocolError, 'Receipt verification'):
+                    job(args)
+                self.assertEqual(attempt.call_count, 1)
 
 
 class WorkloadTest(unittest.TestCase):

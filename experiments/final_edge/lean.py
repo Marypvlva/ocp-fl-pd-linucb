@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
+import fcntl
 import json
 from pathlib import Path
 from queue import Empty
@@ -30,13 +31,15 @@ def worker(args):
     stage, case, data, state, probes, variants, signature = args
     if stage == 'virtual_validation' or stage == 'tuning':
         return replay(case, data, probes, variants, factory=factory)
-    for retry in range(3):
-        try:
-            return paired_tcp(case, state, data, probes, variants, signature, factory=factory)
-        except (Empty, TimeoutError, OSError) as exc:
-            print(case['seed'], METHOD, 'management restart', retry, str(exc), flush=True)
-            if retry == 2:
-                raise
+    with (state/f"tcp-lean-{case['seed']}.lock").open('w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        for retry in range(3):
+            try:
+                return paired_tcp(case, state, data, probes, variants, signature, factory=factory)
+            except (Empty, TimeoutError, OSError) as exc:
+                print(case['seed'], METHOD, 'management restart', retry, str(exc), flush=True)
+                if retry == 2:
+                    raise
     raise AssertionError('Unexpected recovery state')
 
 

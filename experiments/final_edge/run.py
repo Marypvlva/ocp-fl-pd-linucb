@@ -2,9 +2,11 @@
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
+import fcntl
 import json
 from pathlib import Path
 from queue import Empty
+import re
 from statistics import mean
 
 from adaptive_planning.ba_experiment import dump, tls_material
@@ -12,6 +14,7 @@ from adaptive_planning.final_edge.policies import FAMILIES, HISTORICAL
 from adaptive_planning.final_edge.scenario import blocks
 from adaptive_planning.final_edge.study import paired_tcp, replay
 from adaptive_planning.resilient_tasks.runner import checked_data
+from adaptive_planning.tcp_transport import ProtocolError
 from adaptive_planning.verified_tasks.decks import canonical_hash
 
 
@@ -41,15 +44,24 @@ def select(rows):
 def job(args):
     stage, case, data, state, probes, policies, key = args
     if stage == 'tcp_validation':
-        for retry in range(3):
-            try:
-                return paired_tcp(case, state, data, probes, policies, key)
-            except (Empty, TimeoutError, OSError) as exc:
-                print(case['seed'], 'management restart', retry, type(exc).__name__, str(exc), flush=True)
-                if retry == 2:
-                    raise
+        with (state/f"tcp-core-{case['seed']}.lock").open('w') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            for retry in range(3):
+                try:
+                    return paired_tcp(case, state, data, probes, policies, key)
+                except (Empty, TimeoutError, OSError, ProtocolError) as exc:
+                    if isinstance(exc, ProtocolError) and not re.fullmatch(r'Role [we][0-3] failed to start', str(exc)):
+                        raise
+                    print(case['seed'], 'management restart', retry, type(exc).__name__, str(exc), flush=True)
+                    if retry == 2:
+                        raise
     if stage == 'diagnosis':
-        path = state/'tcp'/f"{case['seed']}_exact_pd"/'rounds.jsonl'
+        reference = state/'tcp'/f"{case['seed']}_fedqueue"
+        if not (reference/'summary.json').is_file():
+            reference = state/'tcp'/f"{case['seed']}_exact_pd"
+        if not (reference/'summary.json').is_file():
+            raise ValueError('Diagnosis requires an audited reference episode')
+        path = reference/'rounds.jsonl'
         rosters = [tuple(json.loads(line)['roster']) for line in path.read_text().splitlines()]
         if len(rosters) != 64:
             raise ValueError('Diagnosis requires the matching audited TCP trace')
