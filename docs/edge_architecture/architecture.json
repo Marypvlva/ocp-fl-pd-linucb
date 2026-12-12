@@ -1,0 +1,39 @@
+{
+  "policy": "lean",
+  "variant": 0,
+  "fit_selection": {
+    "point_leader": "pooled_point",
+    "selected": "lean",
+    "noninferiority_vs_leader": {
+      "lean": {
+        "coverage": true,
+        "loss": true,
+        "traffic": true,
+        "scarce": true
+      }
+    },
+    "all_directed": {
+      "lean-pooled_point": {
+        "coverage": true,
+        "loss": true,
+        "traffic": true,
+        "scarce": true
+      },
+      "lean-switch": {
+        "coverage": true,
+        "loss": true,
+        "traffic": true,
+        "scarce": true
+      },
+      "pooled_point-switch": {
+        "coverage": true,
+        "loss": true,
+        "traffic": true,
+        "scarce": true
+      }
+    }
+  },
+  "run_signature": "186d17458b361709f389cfd24d3def79e4604c4dfba0ba14cdc8a6a5369fa96c",
+  "source_fingerprint": "779cd86f5529d74761bbde576680ab7585b45660b1408f515e62a4ab09f3240f",
+  "protocol": "af25342dda7345b0f2990284caadfcdcba7b7b567132bf905ed73c5e977295c1"
+}
