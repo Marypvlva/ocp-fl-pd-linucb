@@ -67,7 +67,7 @@ def summarize(block, method, scheduler, quality, log, times):
     metrics['failed_bytes'] = sum(r['bytes'] for r in log if not r['accepted'])
     metrics['mean_attempt_s'] = mean((r['elapsed_s'] for r in log if r['choice'])) if metrics['attempts'] else 0.
     if isinstance(scheduler, ResilientScheduler):
-        metrics.update(skipped_with_offer=scheduler.skipped_with_offer, reserve_mean=scheduler.reserve_sum/HORIZON,
+        metrics.update(skipped_with_offer=scheduler.skipped_with_offer, reserve_mean=scheduler.reserve_sum/scheduler.horizon,
                        blocked_extras=scheduler.blocked_extras, fallbacks=scheduler.fallbacks,
                        exact_states=scheduler.exact_states)
     elif method == 'cp_sat':

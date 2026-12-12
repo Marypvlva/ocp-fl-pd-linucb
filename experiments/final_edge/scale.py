@@ -26,9 +26,10 @@ def interrupt(*_):
     raise Deadline()
 
 
-def make_snapshot(seed, count, budget, calibration, setup, method, variant):
+def make_snapshot(seed, count, budget, calibration, setup, method, variant, *, builder=None):
     rng = np.random.default_rng(seed)
-    builder = {METHOD:factory, LEAN:lean_factory}.get(method, make_policy)
+    if builder is None:
+        builder = {METHOD:factory, LEAN:lean_factory}.get(method, make_policy)
     scheduler = builder(budget, calibration, setup, method, variant)
     jobs = [Request(i, i % 2, 1, int(rng.integers(10, 23)), 128, seed+i) for i in range(count)]
     scheduler.begin(1, jobs)
@@ -38,12 +39,12 @@ def make_snapshot(seed, count, budget, calibration, setup, method, variant):
     return scheduler
 
 
-def measure(*args):
+def measure(*args, builder=None):
     old = signal.signal(signal.SIGALRM, interrupt)
     observations = []
     try:
         for memory in (False, True):
-            scheduler = make_snapshot(*args)
+            scheduler = make_snapshot(*args, builder=builder)
             if memory:
                 tracemalloc.start()
             signal.setitimer(signal.ITIMER_REAL, .7 if memory else .4)

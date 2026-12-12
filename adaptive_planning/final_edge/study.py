@@ -1,6 +1,6 @@
 """Fair paired execution over measured potential outcomes or real signed TCP."""
 
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 import json
 from time import perf_counter_ns, time
 
@@ -19,10 +19,24 @@ from .policies import make_policy
 from .scenario import HORIZON, LAST_RELEASE, Network, Reservoir, exposure, requests
 
 
-def models(probes):
+@dataclass(frozen=True)
+class Campaign:
+    horizon: int
+    last_release: int
+    requests: object
+    network: object
+    reservoir: object
+
+
+DEFAULT = Campaign(HORIZON, LAST_RELEASE, requests,
+                   lambda block, replicas: Network(block['seed'], block['mode'], replicas),
+                   lambda probes, block: Reservoir(probes))
+
+
+def models(probes, campaign=DEFAULT):
     historical, setup = parameters()
     calibration = dict(historical, observations=[*historical['observations'], *probes])
-    return calibration, dict(setup, horizon=HORIZON, last_release=LAST_RELEASE)
+    return calibration, dict(setup, horizon=campaign.horizon, last_release=campaign.last_release)
 
 
 def score(block, method, variant, policy, quality, log, timings):
@@ -33,19 +47,19 @@ def score(block, method, variant, policy, quality, log, timings):
     return row
 
 
-def replay(block, data, probes, policies, *, analytic=False, rosters=None, factory=make_policy):
+def replay(block, data, probes, policies, *, analytic=False, rosters=None, factory=make_policy, campaign=DEFAULT):
     seed, replicas = block['seed'], block['workers']//4
-    calibration, setup = models(probes)
-    catalogue = Catalogue(seed, requests(seed, replicas), data)
+    calibration, setup = models(probes, campaign)
+    catalogue = Catalogue(seed, campaign.requests(seed, replicas), data)
     quality = catalogue.quality_table(test=True)
     arrivals = releases(catalogue.jobs.values())
-    world = Network(seed, block['mode'], replicas)
+    world = campaign.network(block, replicas)
     surrogate = AnalyticNetwork(seed, replicas, block['mode'] == 'bursty')
     quotes = {int(w): amount for w, amount in calibration['reserve'].items()}
-    reservoir = Reservoir(probes)
-    uniforms = np.random.default_rng([seed, 772500]).random((HORIZON, len(WIDTHS)))
+    reservoir = campaign.reservoir(probes, block)
+    uniforms = np.random.default_rng([seed, 772500]).random((campaign.horizon, len(WIDTHS)))
     tape = []
-    for slot in range(1, HORIZON+1):
+    for slot in range(1, campaign.horizon+1):
         context, roster, truth = world.slot(slot)
         if rosters is not None:
             roster = rosters[slot-1]
@@ -80,16 +94,16 @@ def replay(block, data, probes, policies, *, analytic=False, rosters=None, facto
     return results
 
 
-def paired_tcp(block, state, data, probes, policies, signature, *, factory=make_policy):
+def paired_tcp(block, state, data, probes, policies, signature, *, factory=make_policy, campaign=DEFAULT):
     seed, budget = block['seed'], block['budget']
-    calibration, setup = models(probes)
+    calibration, setup = models(probes, campaign)
     deck = state/'decks'/f'{seed}.json'
     if not deck.exists():
-        generate(deck.parent, seed, horizon=HORIZON)
-    authority = DeckAuthority(deck, horizon=HORIZON)
-    catalogue = Catalogue(seed, requests(seed), data)
+        generate(deck.parent, seed, horizon=campaign.horizon)
+    authority = DeckAuthority(deck, horizon=campaign.horizon)
+    catalogue = Catalogue(seed, campaign.requests(seed), data)
     arrivals = releases(catalogue.jobs.values())
-    network = Network(seed, block['mode'])
+    network = campaign.network(block, 1)
     surrogate = AnalyticNetwork(seed, 1, block['mode'] == 'bursty')
     quotes = {int(w): amount for w, amount in calibration['reserve'].items()}
     rng = np.random.default_rng([seed, 20702])
@@ -114,7 +128,7 @@ def paired_tcp(block, state, data, probes, policies, signature, *, factory=make_
         witnesses, fitted, journal, times = {}, {}, [], []
         with live(path, authority, catalogue, budget, state, management_timeout=45.) as bench, (
             path/'rounds.jsonl').open('w') as stream:
-            for slot in range(1, HORIZON+1):
+            for slot in range(1, campaign.horizon+1):
                 context, _, truth = network.slot(slot)
                 roster = tuple(sorted(authority.rosters[slot-1]))
                 scheduler.begin(slot, arrivals[slot])
