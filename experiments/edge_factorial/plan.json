@@ -1,0 +1,20 @@
+{
+  "base": "b051746d18ef33f508ac615b125c8721ffb0f4ea",
+  "historical": ["f6e48c3", "28469043", "Monte Carlo Windows 16"],
+  "horizon": 40,
+  "budgets": [750000, 1200000, 1850000, 3000000],
+  "modes": ["stable", "sporadic", "correlated"],
+  "workers": 4,
+  "probes": {"first_seed": 997001, "traces_per_mode": 2, "allocation": "exogenous randomized width, 16 MB ceiling"},
+  "tuning": {"first_seed": 997101, "traces_per_cell": 4, "burst_scales": [1.0, 0.68], "observations": "new probe-based replay with synthetic OCP rosters, no confirmatory traces"},
+  "test": {"first_seed": 997501, "traces_per_cell": 3, "design": "36 independent signed TCP traces, all eligible policies on each trace"},
+  "replay_test": {"first_seed": 998001, "traces_per_cell": 9, "design": "independent stress check and temporal-shuffle contrast"},
+  "profiles": ["legacy16", "exact_pd", "pooled_point", "switch", "lean", "memory"],
+  "controls": ["edf", "cp_sat", "resolving", "fedcompass"],
+  "memory_eligibility": "Include memory in TCP only if leave-one-probe-trace-out Brier improves in correlated mode by at least 0.002 and tuning coverage score improves over lean by at least 0.5 pp.",
+  "tuning_rule": "Score is 60% macro-average coverage plus 40% worst reliability-mode coverage. Within 1.5 pp of best, keep validation log loss within 0.04 of best. Among those, prefer lower paid traffic. Within 3% of best traffic prefer simpler dispatcher.",
+  "simplification": {"coverage_margin_pp": -3, "per_mode_margin_pp": -6, "loss_margin": 0.06, "extra_traffic_mb": 0.05, "rule": "Optional lean comparison against Switch-PD on the unchanged independent TCP panel. If lean passes all predeclared confidence bounds and is simpler than the tuning winner, prefer lean. Keep all comparison results."},
+  "coverage_targets": [0.40, 0.60, 0.75, 0.85],
+  "loss_targets": [1.40, 1.10, 0.90, 0.70],
+  "inference": {"samples": 10000, "seed": 1703, "unit": "independent signed trace; paired within cell", "primary": "tuning winner versus every control, Holm by paired sign flip", "robustness_contrast": "relative advantage in correlated minus stable modes with identical budget weights", "sensitivity": "paid-resource targets observed at grid points, no extrapolation"}
+}
