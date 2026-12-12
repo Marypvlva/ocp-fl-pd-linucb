@@ -351,6 +351,10 @@ def compare_replay(physical_cells, replay):
 
 
 def read(path):
+    compressed = path.with_suffix(path.suffix+'.gz')
+    if not path.exists() and compressed.exists():
+        with gzip.open(compressed, 'rt', encoding='utf-8') as stream:
+            return json.load(stream)
     return json.loads(path.read_text())
 
 

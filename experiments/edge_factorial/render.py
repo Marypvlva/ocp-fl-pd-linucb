@@ -45,14 +45,39 @@ def conclusion(panel, chosen, primary, controls, modes):
     pair_chosen = panel['paired'][chosen][strongest]['by_mode'][modes[-1]]['coverage']
     claim = 'В длительных отказах описательный интервал разности целиком положителен.' if pair_chosen[1] > 0 else (
         'Покрытие в длительных отказах остаётся недостаточным основанием для утверждения об отказоустойчивости.')
+    lean_switch = panel['paired']['lean']['switch']['overall']
+    if chosen == primary == 'lean' and not panel['simplification']['switch']:
+        choice = ('Lean остаётся рекомендуемым профилем по независимому этапу настройки. '
+                  'Условия подтверждения не меньшей эффективности относительно Switch‑PD не выполнены. '
+                  f'Разность покрытия Lean составляет {interval(lean_switch["coverage"], 100)} п. п., '
+                  f'а разность test log loss — {interval(lean_switch["loss"], places=3)}.')
+    else:
+        choice = f'Итоговый профиль по заранее заданному критерию — **{NAMES[chosen]}**.'
+    cost = panel['paired'][chosen][strongest]['overall']
+    target = {}
+    for r in panel['targets']:
+        if (r['criterion'], r['mode'], r['coverage'], r['loss']) == ('joint', modes[0], .60, 1.10):
+            target[r['policy']] = r
+    valid = chosen in target and strongest in target and all(target[m]['paid'] is not None for m in (chosen, strongest))
+    if valid:
+        first, second = target[chosen], target[strongest]
+        joint = (f'В стабильной сети цель «покрытие ≥ 60%, test log loss ≤ 1,10» достигнута при '
+                 f'{number(first["paid"], 3)} МБ оплаченного трафика у {NAMES[chosen]} '
+                 f'и {number(second["paid"], 3)} МБ у {NAMES[strongest]}. '
+                 f'Соответствующие измеренные потолки бюджета — {number(first["offered"])} '
+                 f'и {number(second["offered"])} МБ.')
+    else:
+        joint = 'Сравнение одинаковых целей опирается на точки измеренной сетки бюджета.'
     return [
-        f'Предварительно выбранный профиль — **{NAMES[primary]}**. '
-        f'Итог по правилу выбора — **{NAMES[chosen]}**. '
-        f'Наибольшее среднее покрытие на этой панели у {NAMES[leader]}.',
+        f'До TCP был выбран профиль **{NAMES[primary]}**. '
+        f'Наибольшее среднее покрытие на этой панели у {NAMES[leader]}. {choice}',
         f'Сильнейший внешний ориентир по среднему покрытию — **{NAMES[strongest]}**. '
         f'Разность покрытия основного кандидата составляет {interval(overall, 100)} п. п., '
-        f'p Холма = {number(significance, 4)}. {inference} В длительных отказах разность составляет '
-        f'{interval(severe, 100)} п. п. {claim}',
+        f'p Холма = {number(significance, 4)}. {inference} '
+        f'У итогового профиля разность трафика составляет {interval(cost["mb"], places=3)} МБ, '
+        f'разность test log loss — {interval(cost["loss"], places=3)}.',
+        f'{joint} В длительных отказах разность покрытия основного кандидата с {NAMES[strongest]} '
+        f'составляет {interval(severe, 100)} п. п. {claim}',
     ]
 
 
@@ -86,8 +111,8 @@ def markdown(plan, frozen, panel, scale):
                                  f'{row["done"]}/{row["requests"]}', interval(pair['coverage'], 100),
                                  interval(pair['loss']), interval(pair['mb'])])
     sections = ['# Результаты независимой проверки OCP‑FL',
-                f'Проверено {count} независимых подписанных трасс, {count*len(names)} TCP-эпизодов '
-                f'и {decisions} решений с учётом пропусков. '
+                f'На {count} независимых подписанных трассах проведены {count*len(names)} TCP-эпизода '
+                f'с {decisions} решениями, включая пропуски. '
                 'Кампанию провели на одном Linux-хосте с отдельными процессами рабочих ролей и шлюзов, TLS, '
                 'физическими TCP-сокетами и управляемыми сетевыми задержками и отключениями. Все суммы сверены '
                 'с SQLite Ledger, а все действия воспроизведены причинным аудитом.',
@@ -117,7 +142,9 @@ def markdown(plan, frozen, panel, scale):
                 '![Три метрики при четырёх бюджетах и трёх режимах сети](budget-reliability.png)',
                 'Область вокруг итогового профиля показывает 95% интервалы внутри каждой комбинации. '
                 'В ячейках по три независимых трассы. Наклон между соседними точками — конечная разность '
-                'при наблюдавшемся шаге бюджета. Режимы дополнительно различаются полосой и задержками.',
+                'при наблюдавшемся шаге бюджета. Режимы дополнительно различаются полосой и задержками. '
+                'По разным бюджетам использованы независимые трассы, поэтому соседние точки могут идти вниз '
+                'из-за разброса нагрузки, состава и отказов.',
                 '### Сценарии и ближайший внешний соперник',
                 'В каждой строке соперник выбран по наблюдаемому покрытию. Это описательная разбивка, '
                 'поскольку соперник меняется вместе с условиями. Знаки разностей относятся к итоговому профилю.',
@@ -237,6 +264,13 @@ def markdown(plan, frozen, panel, scale):
         ])
     if scale:
         cp = strengths['cp_sat']
+        largest = max(r['active'] for r in scale)
+        cpu = {m: [r['cpu_ms'] for r in scale if (r['policy'], r['active']) == (m, largest) and r['complete']]
+               for m in ('lean', 'switch', 'cp_sat')}
+        scale_note = (f'Для очереди из {largest} заявок медиана CPU составила '
+                      f'{number(median(cpu["lean"]))} мс у Lean, {number(median(cpu["switch"]))} мс у Switch‑PD '
+                      f'и {number(median(cpu["cp_sat"]))} мс у CP‑SAT.'
+                      if all(cpu.values()) else 'Значения CPU для больших очередей приведены вместе с числом завершений.')
         sections.extend([
             '## Вычислительная сложность',
             'На каждом размере синтетической очереди проверено шесть независимых состояний. '
@@ -244,6 +278,7 @@ def markdown(plan, frozen, panel, scale):
             'и 0,7 с с трассировкой памяти. Пик относится к Python-аллокациям одного вызова. '
             'Нативная память CP‑SAT и величина дискового Ledger в него не входят.',
             f'В TCP-панели CP‑SAT вернул статус OPTIMAL для {cp["cp_optimal"]} из {cp["cp_calls"]} вызовов.',
+            scale_note,
             '\n'.join(table(['Профиль', 'Заявок', 'Вызовы', 'CPU, мс', 'Измерения памяти', 'Пик, КиБ'], scale_rows(scale))),
         ])
     sections.extend([

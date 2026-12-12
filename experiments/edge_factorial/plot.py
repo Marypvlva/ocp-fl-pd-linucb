@@ -9,7 +9,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-from experiments.edge_factorial.analyse import NAMES
+from experiments.edge_factorial.analyse import NAMES, read
 from experiments.edge_factorial.run import PLAN
 
 
@@ -67,7 +67,8 @@ def plot_paired(plan, series, path):
     ax.set_yticks(positions, [NAMES[m] for m in policies])
     ax.invert_yaxis()
     ax.set_xlabel(f'{NAMES[candidate]} − соперник, п. п. покрытия и 95% ДИ')
-    ax.legend(loc='outside lower center', ncol=3, frameon=False, fontsize=9)
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc='outside lower center', ncol=3, frameon=False, fontsize=9)
     fig.savefig(path, dpi=165, facecolor='white')
     plt.close(fig)
 
@@ -77,7 +78,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     plan = json.loads(PLAN.read_text())
-    series = json.loads((args.out/'analysis.json').read_text())
+    series = read(args.out/'analysis.json')
     plot_surface(plan, series, args.out/'budget-reliability.png')
     plot_paired(plan, series, args.out/'paired-coverage.png')
 
