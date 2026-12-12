@@ -2,7 +2,7 @@
 
 from dataclasses import asdict, dataclass
 import json
-from time import perf_counter_ns, time
+from time import perf_counter_ns, process_time_ns, time
 
 import numpy as np
 
@@ -94,7 +94,8 @@ def replay(block, data, probes, policies, *, analytic=False, rosters=None, facto
     return results
 
 
-def paired_tcp(block, state, data, probes, policies, signature, *, factory=make_policy, campaign=DEFAULT):
+def paired_tcp(block, state, data, probes, policies, signature, *, factory=make_policy, campaign=DEFAULT,
+               measure_cpu=False):
     seed, budget = block['seed'], block['budget']
     calibration, setup = models(probes, campaign)
     deck = state/'decks'/f'{seed}.json'
@@ -126,16 +127,23 @@ def paired_tcp(block, state, data, probes, policies, signature, *, factory=make_
             path.rename(path.with_name(f'{path.name}.interrupted-{int(time())}'))
         scheduler = factory(budget, calibration, setup, method, variant)
         witnesses, fitted, journal, times = {}, {}, [], []
+        choice_cpu, planner_cpu = [], 0
         with live(path, authority, catalogue, budget, state, management_timeout=45.) as bench, (
             path/'rounds.jsonl').open('w') as stream:
             for slot in range(1, campaign.horizon+1):
                 context, _, truth = network.slot(slot)
                 roster = tuple(sorted(authority.rosters[slot-1]))
+                dispatch_cpu = process_time_ns() if measure_cpu else 0
                 scheduler.begin(slot, arrivals[slot])
                 start = perf_counter_ns()
+                cpu = process_time_ns() if measure_cpu else 0
                 choice = scheduler.choose(slot, context, roster)
+                if measure_cpu:
+                    choice_cpu.append(process_time_ns()-cpu)
                 times.append(perf_counter_ns()-start)
                 cap, validation, analytical_outcome = scheduler.cap(slot, choice), None, None
+                if measure_cpu:
+                    planner_cpu += process_time_ns()-dispatch_cpu
                 if choice is None:
                     bench.skip(slot, cap)
                     row = dict(accepted=False, censored=False, bytes=0, elapsed_s=0.)
@@ -149,12 +157,17 @@ def paired_tcp(block, state, data, probes, policies, signature, *, factory=make_
                             validation = catalogue.calculate(job, width, prior, witness, test=False)
                             fitted[job, width] = prior, witness
                         witnesses[job, width, roster] = witness
+                feedback_cpu = process_time_ns() if measure_cpu else 0
                 settle(scheduler, choice, context, roster, Outcome(row['accepted'], row['bytes'], row['elapsed_s']),
                        row['censored'], validation)
+                if measure_cpu:
+                    planner_cpu += process_time_ns()-feedback_cpu
                 entry = dict(row, slot=slot, context=context, roster=list(roster), prefix_cap=cap,
                              choice=asdict(choice) if choice else None, price=scheduler.price,
                              validation_completion=validation, exposure=exposure(truth, roster),
                              analytic=asdict(analytical_outcome) if analytical_outcome else None)
+                if measure_cpu:
+                    entry.update(choose_cpu_ns=choice_cpu[-1], choose_wall_ns=times[-1])
                 journal.append(entry)
                 stream.write(json.dumps(entry, allow_nan=False)+'\n')
                 stream.flush()
@@ -163,6 +176,9 @@ def paired_tcp(block, state, data, probes, policies, signature, *, factory=make_
         row = score(block, method, variant, scheduler,
                     lambda j, w: catalogue.calculate(j, w, *fitted[j, w], test=True), journal, times)
         row.update(ledger=ledger, identity=identity, deck_sha256=authority.digest)
+        if measure_cpu:
+            row.update(planner_cpu_ms=planner_cpu/1e6, choose_cpu_ms=sum(choice_cpu)/1e6,
+                       choose_cpu_p95_ms=float(np.percentile(choice_cpu, 95))/1e6)
         dump(summary, row)
         print(seed, method, variant, row['done'], row['requests'], row['bytes'], row['network_rejections'], flush=True)
         series.append(row)

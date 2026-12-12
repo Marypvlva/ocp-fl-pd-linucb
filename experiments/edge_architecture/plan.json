@@ -1,0 +1,55 @@
+{
+  "base_commit": "0e9d7025e86a9c91b381f3f65c96e05b93b465ee",
+  "unit": "independent matched signed trace; one observation per policy per trace",
+  "horizon": 40,
+  "workers": 4,
+  "calibration": "previous factorial probe episodes 997001–997006, frozen byte-for-byte",
+  "candidates": {"lean": 0, "pooled_point": 0, "switch": 0},
+  "controls": {"edf": 1, "cp_sat": 0, "aup_d": 1, "resolving": 1, "fedcompass": 1, "fedqueue": 1},
+  "cells": [
+    {"budget": 600000, "mode": "stable", "main": 20, "controls": 6},
+    {"budget": 600000, "mode": "sporadic", "main": 20, "controls": 6},
+    {"budget": 950000, "mode": "stable", "main": 20, "controls": 6},
+    {"budget": 950000, "mode": "sporadic", "main": 20, "controls": 6},
+    {"budget": 1850000, "mode": "stable", "main": 16, "controls": 4},
+    {"budget": 1850000, "mode": "sporadic", "main": 16, "controls": 4},
+    {"budget": 600000, "mode": "correlated", "main": 8, "controls": 2},
+    {"budget": 1850000, "mode": "correlated", "main": 8, "controls": 2}
+  ],
+  "test_seed": 1000101,
+  "sensitivity_seed": 1002001,
+  "sensitivity_per_cell": 12,
+  "sensitivity": {
+    "mc_samples": [6, 12, 24, 48, 96],
+    "switch_first_batch": [6, 12, 24],
+    "reserve_sqrt_multiplier": [0.0, 0.275, 0.55, 1.10],
+    "price_step": [0.0, 0.34, 0.68, 1.36],
+    "reserve_bypass_replay_only": true,
+    "price_zero_replay_only": true,
+    "switch_ablation_replay_only": ["fixed_24_and_span_4_with_rolling_pace", "switching_with_fixed_pace"]
+  },
+  "sample_size": {
+    "natural_traces": 112,
+    "scarce_traces": 80,
+    "stress_traces": 16,
+    "all_controller_traces": 36,
+    "total_tcp_episodes": 600,
+    "type_i_per_ordered_pair": 0.016666666666666666,
+    "planning_sd": {"coverage": 0.09, "test_loss": 0.18, "traffic_MB": 0.12},
+    "planning_assumption": "true equality for all three endpoints, normal approximation, independent matched traces; actual nonzero gaps reduce power"
+  },
+  "selection": {
+    "natural_modes": ["stable", "sporadic"],
+    "scarce_budgets": [600000, 950000],
+    "rank": "max observed natural trace-average coverage, then lower test loss, then lower traffic, then complexity order",
+    "coverage_margin": 0.03,
+    "loss_margin": 0.06,
+    "traffic_margin_MB": 0.05,
+    "scarce_coverage_guard": 0.04,
+    "simpler_first": ["lean", "pooled_point", "switch"],
+    "gate": "to replace the observed natural leader, a simpler candidate must clear the one-sided 98.3333% stratified paired bounds against the leader on all three natural endpoints and on scarce coverage; otherwise retain the observed leader and label uncertainty. Stress and external comparisons never select a candidate.",
+    "bootstrap_draws": 20000,
+    "bootstrap_seed": 51943
+  },
+  "controls_inference": "Use only the common preregistered subset; Holm jointly across the 18 prespecified candidate–control coverage tests on natural traces. Stress is descriptive."
+}

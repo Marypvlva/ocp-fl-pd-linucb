@@ -23,6 +23,7 @@ class SwitchPlanner(ResilientScheduler):
     def __init__(self, budget, calibration, setup):
         super().__init__(budget, calibration, setup, VARIANTS['no_bonus'], heterogeneous=False)
         self.mode_counts = dict(exact=0, short_mc=0, refined_mc=0)
+        self.mc_batch = 12
 
     def planning_size(self, slot, jobs, upcoming):
         left = self.horizon-slot
@@ -33,14 +34,14 @@ class SwitchPlanner(ResilientScheduler):
         available = max(1, self.budget-self.charged)
         average_p = sum(q[0] for q in upcoming)/len(upcoming)
         pressured = self.reserve >= .75*available or average_p <= .72 or len(jobs) >= 5
-        return min(4 if pressured else 3, left), 12
+        return min(4 if pressured else 3, left), self.mc_batch
 
     def window_values(self, window, jobs, root, draws, samples):
         if not samples:
             self.mode_counts['exact'] += 1
             return super().window_values(window, jobs, root, draws, samples)
         choices = [None, *root]
-        paths = window.draw(draws, 48)
+        paths = window.draw(draws, 4*samples)
         first = window.evaluate(jobs, choices, paths[:samples])
         order = np.argsort(first)
         top, runner = order[-1], order[-2]
@@ -58,7 +59,7 @@ class SwitchPlanner(ResilientScheduler):
         price, before = self.price, self.charged
         super().settle_observed(choice, context, roster, accepted, cost, censored, loss, elapsed)
         pace = (self.budget-before)/(self.horizon-self.slot+1)
-        self.price = max(0., price+.68*(cost-pace)/OUTCOME_UNIT)
+        self.price = max(0., price+self.config.dual_step*(cost-pace)/OUTCOME_UNIT)
 
 
 @dataclass(frozen=True)

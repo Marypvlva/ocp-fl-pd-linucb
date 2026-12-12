@@ -25,6 +25,8 @@ class Configuration:
     tail_gate: bool = True
     samples: int = 24
     span: int = 4
+    reserve_multiplier: float = .55
+    dual_step: float = .68
 
 
 FULL = Configuration()
@@ -164,7 +166,7 @@ class ResilientScheduler(Scheduler):
                 demand, proxy = self.need(left, 0, upcoming)
                 sums += count*demand
                 variance += count*(proxy+demand**2)
-        return min(remaining, ceil(sums+.55*sqrt(variance)))
+        return min(remaining, ceil(sums+self.config.reserve_multiplier*sqrt(variance)))
 
     def gate(self, quote):
         return quote.gate if self.config.tail_gate else ceil(quote.expected)
@@ -288,4 +290,5 @@ class ResilientScheduler(Scheduler):
             self.model.observe(choice.width, context, roster, accepted, cost, elapsed, censored)
         super().settle(choice, context, roster, accepted, cost, censored, loss)
         # All paid attempts, including failed base attempts, contribute to the dual.
-        self.price = max(0., before+.68*(cost-self.budget/self.horizon)/OUTCOME_UNIT) if self.config.dual else 0.
+        self.price = (max(0., before+self.config.dual_step*(cost-self.budget/self.horizon)/OUTCOME_UNIT)
+                      if self.config.dual else 0.)
